@@ -4,6 +4,8 @@
 
 Choose exactly how an app's notifications behave (banners, badges, sounds, Lock Screen) and lock it in with MDM, without looking up bundle IDs or payload keys.
 
+![Notifications](images/notifications.png)
+
 ## How to use it
 1. Drag a **`.app`** or **`.pkg`** onto the window, or click **Choose App…**
 2. Check the app name and **bundle ID**.

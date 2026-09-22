@@ -21,6 +21,8 @@ Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-
 3. Paste your key and click **Activate License**.
 4. A confirmation appears and the badge changes to **Licensed**.
 
+![About window showing an active licence](images/about-licence.png)
+
 Activation needs an internet connection. The key is checked against the MDM Magic licence server and linked to this Mac.
 
 ## One key, one Mac

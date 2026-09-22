@@ -24,6 +24,8 @@ Use Clone to promote configuration from TEST to PROD, set up a new tenant from a
 ### 1. Connect to the source
 Enter the **Source Jamf Pro Instance** details and click **Connect & Check Permissions**. On the source, only **Read** access is checked.
 
+![Clone: choose the source server](images/clone-source.png)
+
 ### 2. Select objects
 Clone loads every supported object from the source, grouped by section.
 - Tick a whole type, or expand it and tick individual objects.
@@ -31,6 +33,8 @@ Clone loads every supported object from the source, grouped by section.
 - Use **Search…**, **Select All** and **Select None** to narrow your selection.
 
 Click **Review →**.
+
+![Clone: select objects](images/clone-select.png)
 
 ### 3. Review & Options
 **Scope**: choose how policies, profiles, apps and restricted software are scoped on the destination:
@@ -53,10 +57,14 @@ Groups used in scope or in *Member of* criteria are **not** added automatically.
 
 Click **Add Destinations →**.
 
+![Clone: Review & Options](images/clone-review.png)
+
 ### 4. Add destinations
 Enter credentials for **Destination 1**. Click **+ Add Destination** for more, up to four. Then click **Connect & Check Permissions**.
 
 Clone checks **Read, Create and Update** on each destination for the types you selected.
+
+![Clone: destination servers](images/clone-destinations.png)
 
 > **The clone starts as soon as you click Continue → (or Proceed Anyway →)** on the destination permission screen. Review your selection before this step.
 

@@ -15,7 +15,9 @@
 ## How to use it
 1. **Target Jamf Pro**: connect to the server you want to audit.
 2. **What to Scan**: switch categories on or off.
-3. Click **Check Permissions →**, then **Continue →**. The scan starts.
+3. Click **Start Scan**.
+
+![Unused: choose what to scan](images/unused-setup.png)
 
    Each item is read one at a time, so large servers can take several minutes. There's no Abort button.
 4. **Results**: pick a category on the left to see what was found.

@@ -18,6 +18,8 @@ Useful for backups, code review, keeping Jamf content in Git, or reusing a scrip
 4. Each row shows ✅ or ❌ (with the error). After downloading, click **Export Report** for an HTML summary: `DownloadReport_<server>_<timestamp>.html`.
 5. **Disconnect** when you're finished.
 
+![Downloader: browse scripts](images/downloader.png)
+
 ## What you get
 
 | Type | Saved as |

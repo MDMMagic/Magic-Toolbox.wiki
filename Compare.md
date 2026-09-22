@@ -17,7 +17,11 @@ Compare never changes anything in Jamf Pro.
 
 ### How to use it
 1. **Connect to Jamf Pro** and click **Connect**.
+
+![Compare: connect](images/compare-connect.png)
 2. On **Pick Two Computers**, search **Computer 1** and **Computer 2** by name or serial number, choose one from each list (up to 25 matches are shown), then click **Compare**.
+
+![Compare: pick two computers](images/compare-pick-computers.png)
 3. Magic Toolbox reads both computers' records and checks every policy against them. **Abort** (or **Esc**) cancels.
 
 ### Results
@@ -35,6 +39,8 @@ Group memberships and configuration profiles come from each computer's inventory
 
 ### How to use it
 1. **Connect to Instance 1**, then **Instance 2**.
+
+![Compare Instances: connect to Instance 1](images/compare-instances.png)
 2. Optionally add **Instance 3** and **Instance 4**. To skip, click **Compare with 2** (or **Compare with 3**).
 3. Magic Toolbox reads the object lists from each server. **Abort** cancels.
 

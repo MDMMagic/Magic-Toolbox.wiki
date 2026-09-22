@@ -9,6 +9,8 @@ When two profiles set the same thing on the same Mac or iPhone, whichever instal
 2. The scan downloads each profile, with a progress bar.
 3. Review the results.
 
+![Profile Conflicts: scanning](images/profile-conflicts-scan.png)
+
 ## Reading the results
 
 | Severity | Meaning |

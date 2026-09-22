@@ -11,6 +11,8 @@ Restore is how you undo [Wipe](Wipe). You can also use it to copy a few objects 
 ### 1. Open a backup
 Click **Choose Backup File…** and pick a `JamfWipe_Backup_*.json` file made by [Wipe](Wipe). The screen shows when the backup was taken, the server it came from, and how many items can be restored.
 
+![Restore: open a backup file](images/restore-open-backup.png)
+
 ### 2. Connect
 Connect to the **Target Jamf Pro** server where the items should be created. This can be the original server or a different one. Restore goes straight to selection without showing a permission summary, so make sure the account has **Read** and **Create** for each type in the backup.
 
@@ -18,6 +20,8 @@ Connect to the **Target Jamf Pro** server where the items should be created. Thi
 - Items are grouped by type. Use **All** / **None** for a type, or **Select All** / **Deselect All** for everything.
 - **Nothing is selected by default.**
 - Items shown as *(no payload)*, such as App Installers, can't be restored.
+
+![Restore: select items](images/restore-select.png)
 
 ### 4. Confirm
 Review the count, tick **"I understand — proceed with restore"**, then click **Start Restore**.

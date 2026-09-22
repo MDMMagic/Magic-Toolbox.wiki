@@ -4,6 +4,8 @@
 
 Security and networking tools often install system extensions that users must approve in System Settings. This tool finds the extensions and their Team IDs for you and builds the profile that approves them silently.
 
+![System Extensions](images/system-extensions.png)
+
 ## How to use it
 1. Drag a **`.app`**, **`.systemextension`** or **`.pkg`** onto the window, or click **Choose File…**
    > **Use the installed `.app`.** From a `.pkg`, the Team ID shows as *Unknown*, the extension type can only be guessed, and every bundle the package declares is listed, including the main app. Untick anything that isn't a system extension.

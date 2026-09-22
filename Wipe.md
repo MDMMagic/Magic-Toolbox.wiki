@@ -45,6 +45,8 @@ Enter the server details. Two options are on this screen:
 
 Click **Connect & Check Permissions**. Wipe checks **Read** and **Delete** for every type.
 
+![Wipe: connect](images/wipe-connect.png)
+
 ### 2. Back up
 Choose where to save the backup, for example `JamfWipe_Backup_20260922_141500.json`. If you cancel this dialog, you go back to the start.
 
@@ -53,9 +55,13 @@ Wipe then:
 2. works out which objects depend on which (groups, policies, categories, scripts, packages, EAs and App Installers)
 3. saves the **full configuration of every object** to the backup file, **not just the ones you'll delete**
 
+![Wipe: creating the backup](images/wipe-backup.png)
+
 ### 3. Select what to wipe
 - Tick a type to include all of it, or click **Choose…** (or the type's name) to pick individual items.
 - **Select All** / **Select None** work across all types.
+
+![Wipe: select what to wipe](images/wipe-select.png)
 
 **Dependency warnings** appear as you select, for example:
 - *EA "OS Build" is used as a criterion by: Sonoma Macs*
@@ -64,6 +70,8 @@ Wipe then:
 - *Package "Chrome.pkg" is deployed by 2 policies: …*
 
 **Auto-resolve** adds the groups that depend on your selection, so the deletions don't fail.
+
+![Wipe: choose individual items](images/wipe-choose-items.png)
 
 ### 4. Confirm: POINT OF NO RETURN
 The confirmation screen shows:
@@ -74,6 +82,8 @@ The confirmation screen shows:
 - **Related Items Detected**: other objects that block a deletion or use something you're deleting, for example a policy that runs a script you're removing, or an App Installer scoped to a group you're removing. **None of these are ticked.** Tick the ones you also want deleted.
 
 Tick **"I understand this will permanently delete the selected objects and cannot be undone."**, then click **DELETE EVERYTHING SELECTED**.
+
+![Wipe: point of no return](images/wipe-confirm.png)
 
 ### 5. Wiping
 Objects are deleted one at a time. Deletions that fail are retried in later passes, up to the **Retry passes** limit. Retrying stops early if a pass deletes nothing new.

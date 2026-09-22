@@ -14,6 +14,8 @@ Icons has two parts:
    - **Self Service branding icons**
    - **Enrollment Customization branding icons**
 2. Check permissions, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan.
+
+![Icons: scanning policies](images/icons-scan.png)
 3. **Results**: a table of icons with:
    - a thumbnail
    - **Source / Used By**: the file name, plus the policies that use it (or the branding it came from)

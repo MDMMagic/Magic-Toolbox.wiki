@@ -16,6 +16,8 @@ Smart groups pile up over time. Some are empty, some are overly complicated, and
    Set the **Over-complex** threshold (2–50 criteria, default **5**).
 3. Click **Run Audit**.
 
+![Smart Group Audit: options](images/smart-group-audit-options.png)
+
 ## The checks
 
 | Check | Severity | Flags a group when… |

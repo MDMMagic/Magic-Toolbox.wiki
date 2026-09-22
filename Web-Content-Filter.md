@@ -4,6 +4,8 @@
 
 Content filter profiles need exact bundle IDs and code-signing requirements for each filter extension. If you get one wrong, Jamf Pro rejects the profile, or the filter quietly never starts. This tool reads those values from the vendor's app.
 
+![Web Content Filter](images/web-content-filter.png)
+
 ## How to use it
 1. Drag the vendor's **`.app`** onto the window, or click **Choose File…** Only `.app` is accepted.
 2. Review and complete the form:

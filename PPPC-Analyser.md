@@ -4,6 +4,8 @@
 
 Writing a Privacy Preferences Policy Control profile by hand means looking up the app's bundle ID, its code requirement and which privacy services it uses. PPPC Analyser reads all of that from the app for you.
 
+![PPPC Analyser](images/pppc-analyser.png)
+
 ## How to use it
 1. Drag a **`.app`** onto the window, or click **Choose App…**
    > PPPC Analyser accepts **`.app` bundles only**. If you have an installer, install the app first and drop it from `/Applications`, or pull the app out of the package with [Inspector](Inspector).

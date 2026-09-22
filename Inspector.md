@@ -15,6 +15,8 @@ Drag a **`.pkg`**, **`.mpkg`** or **`.app`** onto the window, or click **Choose 
 
 The header shows the package title, identifier, version and a **Signed** / **Unsigned** badge.
 
+![Inspector: package overview](images/inspector-overview.png)
+
 ### Overview
 - Package type (distribution or flat) and number of components
 - **Installs N items** and the size on disk

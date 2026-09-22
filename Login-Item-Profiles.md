@@ -15,6 +15,8 @@ Finding the right Team ID, bundle ID or launchd label for every background item 
 - **Type filter**: Login Item, Launch Agent, Launch Daemon
 - The list of discovered items, then **Rescan** at the bottom
 
+![Login Item Profiles: discovered items](images/login-item-profiles.png)
+
 **What is scanned**
 | Type | Location |
 |---|---|
@@ -23,6 +25,8 @@ Finding the right Team ID, bundle ID or launchd label for every background item 
 | Login Items (apps) | Apps at the top level of `/Applications`, `/Library/Application Support` and `~/Library/Application Support` |
 
 **Right-hand pane**: select an item to see its identifiers, its binary and path, and any rules it already has in the current set.
+
+![Login Item Profiles: item details](images/login-item-profiles-detail.png)
 
 ## Building a profile
 1. Select an item.

@@ -4,6 +4,8 @@
 
 When you open Magic Toolbox you see a grid of all 15 tools. Click a tool to open it.
 
+![The Home screen](images/home.png)
+
 The toolbar at the top of the window has these buttons:
 
 | Button | What it does |
@@ -20,6 +22,8 @@ Magic Toolbox keeps a **wand** icon in the macOS menu bar. From there you can:
 - open the main window, or go straight to any tool
 - open **Preferences…** (also **⌘,**)
 - **Quit Magic Toolbox** (⌘Q)
+
+![Menu bar menu](images/menu-bar.png)
 
 Closing the window does **not** quit the app. Use **Quit** in the menu bar menu to quit it completely.
 
@@ -42,11 +46,15 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. **Clear Saved** removes them. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
 4. Click **Connect & Check Permissions**.
 
+![Connect form](images/connect-form.png)
+
 ### The permission check
 After you sign in, Magic Toolbox looks up what your account is allowed to do and lists each privilege the tool needs as **Allowed** or **Denied**:
 
 - **All permissions verified**: click **Continue →**.
 - **Permission issues detected**: you can fix the account in Jamf Pro (**Settings → System → API Roles & Clients**), or click **Proceed Anyway →**. Actions that need a missing privilege will fail, and the tool reports each failure.
+
+![Permission check with all privileges allowed](images/clone-permissions.png)
 
 For the privilege checks to work, the account also needs to be able to read its own permissions. See [Jamf API Permissions](Jamf-API-Permissions#privileges-every-account-needs).
 
@@ -65,11 +73,16 @@ For the privilege checks to work, the account also needs to be able to read its 
 If you work with several Jamf Pro servers, save them once and choose them from any tool.
 
 1. On the Home screen, open **Saved Servers → Manage Servers…**
+
+![Saved Servers](images/saved-servers.png)
+
 2. Click **Add Server** and fill in:
    - **Display Name**, e.g. *Acme Production*
    - **Jamf Pro URL**, e.g. `company.jamfcloud.com`
    - **API Client (OAuth)** or **Username & Password** details
 3. Click **Add Server**.
+
+![Add Server sheet](images/add-server.png)
 
 From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. Secrets (passwords and client secrets) are kept in the macOS Keychain. You can **Edit** or delete saved servers in **Manage Servers…**.
 
