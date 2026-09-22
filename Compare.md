@@ -1,0 +1,75 @@
+# Compare
+
+**Compare two computers, or 2–4 Jamf Pro servers, side by side.** Read-only.
+
+Compare has two modes. Choose one on the first screen.
+
+| Mode | Answers questions like |
+|---|---|
+| **Compare Computers** | *"Why does this Mac get a policy and that one doesn't?"* |
+| **Compare Instances** | *"What's in TEST that isn't in PROD?"* |
+
+Compare never changes anything in Jamf Pro.
+
+---
+
+## Compare Computers
+
+### How to use it
+1. **Connect to Jamf Pro** and click **Connect**.
+2. On **Pick Two Computers**, search **Computer 1** and **Computer 2** by name or serial number, choose one from each list (up to 25 matches are shown), then click **Compare**.
+3. Magic Toolbox reads both computers' records and checks every policy against them. **Abort** (or **Esc**) cancels.
+
+### Results
+- **Computer cards**: serial, model, macOS version, IP address, user, department, last check-in and MDM status for each Mac.
+- **Summary cards** for **Policies (scoped)**, **Groups** and **Config Profiles**, split into *shared*, *only on computer 1* and *only on computer 2*.
+- Three sections (**Policies**, **Computer Groups**, **Configuration Profiles**), each with search and filters: **All**, **Shared**, *name 1* **only**, *name 2* **only**.
+
+**How policies are matched:** a policy counts for a computer if it is **enabled** and is scoped to **All Computers**, to that computer directly, or to a computer group the Mac belongs to. Exclusions are then applied, so a Mac excluded from a policy doesn't count it. Scoping by building, department or user, and limitations, aren't evaluated. Disabled policies are left out.
+
+Group memberships and configuration profiles come from each computer's inventory record.
+
+---
+
+## Compare Instances
+
+### How to use it
+1. **Connect to Instance 1**, then **Instance 2**.
+2. Optionally add **Instance 3** and **Instance 4**. To skip, click **Compare with 2** (or **Compare with 3**).
+3. Magic Toolbox reads the object lists from each server. **Abort** cancels.
+
+### What is compared
+| Section | |
+|---|---|
+| Policies | ✅ |
+| Smart Computer Groups | ✅ |
+| Static Computer Groups | ✅ |
+| Configuration Profiles (macOS) | ✅ |
+| Scripts | ✅ |
+| Extension Attributes (computer) | ✅ |
+| Packages | ✅ |
+
+Each section shows a grid with a ✓ for every instance an object exists on. Filter by:
+- **All** — every object
+- **All N** — objects on every instance
+- **Partial** — objects on some instances but not all (3–4 instances only)
+- **Unique** — objects on only one instance
+
+Mobile device objects aren't included in Instance comparisons.
+
+---
+
+## Exporting
+Click **Export HTML Report**. The report opens in your browser once it's saved, and uses the organisation name and logo from [Preferences](Preferences#report-branding).
+
+| Mode | File name |
+|---|---|
+| Computers | `jamf_compare_<id1>_vs_<id2>_<timestamp>.html` |
+| Instances | `jamf_compare_<inst1>_vs_<inst2>…_<timestamp>.html` |
+
+## Good to know
+- Compare works **by name**, not by contents. Two policies called *Install Chrome* with different settings count as *shared*. To compare actual settings, use [Downloader](Downloader) to export items from each server and compare the files.
+- The permission check covers Instance 1. Make sure the accounts for Instances 2–4 have the same read privileges.
+- Credentials for Instances 2–4 are only saved to the Keychain with a full licence (see [Licensing](Licensing-and-Trial#the-free-trial)).
+
+**Permissions:** see [Jamf API Permissions → Read-only tools](Jamf-API-Permissions#read-only-tools).

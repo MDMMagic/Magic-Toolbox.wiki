@@ -1,0 +1,39 @@
+**[🏠 Home](Home)**
+
+**Getting started**
+- [Installation](Installation)
+- [Licensing and Trial](Licensing-and-Trial)
+- [Getting Started](Getting-Started)
+- [Jamf API Permissions](Jamf-API-Permissions)
+- [Preferences](Preferences)
+
+**Across servers**
+- [Clone](Clone)
+- [Compare](Compare)
+- [Wipe](Wipe)
+- [Restore](Restore)
+
+**Audit**
+- [Profile Conflicts](Profile-Conflicts)
+- [Smart Group Audit](Smart-Group-Audit)
+- [Unused](Unused)
+
+**Profile builders**
+- [PPPC Analyser](PPPC-Analyser)
+- [System Extensions](System-Extensions)
+- [Web Content Filter](Web-Content-Filter)
+- [Notifications](Notifications)
+- [Login Item Profiles](Login-Item-Profiles)
+- [Uploading Profiles](Uploading-Profiles)
+
+**Content**
+- [Inspector](Inspector)
+- [Downloader](Downloader)
+- [Icons](Icons)
+
+**Reference**
+- [Privacy and Security](Privacy-and-Security)
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+
+---
+[⬇️ Download latest](https://github.com/MDMMagic/MagicToolBox/releases/latest)
