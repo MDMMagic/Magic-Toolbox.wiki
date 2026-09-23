@@ -4,26 +4,31 @@ The five profile builders ([PPPC Analyser](PPPC-Analyser), [System Extensions](S
 
 ## How it works
 1. Click **Upload to Jamf…** (or **Upload to Jamf Pro…**).
-2. Pick a saved server or enter credentials, then click **Upload Profile**.
-3. Magic Toolbox checks that the account has **Create macOS Configuration Profiles**, then creates a **macOS Configuration Profile** at **Computer** level.
+2. Pick a saved server or enter credentials, then click **Upload Profile**. Each builder can remember its own upload credentials with **Save credentials to Keychain**.
+3. Magic Toolbox signs in and reads the account's privileges. If the account doesn't have **Create macOS Configuration Profiles**, the upload stops. It also stops if the app can't read the account's privileges (see [Jamf API Permissions](Jamf-API-Permissions#privileges-every-account-needs)).
+4. It creates a **macOS Configuration Profile** at **Computer** level, with the profile name and a short description from the tool.
 
 The profile is created **with no scope, category or site**. Open it in Jamf Pro, then set its category and scope before it's deployed anywhere.
 
 ## If a profile with the same name already exists
-If Jamf Pro reports a conflict, Magic Toolbox looks for an existing macOS profile with **the same name**. If it finds one, it **updates that profile in place** with the new payload: *"Updated existing profile — Profile ID: N"*.
+If Jamf Pro reports a conflict (409), Magic Toolbox looks for an existing macOS profile with **the same name**, first as an exact match and then ignoring upper and lower case. If it finds one, it **updates that profile in place** with the new payload: *"Updated existing profile — Profile ID: N"*.
+
+The update keeps the existing profile's payload UUIDs and identifiers, so Jamf Pro accepts it as the same profile. It only sends the name, description, level and payload. It doesn't send a scope, category or site.
 
 If Jamf Pro refuses that update, a **new** profile with the same name is created instead, and the old one is left alone.
 
 That means re-uploading is usually a quick way to update a profile you generated earlier. **But if you don't want to replace an existing profile, give the new one a different name**, either in the tool or with a [Profile Name Prefix](Preferences#profile-name-prefixes).
 
-Some payload types can only exist in one profile per Jamf Pro server. If another profile already has that payload type, you'll see which profile it is, and you'll need to update or delete that one in Jamf Pro first.
+Some payload types can only exist in one profile per Jamf Pro server. If no profile has the same name, Magic Toolbox checks your macOS profiles for one that already has the same payload type. If it finds one, the message names that profile and its ID, and you'll need to update or delete it in Jamf Pro first. If it doesn't find one, the message explains that Jamf Pro also returns 409 when required fields are missing, for example a missing filter provider bundle ID in a web content filter.
 
 ## Messages
 | Message | Meaning |
 |---|---|
 | *Uploaded successfully — Profile ID: N* | A new profile was created |
 | *Updated existing profile — Profile ID: N* | An existing profile with the same name was updated |
+| *Upload sent (could not parse returned ID)* | Jamf Pro accepted the request, but the app couldn't read the new profile's ID. Check in Jamf Pro |
 | *Permission denied: …* | The account lacks **Create macOS Configuration Profiles** |
-| *Upload failed: … (409)* | Jamf Pro rejected the profile. This usually means a required field is missing (see the tool's page) or a clash with an existing profile |
+| *Permission check failed: …* or *Upload failed: Permission check blocked: …* | The app couldn't read the account's privileges. The message names the privilege to add |
+| *Upload failed: HTTP 409: …* | Jamf Pro rejected the profile. This usually means a required field is missing (see the tool's page) or a clash with an existing profile |
 
-**Permissions:** Create, Read and Update macOS Configuration Profiles.
+**Permissions:** Create, Read and Update macOS Configuration Profiles, plus the privileges that let the app read the account's own permissions (**Read API Integrations** and **Read API Roles** for an API client, **Read Accounts** for a username and password).

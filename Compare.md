@@ -2,7 +2,7 @@
 
 **Compare two computers, or 2–4 Jamf Pro servers, side by side.** Read-only.
 
-Compare has two modes. Choose one on the first screen.
+Compare has two modes. Choose one with the switch at the top of the first screen.
 
 | Mode | Answers questions like |
 |---|---|
@@ -16,7 +16,7 @@ Compare never changes anything in Jamf Pro.
 ## Compare Computers
 
 ### How to use it
-1. **Connect to Jamf Pro** and click **Connect**.
+1. **Connect to Jamf Pro** and click **Connect**. Magic Toolbox checks **Read** access for computers, policies, macOS configuration profiles and computer groups. Click **Continue →**.
 
 ![Compare: connect](images/compare-connect.png)
 2. On **Pick Two Computers**, search **Computer 1** and **Computer 2** by name or serial number, choose one from each list (up to 25 matches are shown), then click **Compare**.
@@ -25,7 +25,7 @@ Compare never changes anything in Jamf Pro.
 3. Magic Toolbox reads both computers' records and checks every policy against them. **Abort** (or **Esc**) cancels.
 
 ### Results
-- **Computer cards**: serial, model, macOS version, IP address, user, department, last check-in and MDM status for each Mac.
+- **Computer cards**: serial, model, macOS version, IP address, user, department, last seen and MDM status (**Managed** or **Unmanaged**) for each Mac.
 - **Summary cards** for **Policies (scoped)**, **Groups** and **Config Profiles**, split into *shared*, *only on computer 1* and *only on computer 2*.
 - Three sections (**Policies**, **Computer Groups**, **Configuration Profiles**), each with search and filters: **All**, **Shared**, *name 1* **only**, *name 2* **only**.
 
@@ -38,7 +38,7 @@ Group memberships and configuration profiles come from each computer's inventory
 ## Compare Instances
 
 ### How to use it
-1. **Connect to Instance 1**, then **Instance 2**.
+1. **Connect to Instance 1**. Magic Toolbox checks **Read** access for policies, macOS configuration profiles, computer groups, scripts, computer extension attributes and packages. Click **Continue →**, then **Connect to Instance 2**.
 
 ![Compare Instances: connect to Instance 1](images/compare-instances.png)
 2. Optionally add **Instance 3** and **Instance 4**. To skip, click **Compare with 2** (or **Compare with 3**).
@@ -55,11 +55,15 @@ Group memberships and configuration profiles come from each computer's inventory
 | Extension Attributes (computer) | ✅ |
 | Packages | ✅ |
 
-Each section shows a grid with a ✓ for every instance an object exists on. Filter by:
-- **All** — every object
-- **All N** — objects on every instance
-- **Partial** — objects on some instances but not all (3–4 instances only)
-- **Unique** — objects on only one instance
+Summary cards show, for each section, the **total** number of names, how many are **in all** instances and how many are **unique** to one instance.
+
+Each section shows a grid with a ✓ for every instance an object exists on. Search by name, or filter by:
+- **All**: every object
+- **All N**: objects on every instance
+- **Partial**: objects on exactly two instances (shown with 3 or 4 instances only)
+- **Unique**: objects on only one instance
+
+Names must match exactly, including capitalisation, to count as the same object.
 
 Mobile device objects aren't included in Instance comparisons.
 
@@ -68,10 +72,13 @@ Mobile device objects aren't included in Instance comparisons.
 ## Exporting
 Click **Export HTML Report**. The report opens in your browser once it's saved, and uses the organisation name and logo from [Preferences](Preferences#report-branding).
 
+- **Computers** report: both computer cards, the summary cards, and the three sections with search and the same filters as in the app.
+- **Instances** report: each instance's URL, the summary cards, and the seven sections with search. Each row shows ✓ or — for every instance.
+
 | Mode | File name |
 |---|---|
 | Computers | `jamf_compare_<id1>_vs_<id2>_<timestamp>.html` |
-| Instances | `jamf_compare_<inst1>_vs_<inst2>…_<timestamp>.html` |
+| Instances | `jamf_compare_<inst1>_vs_<inst2>…_<timestamp>.html`, where each name is the first part of the server's host name |
 
 ## Good to know
 - Compare works **by name**, not by contents. Two policies called *Install Chrome* with different settings count as *shared*. To compare actual settings, use [Downloader](Downloader) to export items from each server and compare the files.

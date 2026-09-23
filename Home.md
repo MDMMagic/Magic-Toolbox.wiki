@@ -17,9 +17,10 @@ Magic Toolbox gives you 15 tools in one Mac app. They cover the jobs Jamf Pro ad
 | 🚀 **[Installation](Installation)** | System requirements, installing the `.pkg`, updating and uninstalling |
 | 🔑 **[Licensing and Trial](Licensing-and-Trial)** | The 72-hour free trial, activating a licence and moving it to another Mac |
 | 🧭 **[Getting Started](Getting-Started)** | A tour of the app, connecting to Jamf Pro and saving servers |
-| 🛡️ **[Jamf API Permissions](Jamf-API-Permissions)** | The API role privileges each tool needs |
+| 🔐 **[Jamf API Permissions](Jamf-API-Permissions)** | The API role privileges each tool needs |
 | ⚙️ **[Preferences](Preferences)** | Appearance, report branding, profile name prefixes and debug logging |
 | 🔒 **[Privacy and Security](Privacy-and-Security)** | What the app stores, where it stores it, and what it connects to |
+| 🛡️ **[Security FAQ](Security-FAQ)** | Answers for security teams approving the tool: TLS, storage, access, write access, tokens |
 | 🩺 **[Troubleshooting and FAQ](Troubleshooting-and-FAQ)** | Common problems and how to fix them |
 
 ---
@@ -44,7 +45,7 @@ Magic Toolbox gives you 15 tools in one Mac app. They cover the jobs Jamf Pro ad
 ### Profile builders
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
-| **[PPPC Analyser](PPPC-Analyser)** | Works out an app's privacy (TCC) permissions and builds a PPPC profile | ⬆️ Optional upload |
+| **[PPPC Analyser](PPPC-Analyser)** | Works out the privacy (TCC) permissions for an app or installer and builds a PPPC profile | ⬆️ Optional upload |
 | **[System Extensions](System-Extensions)** | Builds system extension approval profiles | ⬆️ Optional upload |
 | **[Web Content Filter](Web-Content-Filter)** | Builds content filter profiles, with the filter details filled in automatically | ⬆️ Optional upload |
 | **[Notifications](Notifications)** | Builds notification settings profiles for an app | ⬆️ Optional upload |

@@ -33,6 +33,7 @@
 
 **Reference**
 - [Privacy and Security](Privacy-and-Security)
+- [Security FAQ](Security-FAQ)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 
 ---

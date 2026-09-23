@@ -11,24 +11,28 @@ Icons has two parts:
 ## Scan
 
 1. **Connect to Jamf Pro.** Under **Additional Sources** (both on by default), you can also collect:
-   - **Self Service branding icons**
-   - **Enrollment Customization branding icons**
-2. Check permissions, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan.
+   - **Self Service branding icons**: the Self Service icon and notification icon from each branding configuration
+   - **Enrollment Customization branding icons**: the icon and banner image from each enrollment customisation
+2. Click **Connect & Check Permissions**, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan and returns to the Connect screen.
 
 ![Icons: scanning policies](images/icons-scan.png)
-3. **Results**: a table of icons with:
+3. **Results**: counts of **Policy Icons** and **Branding** icons (and **Failed** downloads, if any), **Search…** by file name, and a table of icons with:
    - a thumbnail
    - **Source / Used By**: the file name, plus the policies that use it (or the branding it came from)
-   - **Hash**: Jamf's identifier for the file (**Copy full hash**)
+   - **Hash**: the hash part of the icon's URL (**Copy full hash**)
    - **URL** (**Copy URL**)
-   - **Download**: save that one icon
-4. **Download ZIP** saves every icon as `jamf-icons.zip`. Duplicate file names get `-1`, `-2` and so on.
+   - **Download**: save that one icon, under its file name, to a location you choose
+4. **Download ZIP** saves every icon as `jamf-icons.zip` and shows it in Finder. Duplicate file names get `-1`, `-2` and so on. Files are stored uncompressed. Icons that failed to download aren't included.
 
 **Scan Again** starts over.
 
+Branding icons are named after their source, for example `<App title> Icon.png`, `<App title> Notification Icon.png`, `<Name> Enrollment Icon.png` and `<Name> Enrollment Banner.png`.
+
 **Use it to:** spot policies that share (or should share) the same icon, find low-quality icons worth replacing, or keep a copy of all icons before a migration.
 
-Only icons attached to policies are found. Icons in the library that no policy uses aren't listed.
+Only icons attached to policies (plus the branding sources above) are found. Icons in the library that no policy uses aren't listed.
+
+During the scan, icons are downloaded to a temporary folder on your Mac. **Scan Again** deletes it.
 
 ---
 
@@ -36,16 +40,16 @@ Only icons attached to policies are found. Icons in the library that no policy u
 
 Click **Extract from .app** at any time to open the **Extract App Icon** window.
 
-1. Drop an **`.app`**. Magic Toolbox takes the highest-resolution version of its icon.
+1. Drop an **`.app`**, or click **Choose App…**. Magic Toolbox uses the app's own icon file (or the icon Finder shows, if it can't find one).
 2. Choose the **Output size**: **512 × 512** or **1024 × 1024** (default).
 3. Then choose one of:
-   - **Save as PNG**: saves `install.png`, or any name you choose
-   - **Upload → Upload to Jamf Icon Library**: adds it to Jamf Pro's icons and shows the new **Icon ID** and URL
-   - **Upload → Attach to a Policy…**: enter a **Policy ID** (the number in the policy's URL in Jamf Pro). The icon is uploaded and set as that policy's Self Service icon, **replacing the existing one**
+   - **Save as PNG**: saves `install.png`, or any name you choose, and shows it in Finder
+   - **Upload → Upload to Jamf Icon Library**: uploads it as `<app name>.png`, then shows the new **Icon ID** and URL (**Copy URL**)
+   - **Upload → Attach to a Policy…**: enter a **Policy ID** (the number in the policy's URL in Jamf Pro) and click **Upload & Attach**. The icon is uploaded and set as that policy's Self Service icon, **replacing the existing one**. You'll see *"Policy N icon updated"*
 
 **Try Another** starts over and **Done** closes the window.
 
-> **Upload** uses the server and credentials entered on the Icons **Connect** screen. Fill those in first, even if you haven't run a scan.
-> **Attach to a Policy…** changes the policy straight away, with no further confirmation. Check the Policy ID before you click **Upload & Attach**.
+> **Upload** uses the server and credentials entered on the Icons **Connect** screen, and is greyed out until they're filled in. Fill those in first, even if you haven't run a scan.
+> **Attach to a Policy…** changes the policy straight away, with no further confirmation. Check the Policy ID before you click **Upload & Attach**. If the upload works but the policy update fails, the icon stays in the library.
 
-**Permissions:** Read Policies for the scan. For uploads, icon upload access, plus Read and Update Policies to attach to a policy.
+**Permissions:** Read Policies for the scan (the only one the permission screen checks). The branding sources also need read access to Self Service branding and Enrollment Customizations; if they can't be read, they're skipped without an error. For uploads, icon upload access, plus Read and Update Policies to attach to a policy.

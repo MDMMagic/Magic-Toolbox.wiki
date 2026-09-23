@@ -10,9 +10,9 @@ The toolbar at the top of the window has these buttons:
 
 | Button | What it does |
 |---|---|
-| **Home** | Goes back to the tool grid |
-| **Licence badge** (*Licensed* / *Trial – 41h 12m* / *Unlicensed*) | Opens licence management |
-| **Appearance** | Switches between Light, Dark and following the system |
+| **Home** | Goes back to the tool grid. Only shown while a tool is open |
+| **Licence badge** (*Licensed* / *Trial – 41h 12m* / *Unlicensed*) | Opens **About**, where you activate or deactivate your licence |
+| **Appearance** | Cycles through following the system, Light and Dark |
 | **Debug Log** | Opens the captured logs (see [Preferences](Preferences#debug-logging)) |
 | **About (?)** | Shows the version, licence details, and links to the website and GitHub |
 | **Close** | Hides the window. The app keeps running in the menu bar |
@@ -43,8 +43,16 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 2. **Authentication**, one of:
    - **API Client (OAuth)**: a Client ID and Client Secret. **Recommended.**
    - **Username & Password**: a Jamf Pro user account.
-3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. **Clear Saved** removes them. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
+3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. Once it's on, the form is saved as soon as it's complete. **Clear Saved** removes the saved entry. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
 4. Click **Connect & Check Permissions**.
+
+[Compare](Compare) has its own connect form, with a **Save to Keychain** switch for each instance.
+
+### How Magic Toolbox signs in
+- **API Client (OAuth)**: the app requests an access token from `/api/oauth/token` with the client credentials grant.
+- **Username & Password**: the app requests a token from `/api/v1/auth/token` with basic authentication.
+
+The access token is kept in memory only and is never saved. When it expires, the app signs in again with the same credentials. Each request times out after 30 seconds.
 
 ![Connect form](images/connect-form.png)
 
@@ -53,6 +61,7 @@ After you sign in, Magic Toolbox looks up what your account is allowed to do and
 
 - **All permissions verified**: click **Continue →**.
 - **Permission issues detected**: you can fix the account in Jamf Pro (**Settings → System → API Roles & Clients**), or click **Proceed Anyway →**. Actions that need a missing privilege will fail, and the tool reports each failure.
+- **Back** returns to the Connect step.
 
 ![Permission check with all privileges allowed](images/clone-permissions.png)
 
@@ -84,12 +93,14 @@ If you work with several Jamf Pro servers, save them once and choose them from a
 
 ![Add Server sheet](images/add-server.png)
 
-From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. Secrets (passwords and client secrets) are kept in the macOS Keychain. You can **Edit** or delete saved servers in **Manage Servers…**.
+From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server, the tool also remembers it for next time.
+
+The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. You can **Edit** a saved server in **Manage Servers…**, and tools pick up the change the next time you open them. The trash button deletes a server straight away, with no confirmation.
 
 ---
 
 ## Common features
 
 - **Step bar**: most tools show a step bar at the top (for example *Connect → Options → Scan → Results*) so you can see where you are.
-- **HTML reports**: many tools can **Export HTML**. Reports are single, self-contained files that open in any browser. You can set the accent colour and add your organisation's name and logo in [Preferences](Preferences#report-branding).
+- **HTML reports**: many tools can **Export HTML**. Reports are single, self-contained files that open in any browser. In [Preferences](Preferences#report-theme) you can set the accent colour (used by Compare and Wipe reports) and add your organisation's name and logo (used by Compare, Wipe, PPPC Analyser, Smart Group Audit and Unused reports).
 - **Drag and drop**: tools that work on a local app or package (Inspector, PPPC Analyser, System Extensions, Web Content Filter, Notifications, and the Icons **Extract from .app** window) accept a file dropped onto the window. If you drop several files, only the first one is used.

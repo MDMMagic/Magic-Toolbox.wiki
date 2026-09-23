@@ -3,25 +3,27 @@
 Magic Toolbox works with either a **Jamf Pro API client** (recommended) or a **Jamf Pro user account**. Give the account only the privileges for the tools you use.
 
 At the start of each session, the app shows which privileges are **Allowed** and which are **Denied**. Usually you can click **Proceed Anyway →** if something is missing, but any action that needs it will fail. There are two exceptions:
-- If the app can't read the account's own privileges (see below), you have to fix that first.
-- Profile uploads stop if **Create macOS Configuration Profiles** is missing.
+- If the app can't read the account's own privileges (see below), you have to fix that first. You go back to the Connect step with a message that names the missing privilege.
+- Profile uploads stop if **Create macOS Configuration Profiles** is missing, or if the app can't read the account's privileges.
 
 > Privilege names below match the ones in **Jamf Pro → Settings → System → API Roles and Clients**. Jamf sometimes renames privileges between versions. If a name doesn't match exactly, pick the nearest one.
 
 ## Privileges every account needs
 
-To show you the permission check, Magic Toolbox reads the account's own privileges. That needs:
+To show you the permission check, and before every profile upload, Magic Toolbox reads the account's own privileges. That needs:
 
 | Account type | Extra privilege needed |
 |---|---|
 | API client | **Read API Integrations** and **Read API Roles** |
 | Username & password | **Read Accounts** |
 
-If these are missing, the app tells you which privilege to add and where to find it in Jamf Pro.
+For an API client, the app finds the API client whose Client ID matches yours, then collects the privileges from every API role assigned to it. For a username and password, it finds the account with that username and reads its privileges.
 
-> **Username & password accounts:** the check reads privileges assigned to the account directly. Privileges that come only from a Jamf Pro **group** the account belongs to may show as *Denied*, even though they work. An API client avoids this.
+If these privileges are missing, the app tells you which privilege to add and where to find it in Jamf Pro.
 
-The **[Compare](Compare)** tool is an exception. It tests access by making read requests, so it doesn't need the extra privileges above.
+> **Username & password accounts:** the check reads privileges assigned to the account directly. Privileges that come only from a Jamf Pro **group** the account belongs to may show as *Denied*, even though they work. Profile uploads can't skip this check, so they're refused. An API client avoids this.
+
+The **[Compare](Compare)** tool is an exception. It tests access by making a read request to each endpoint it uses, so it doesn't need the extra privileges above. In Instances mode it only tests the first server.
 
 ---
 
@@ -35,18 +37,18 @@ The **[Compare](Compare)** tool is an exception. It tests access by making read 
 | **[Compare](Compare)**: Instances mode | Read Policies, Read macOS Configuration Profiles, Read Smart Computer Groups, Read Static Computer Groups, Read Scripts, Read Computer Extension Attributes, Read Packages (on **each** server) |
 | **[Profile Conflicts](Profile-Conflicts)** | Read macOS Configuration Profiles, Read iOS Configuration Profiles |
 | **[Smart Group Audit](Smart-Group-Audit)** | Read Smart Computer Groups, Read Smart Mobile Device Groups |
-| **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles |
+| **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles, Read Packages. To download package files from Jamf Cloud: **Read Jamf Cloud Distribution Service Files** |
 | **[Icons](Icons)**: scan | Read Policies. Optional: read access to Self Service branding and Enrollment Customizations to include branding images |
 
 ### Tools that change Jamf Pro
 
 | Tool | Privileges |
 |---|---|
-| **[Clone](Clone)**: source server | **Read** for every object type you clone |
+| **[Clone](Clone)**: source server | **Read** for every object type you clone. The check lists all 18 types, so you can ignore *Denied* rows for types you don't clone |
 | **[Clone](Clone)**: destination server(s) | **Read, Create, Update** for every object type you clone, plus **Create** for Categories, Scripts and Extension Attributes (created automatically as dependencies), **Read Packages** (to check for missing packages) and icon upload access (to copy Self Service icons) |
-| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe |
+| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges |
 | **[Restore](Restore)** | **Read, Create** for every object type in the backup |
-| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Smart Computer Groups. **Delete** for the same, only if you delete items from the results. The smart group row can show *Denied* even when the privilege is there. If so, use **Proceed Anyway →** |
+| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Smart Computer Groups. Scanning Packages or Scripts also reads every policy, so it needs **Read Policies** too. Packages also checks patch policies. If the account can't read them, that step is skipped quietly, and packages used only by patch policies show as unused. **Delete** for the same, only if you delete items from the results. The smart group row can show *Denied* even when the privilege is there. If so, use **Proceed Anyway →** |
 
 ### Profile builders (upload only)
 
@@ -54,6 +56,7 @@ The **[Compare](Compare)** tool is an exception. It tests access by making read 
 
 - **Create macOS Configuration Profiles**
 - **Read macOS Configuration Profiles** and **Update macOS Configuration Profiles** (used when a profile with the same name already exists and gets updated)
+- the privileges to read the account's own permissions (see [above](#privileges-every-account-needs)). The upload checks for **Create macOS Configuration Profiles** first, and stops if it can't read the account's privileges.
 
 ### Icons: uploads
 

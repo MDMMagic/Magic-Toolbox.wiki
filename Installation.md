@@ -51,4 +51,4 @@ Quit Magic Toolbox before you update. Closing the window isn't enough, because t
 3. Delete **Magic Toolbox.app** from `/Applications`.
 4. Optional: remove the app's settings and data by deleting:
    - `~/Library/Containers/au.mdmmagic.MagicToolbox`
-5. Optional: open **Keychain Access**, search for `MagicToolbox` and `magictoolbox`, and delete the saved Jamf credentials and licence entries.
+5. Optional: the Keychain entries aren't in that folder. Open **Keychain Access**, search for `mdmmagic`, and delete the saved Jamf credentials and licence entries.

@@ -7,22 +7,25 @@ Magic Toolbox needs to read the account's own permissions to show the permission
 
 **Permissions show *Denied*, but I know the account has them.**
 - **Username & password accounts:** privileges that come from a Jamf Pro **group** may not be detected. Click **Proceed Anyway →** (the actions will still work), or use an API client instead.
-- **API clients:** check that the client is **enabled** and that the role is actually assigned to it. Changes to a role can take a minute to apply.
+- **API clients:** check that the client is **enabled** and that the role is actually assigned to it. The app reads the privileges each time you connect, so after changing the role, go **Back** and connect again.
 - Jamf sometimes renames privileges between versions. If the tool works after **Proceed Anyway →**, you can ignore the warning.
 
-**I get a 401 or authentication error.**
+**I get *"Authentication failed — please check your credentials."***
 - API client: check the Client ID and Secret, check the client is **enabled**, and make sure the secret hasn't been regenerated.
 - Username & password: accounts that sign in only through SSO can't use the API directly. Use an API client.
 - Check the server address. Just `acme` becomes `acme.jamfcloud.com`. For on-premises servers, include `https://` and the port.
 
 **The connection times out.**
-Check that your Mac can reach the server (VPN, proxy, firewall). Requests time out after 30 seconds.
+Check that your Mac can reach the server (VPN, proxy, firewall). Each request times out after 30 seconds, and a network failure shows as *"Network error: …"*.
 
 **A tool fails partway through on a large server.**
 Very large servers can hit Jamf Pro API rate limits or time-outs. Run the tool again. Tools that only read are always safe to repeat. Turn on [debug logging](Preferences#debug-logging) for the tool to see which request failed.
 
 ## Licensing
 See [Licensing and Trial → Licence troubleshooting](Licensing-and-Trial#licence-troubleshooting).
+
+**All the tools are locked and the window says *Activate Magic Toolbox*.**
+The 72-hour trial has ended, or the licence was removed from this Mac. Enter your licence key. See [Licensing and Trial](Licensing-and-Trial#whats-locked-without-a-licence).
 
 ## The app
 
@@ -33,10 +36,10 @@ It's still running in the menu bar. Click the **wand** icon and choose **Open Ma
 Click the menu bar icon → **Quit Magic Toolbox** (⌘Q).
 
 **Where are my saved credentials?**
-In the macOS Keychain. Each tool saves its own. Use **Saved Servers** on the Home screen to share one set of credentials across all tools. See [Getting Started → Saved Servers](Getting-Started#saved-servers).
+In the macOS Keychain, on this Mac only. Each tool saves its own, and only when **Save credentials to Keychain** is on. Use **Saved Servers** on the Home screen to share one set of credentials across all tools. See [Getting Started → Saved Servers](Getting-Started#saved-servers).
 
 **Drag and drop does nothing.**
-Check the file type the tool accepts. Unsupported files are ignored. Inspector takes `.pkg`, `.mpkg` and `.app`. PPPC Analyser and Web Content Filter take `.app` only. Disk images (`.dmg`) aren't supported anywhere: mount the image first and drop what's inside.
+Check the file type the tool accepts. Unsupported files are ignored. Inspector takes `.pkg`, `.mpkg` and `.app`. PPPC Analyser and Notifications take `.app` and `.pkg`. System Extensions takes `.app`, `.systemextension` and `.pkg`. Web Content Filter and the Icons **Extract from .app** window take `.app` only. Disk images (`.dmg`) aren't supported anywhere: mount the image first and drop what's inside.
 
 ## Tool questions
 

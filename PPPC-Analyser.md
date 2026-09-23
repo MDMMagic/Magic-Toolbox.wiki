@@ -7,40 +7,45 @@ Writing a Privacy Preferences Policy Control profile by hand means looking up th
 ![PPPC Analyser](images/pppc-analyser.png)
 
 ## How to use it
-1. Drag a **`.app`** onto the window, or click **Choose App…**
-   > PPPC Analyser accepts **`.app` bundles only**. If you have an installer, install the app first and drop it from `/Applications`, or pull the app out of the package with [Inspector](Inspector).
-2. Review the app details: **Bundle ID**, **Code Req** (the designated code requirement) and **Team ID**.
-3. Review the detected permissions and untick any you don't want to pre-approve.
+1. Drag a **`.app`** or **`.pkg`** onto the window, or click **Choose App…**
+   > **Use the installed `.app` if you can.** From a `.pkg`, PPPC Analyser reads the app's `Info.plist` from inside the package, but it can't read the code signature. **Code Req** and **Team ID** aren't available, entitlements aren't checked, and the generated profile has no `CodeRequirement`. You can also pull the app out of the package with [Inspector](Inspector).
+2. Review the app details: **Bundle ID**, **Code Req** (the designated code requirement) and **Team ID**. These are read from the app's code signature.
+3. Review the detected permissions. Untick any you don't want in the profile, and choose **Allow** or **Deny** for each one you keep. Everything starts as **Allow**, except Camera, Microphone and Screen Recording, which can only be **Deny** (see [Before you deploy](#before-you-deploy)).
 4. Choose an output:
 
 | Button | Output |
 |---|---|
 | **Save Profile…** | `PPPC-<bundleID>.mobileconfig` |
-| **Upload to Jamf…** | Creates a macOS Configuration Profile called **PPPC — <App>** in Jamf Pro, unscoped |
+| **Upload to Jamf…** | Creates a macOS Configuration Profile called **PPPC — <App>** in Jamf Pro, with your [prefix](Preferences#profile-name-prefixes) in front if you've set one |
 | **Export Report…** | HTML report: `PPPC Report.html` |
 | **Copy Report** | Plain-text summary on the clipboard |
 
-**Analyze Another App** starts over.
+**Save Profile…** and **Upload to Jamf…** are unavailable until at least one permission is ticked. **Analyze Another App** starts over.
+
+### What goes into the profile
+- One `com.apple.TCC.configuration-profile-policy` payload.
+- Under `Services`, one entry per ticked permission, with `Identifier` (the bundle ID), `IdentifierType` `bundleID`, `CodeRequirement` and `Authorization` (`Allow` or `Deny`).
+- The profile name is **PPPC — <App>**, with your prefix in front if you've set one. The profile is unsigned.
 
 ## What it detects
-PPPC Analyser reads the privacy usage descriptions in the app's `Info.plist` and its code-signing entitlements.
+PPPC Analyser reads the privacy usage descriptions in the app's `Info.plist` and the entitlements in its code signature. It uses the macOS Security framework for this and doesn't run any other tools. The app is never launched.
 
 | Permission | Detected from |
 |---|---|
-| Accessibility | `NSAccessibilityUsageDescription`, or the Apple Events automation entitlement |
+| Accessibility | `NSAccessibilityUsageDescription`, or the `com.apple.security.automation.apple-events` entitlement |
 | Camera | `NSCameraUsageDescription` |
 | Microphone | `NSMicrophoneUsageDescription` |
 | Address Book (Contacts) | `NSContactsUsageDescription` |
 | Calendar | `NSCalendarsUsageDescription` |
 | Reminders | `NSRemindersUsageDescription` |
 | Photos | `NSPhotoLibraryUsageDescription`, `NSPhotoLibraryAddUsageDescription` |
-| Screen Recording | Screen-capture entitlement or `NSScreenRecordingUsageDescription` |
-| Documents Folder | `NSDocumentsFolderUsageDescription`, or the app declares document types |
+| Screen Recording | `com.apple.security.screen-capture` entitlement or `NSScreenRecordingUsageDescription` |
+| Documents Folder | `NSDocumentsFolderUsageDescription`, or the app declares document types (`CFBundleDocumentTypes`) |
 | Desktop Folder | `NSDesktopFolderUsageDescription` |
 | Downloads Folder | `NSDownloadsFolderUsageDescription` |
-| All Files (Full Disk Access) | `NSSystemAdministrationUsageDescription` or a full file-access entitlement |
-| Location Services | Any `NSLocation…UsageDescription` key |
-| Apple Events | `NSAppleEventsUsageDescription`, or `NSAppleScriptEnabled` |
+| All Files (Full Disk Access) | `NSSystemAdministrationUsageDescription` or the `com.apple.security.files.all` entitlement |
+| Location Services | `NSLocationUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSLocationAlwaysUsageDescription` or `NSLocationAlwaysAndWhenInUseUsageDescription` |
+| Apple Events | `NSAppleEventsUsageDescription`, or `NSAppleScriptEnabled` set to true |
 | Bluetooth | `NSBluetoothAlwaysUsageDescription` / `NSBluetoothPeripheralUsageDescription` |
 | Home | `NSHomeKitUsageDescription` |
 | Speech Recognition | `NSSpeechRecognitionUsageDescription` |
@@ -50,12 +55,14 @@ PPPC Analyser reads the privacy usage descriptions in the app's `Info.plist` and
 Detection is based on what the app **declares**. An app can still request something it hasn't declared, so test the app on a managed Mac.
 
 ## Before you deploy
-Apple limits what MDM can pre-approve. For example, **Camera** and **Microphone** always need the user's approval, and **Screen Recording** can at most be left for standard users to approve themselves. The generated profile follows these rules. Untick anything that doesn't apply, and test the profile on one Mac before scoping it widely.
+Apple limits what MDM can pre-approve. **Camera**, **Microphone** and **Screen Recording** can't be silently approved: the user always has to grant them. PPPC Analyser only offers **Deny** for these three, and always writes `Deny` for them in the profile. Untick them if you don't want to block them. Untick anything else that doesn't apply, and test the profile on one Mac before scoping it widely.
 
 ## Troubleshooting
 | Message / symptom | Fix |
 |---|---|
 | Code Req shows *"(not signed)"* | The app is unsigned. A PPPC profile for it won't work. |
+| Code Req shows *"(not available…)"* | You dropped a `.pkg`. Install the app and drop the `.app` to get the code requirement. |
+| *No application bundle found inside the package.* | The package's payload couldn't be read or has no app. Drop the installed `.app` from `/Applications` instead. |
 | Upload fails with *Permission denied* | The account needs **Create macOS Configuration Profiles**. |
 
-**Uploading:** see [Uploading generated profiles](Uploading-Profiles).
+**Uploading:** the profile is uploaded unsigned, at **Computer** level, with no scope or category. If a profile with the same name exists, it's updated. See [Uploading generated profiles](Uploading-Profiles).

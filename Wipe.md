@@ -43,12 +43,12 @@ Enter the server details. Two options are on this screen:
 - **Skip backup**: turns off the backup. **Not recommended.** Without a backup nothing can be recovered.
 - **Retry passes** (1–10, default **5**): how many extra attempts Wipe makes at deletions that failed, usually because something else still depended on the object.
 
-Click **Connect & Check Permissions**. Wipe checks **Read** and **Delete** for every type.
+Click **Connect & Check Permissions**. Wipe checks **Read** and **Delete** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
 
 ![Wipe: connect](images/wipe-connect.png)
 
 ### 2. Back up
-Choose where to save the backup, for example `JamfWipe_Backup_20260922_141500.json`. If you cancel this dialog, you go back to the start.
+Choose where to save the backup. The suggested name is `JamfWipe_Backup_<yyyyMMdd_HHmmss>.json`, for example `JamfWipe_Backup_20260922_141500.json`. If you cancel this dialog, you go back to the start. With **Skip backup** ticked there's no dialog and nothing is saved, but Wipe still scans the server.
 
 Wipe then:
 1. lists every object on the server
@@ -58,8 +58,9 @@ Wipe then:
 ![Wipe: creating the backup](images/wipe-backup.png)
 
 ### 3. Select what to wipe
-- Tick a type to include all of it, or click **Choose…** (or the type's name) to pick individual items.
+- Tick a type to include all of it, or click **Choose…** (or the type's name) to pick individual items. In the item list, **Use All** selects every item of that type.
 - **Select All** / **Select None** work across all types.
+- Types that failed to load, or that you don't have access to, show **0** items.
 
 ![Wipe: select what to wipe](images/wipe-select.png)
 
@@ -69,7 +70,7 @@ Wipe then:
 - *Script "Rename Mac" is used by 3 policies: …*
 - *Package "Chrome.pkg" is deployed by 2 policies: …*
 
-**Auto-resolve** adds the groups that depend on your selection, so the deletions don't fail.
+**Auto-resolve** adds the groups that depend on your selection (groups that use a selected EA, or that refer to a selected group through *member of*), so the deletions don't fail. Click **Continue →** when you're ready.
 
 ![Wipe: choose individual items](images/wipe-choose-items.png)
 
@@ -81,24 +82,32 @@ The confirmation screen shows:
   - **policies scoped to a selected computer group**, including through exclusions or limitations
 - **Related Items Detected**: other objects that block a deletion or use something you're deleting, for example a policy that runs a script you're removing, or an App Installer scoped to a group you're removing. **None of these are ticked.** Tick the ones you also want deleted.
 
-Tick **"I understand this will permanently delete the selected objects and cannot be undone."**, then click **DELETE EVERYTHING SELECTED**.
+Tick **"I understand this will permanently delete the selected objects and cannot be undone."**, then click **DELETE EVERYTHING SELECTED**. The button stays disabled until the box is ticked. **Cancel — Go Back** returns to the selection.
 
 ![Wipe: point of no return](images/wipe-confirm.png)
 
 ### 5. Wiping
-Objects are deleted one at a time. Deletions that fail are retried in later passes, up to the **Retry passes** limit. Retrying stops early if a pass deletes nothing new.
+Objects are deleted one at a time, in the order listed in [What can be wiped](#what-can-be-wiped). Deletions that fail are retried in later passes, up to the **Retry passes** limit. Retrying stops early if a pass deletes nothing new.
+
+App Installers are deleted last. A computer group or category that an App Installer still uses fails on the first pass, then is retried once the App Installer has gone.
+
+*No category assigned* and *Unknown* are never deleted. They're listed as **Skipped – Protected**.
 
 **Abort Wipe** asks you to confirm, lets the current deletion finish, then stops and shows partial results.
 
 ### 6. Summary
-The summary shows counts for **Deleted**, **Skipped** and **Failed**, a table you can filter, and **Export HTML** (`WipeResults_<server>.html`).
+The summary shows counts for **Deleted**, **Skipped** and **Failed**, and a table (Category, Object, Outcome) you can filter. Failed rows show the error from Jamf Pro.
+
+**Export HTML** saves `WipeResults_<server>.html`. It has the totals, a table of every object and its outcome, and a warning if the wipe was aborted. It uses the organisation name and logo from [Preferences](Preferences#report-branding). **Done** takes you back to the start.
 
 ## The backup file
-- JSON, readable in any text editor.
-- Contains the full configuration of every supported object on the server when the backup was taken, including script contents.
+- Saved where you chose in step 2. Magic Toolbox doesn't keep another copy.
+- JSON, readable in any text editor. It holds `createdAt` (the time of the backup, in UTC), `serverURL` and a list of `items`. Each item has its `category`, `id`, `name`, `endpoint`, `useProAPI` and a `payload`.
+- The `payload` is the object's full record from Jamf Pro: Classic API XML for most types, and Jamf Pro API JSON for prestages, buildings, departments, API integrations and API roles.
+- Contains the full configuration of every supported object on the server when the backup was taken, including script contents, extension attribute scripts and configuration profile payloads. It doesn't include the credentials you connected with.
 - **Not encrypted.** Keep it somewhere safe.
 - Can be used by [Restore](Restore) on the same server or a different one.
-- **App Installers** are listed in the backup but can't be restored.
+- **App Installers** are listed in the backup but can't be restored. Any object whose details couldn't be read during the backup is also saved without a payload, and can't be restored.
 
 ## Tips
 - **Always keep the backup** until you're sure you don't need anything from it.
