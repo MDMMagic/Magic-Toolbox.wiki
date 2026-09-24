@@ -4,7 +4,7 @@
 
 Use Clone to promote configuration from TEST to PROD, set up a new tenant from a known-good template, or keep several environments in step. The source server is only ever read. Clone never changes it.
 
-> ⚠️ **Clone writes to your destination servers.** If an object with the **same name** already exists on a destination, it is **overwritten**. There is no undo. Try it on a non-production destination first.
+> ⚠️ **Clone writes to your destination servers.** If an object with the **same name** already exists on a destination, it is **overwritten**. Clone asks you first, but once you confirm there is no undo. Try it on a non-production destination first.
 
 ## What can be cloned
 
@@ -44,7 +44,7 @@ Click **Review →**.
 | Option | Result |
 |---|---|
 | **No Scope** *(default)* | Objects arrive with an **empty scope**: no targets, exclusions or limitations. Nothing is deployed until you scope it on the destination. |
-| **Clone Scope** | Scope is copied exactly as it is on the source. Groups, buildings and so on that the scope refers to must already exist on the destination, or be included in this clone. |
+| **Clone Scope** | Scope is copied from the source. Computer and mobile device groups in the scope, exclusions and limitations are matched **by name** to the groups on each destination, and their IDs are changed to the destination's. A group with no same-named match on the destination is **removed** from the scope, so the clone never points at an unrelated group that happens to have the same ID. Buildings, departments and so on must already exist on the destination, or be included in this clone. |
 
 **Dependencies**: Clone checks what your selected objects rely on:
 
@@ -73,7 +73,11 @@ Clone checks **Read, Update and Create** on each destination, for the types you 
 > **The clone starts as soon as you click Continue → (or Proceed Anyway →)** on the destination permission screen. Review your selection before this step.
 
 ### 5. Cloning
-Missing categories, scripts and EAs (the dependencies above) are created first. Then your selected objects are copied type by type, in the order shown in [What can be cloned](#what-can-be-cloned): infrastructure, scripts, EAs, smart groups, static groups, policies and profiles, then apps. Each type is copied to every destination before the next type starts.
+First, Clone checks each destination for objects with the same name as the ones you selected. If it finds any, it pauses and shows **Overwrite N Existing Objects?**, listing them as *Type: 'Name' on server* (the first 8, then *…and N more*):
+- **Overwrite & Continue** runs the clone.
+- **Cancel** goes back to the destination permission screen. Nothing has been changed on any destination.
+
+Missing categories, scripts and EAs (the dependencies above) are then created. After that, your selected objects are copied type by type, in the order shown in [What can be cloned](#what-can-be-cloned): infrastructure, scripts, EAs, smart groups, static groups, policies and profiles, then apps. Each type is copied to every destination before the next type starts.
 
 Clone matches objects **by exact name** (including capitalisation) within each type:
 - **No match on the destination:** the object is **created**.

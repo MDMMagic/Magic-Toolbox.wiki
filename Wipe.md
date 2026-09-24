@@ -33,14 +33,21 @@ Nothing is selected by default. Types are deleted in this order:
 20. API Integrations
 21. API Roles
 22. App Installers
+23. Jamf Pro Accounts (admin login accounts)
+24. Jamf Users (the users in inventory, used for assignment and LDAP)
 
 > ⚠️ Wiping **API Integrations** or **API Roles** can remove the API client Magic Toolbox itself is using. If that happens, later deletions fail.
+
+> 🛡️ **Administrator lockout protection.** Wipe won't delete every enabled full-access administrator account. If your **Jamf Pro Accounts** selection would do that, or if every account is selected, a red warning appears and you can't continue until you untick at least one enabled administrator. Enabled administrators are marked **Admin** in the item list. An account counts as one when it has **Full Access**, the **Administrator** privilege set and is **Enabled**.
+>
+> Jamf Pro Accounts are listed in the backup by name only, not their full record, so [Restore](Restore) can't re-create them. Jamf Users are backed up in full.
 
 ## How to use it
 
 ### 1. Connect
-Enter the server details. Two options are on this screen:
+Enter the server details. Three options are on this screen:
 - **Skip backup**: turns off the backup. **Not recommended.** Without a backup nothing can be recovered.
+- **Backup passphrase**: the backup file is encrypted with this passphrase (shown when **Skip backup** is off). You need it again to open the backup in [Restore](Restore). **It can't be recovered if you lose it.** If you leave it empty, Wipe stops before the backup and asks for one.
 - **Retry passes** (1–10, default **5**): how many extra attempts Wipe makes at deletions that failed, usually because something else still depended on the object.
 
 Click **Connect & Check Permissions**. Wipe checks **Read** and **Delete** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
@@ -98,14 +105,15 @@ App Installers are deleted last. A computer group or category that an App Instal
 ### 6. Summary
 The summary shows counts for **Deleted**, **Skipped** and **Failed**, and a table (Category, Object, Outcome) you can filter. Failed rows show the error from Jamf Pro.
 
-**Export HTML** saves `WipeResults_<server>.html`. It has the totals, a table of every object and its outcome, and a warning if the wipe was aborted. It uses the organisation name and logo from [Preferences](Preferences#report-branding). **Done** takes you back to the start.
+**Export HTML** saves `WipeResults_<server>.html`. It has the totals, a section per type with each object's outcome (filter by **Deleted**, **Skipped** or **Failed**), and a warning if the wipe was aborted. It uses the organisation name and logo from [Preferences](Preferences#report-branding). **Done** takes you back to the start.
 
 ## The backup file
 - Saved where you chose in step 2. Magic Toolbox doesn't keep another copy.
-- JSON, readable in any text editor. It holds `createdAt` (the time of the backup, in UTC), `serverURL` and a list of `items`. Each item has its `category`, `id`, `name`, `endpoint`, `useProAPI` and a `payload`.
+- **Encrypted** with the passphrase you entered in step 1 (AES-GCM). The file can't be read in a text editor, and [Restore](Restore) rejects it if the passphrase is wrong or the file has been changed.
+- Once decrypted, it's JSON. It holds `createdAt` (the time of the backup, in UTC), `serverURL` and a list of `items`. Each item has its `category`, `id`, `name`, `endpoint`, `useProAPI` and a `payload`.
 - The `payload` is the object's full record from Jamf Pro: Classic API XML for most types, and Jamf Pro API JSON for prestages, buildings, departments, API integrations and API roles.
 - Contains the full configuration of every supported object on the server when the backup was taken, including script contents, extension attribute scripts and configuration profile payloads. It doesn't include the credentials you connected with.
-- **Not encrypted.** Keep it somewhere safe.
+- The key is derived from the passphrase with PBKDF2-HMAC-SHA256 (600,000 iterations), which slows down anyone trying to guess it. Use a long passphrase, and still keep the file somewhere safe.
 - Can be used by [Restore](Restore) on the same server or a different one.
 - **App Installers** are listed in the backup but can't be restored. Any object whose details couldn't be read during the backup is also saved without a payload, and can't be restored.
 

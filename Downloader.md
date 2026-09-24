@@ -13,10 +13,10 @@ Useful for backups, code review, keeping Jamf content in Git, or reusing a scrip
    - macOS Config Profiles
    - iOS Config Profiles
 3. Use **Filter…** to find items, then either:
-   - click the **download** button on a single row and choose where to save it, or
+   - click the **download** button on a single row and choose where to save it (row buttons are unavailable while another download is running, so downloads happen one at a time), or
    - tick several items (or **Select All**) and click **Download Selected**, then choose a folder.
 4. Each row shows ✅ or ❌ (with the error).
-5. After downloading, click **Export Report (N)** for an HTML summary, saved where you choose as `DownloadReport_<server>_<yyyyMMdd_HHmmss>.html`. It lists every download attempted since you connected, across all types: type, name, saved file name and outcome, with Downloaded and Failed totals.
+5. After downloading, click **Export Report (N)** for an HTML summary, saved where you choose as `DownloadReport_<server>_<yyyyMMdd_HHmmss>.html`. It lists every download attempted since you connected, grouped by type, with each item's name, saved file name and outcome (filter by **Downloaded** or **Failed**), and Downloaded and Failed totals.
 6. **Disconnect** when you're finished. This also clears the report history.
 
 ![Downloader: browse scripts](images/downloader.png)

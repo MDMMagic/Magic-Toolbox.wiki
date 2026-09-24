@@ -12,7 +12,7 @@
 
 ## Install
 
-1. Go to the **[Releases page](https://github.com/MDMMagic/MagicToolBox/releases)** and open the latest release.
+1. Go to the **[Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases)** and open the latest release.
 2. Under **Assets**, download the `.pkg` installer.
 3. Double-click the `.pkg` and follow the installer. You'll need an administrator password. The installer puts **Magic Toolbox.app** in your Applications folder.
 4. Open **Magic Toolbox** from Applications or Launchpad.
@@ -20,7 +20,7 @@
 When the app first opens, your **72-hour free trial** starts. You don't need a licence key to try every tool.
 
 ### Signed and notarised
-The installer and app are signed by MDM Magic and **notarised by Apple**, so macOS opens them without any Gatekeeper warnings. If macOS says the installer can't be opened or is damaged, delete it and download it again from the official [Releases page](https://github.com/MDMMagic/MagicToolBox/releases).
+The installer and app are signed by MDM Magic and **notarised by Apple**, so macOS opens them without any Gatekeeper warnings. If macOS says the installer can't be opened or is damaged, delete it and download it again from the official [Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases).
 
 ## Deploying with Jamf Pro
 
@@ -38,7 +38,7 @@ Because Magic Toolbox comes as a standard `.pkg`, you can deploy it to your admi
 
 ## Updating
 
-Download the newer `.pkg` from the [Releases page](https://github.com/MDMMagic/MagicToolBox/releases) and install it over the top of the old version. You keep your licence activation, saved servers, saved credentials, preferences and Login Item Profiles rule sets.
+Download the newer `.pkg` from the [Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases) and install it over the top of the old version. You keep your licence activation, saved servers, saved credentials, preferences and Login Item Profiles rule sets.
 
 Quit Magic Toolbox before you update. Closing the window isn't enough, because the app keeps running in the menu bar. Click the **wand** icon in the menu bar and choose **Quit Magic Toolbox** (⌘Q).
 

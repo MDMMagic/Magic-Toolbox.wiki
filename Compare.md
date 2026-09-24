@@ -60,7 +60,7 @@ Summary cards show, for each section, the **total** number of names, how many ar
 Each section shows a grid with a ✓ for every instance an object exists on. Search by name, or filter by:
 - **All**: every object
 - **All N**: objects on every instance
-- **Partial**: objects on exactly two instances (shown with 3 or 4 instances only)
+- **Partial**: objects on more than one instance but not all of them (shown with 3 or 4 instances only)
 - **Unique**: objects on only one instance
 
 Names must match exactly, including capitalisation, to count as the same object.
@@ -82,6 +82,7 @@ Click **Export HTML Report**. The report opens in your browser once it's saved, 
 
 ## Good to know
 - Compare works **by name**, not by contents. Two policies called *Install Chrome* with different settings count as *shared*. To compare actual settings, use [Downloader](Downloader) to export items from each server and compare the files.
+- In Computers mode, pick two **different** computers. Choosing the same one twice shows *"Choose two different computers to compare."* If the connection to Jamf Pro has been lost, Compare says so and takes you back to the Connect step.
 - The permission check covers Instance 1. Make sure the accounts for Instances 2–4 have the same read privileges.
 - Credentials for Instances 2–4 are only saved to the Keychain with a full licence (see [Licensing](Licensing-and-Trial#the-free-trial)).
 

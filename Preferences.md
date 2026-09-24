@@ -20,10 +20,10 @@ Prefixes apply to [PPPC Analyser](PPPC-Analyser), [Login Item Profiles](Login-It
 The profile name can also be edited in System Extensions and Web Content Filter before you save.
 
 ## Report Theme
-The accent colour used in exported HTML reports from [Compare](Compare) and [Wipe](Wipe): **Purple** (default), **Blue**, **Green**, **Red** or **Teal**. Other tools' reports don't use it.
+The accent colour used in every exported HTML report: **Purple** (default), **Blue**, **Green**, **Red** or **Teal**.
 
 ## Report Branding
-Put your organisation on exported HTML reports from [Compare](Compare), [Wipe](Wipe), [PPPC Analyser](PPPC-Analyser), [Smart Group Audit](Smart-Group-Audit) and [Unused](Unused):
+Put your organisation on every exported HTML report, from [Clone](Clone), [Compare](Compare), [Wipe](Wipe), [Disable](Disable), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Unused](Unused), [PPPC Analyser](PPPC-Analyser) and [Downloader](Downloader):
 - **Organisation**: a name shown in the report header, e.g. *Acme Corp*
 - **Upload Logo…**: an image shown in the top-left corner of reports. You can choose a PNG, JPEG, GIF, TIFF or BMP file (PNG or JPEG recommended). The app shrinks it to fit within 400 × 160 pixels and keeps a PNG copy in its preferences, so you can move or delete the original. **Remove Logo** clears it.
 
@@ -46,16 +46,16 @@ The starting values the [Notifications](Notifications) tool uses whenever you dr
 | Critical Alert Enabled | Off |
 
 ## Debug Logging
-Turn on detailed logging for individual tools. Each of the 15 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
+Turn on detailed logging for individual tools. Each of the 18 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
 
 ![Debug Logging settings](images/preferences-debug-logging.png)
 
 - Logs are **held in memory only** and are **cleared when the app quits**. Nothing is written to disk.
-- Each entry has a time, the tool name and a message. Messages include things like server host names, object names and the error text Jamf Pro returns. Passwords, client secrets and tokens aren't logged.
+- Each entry has a time, the tool name and a message. Messages include things like server host names, object names and the error text Jamf Pro returns. Passwords, client secrets and tokens aren't logged. As a safeguard, anything that looks like one (a `Bearer` token, or a value after *password*, *passphrase*, *secret*, *client secret*, *API key* or *token*) is replaced with `[REDACTED]` before it's stored.
 - **View Logs** opens the full log viewer, newest entries first. You can filter by tool, **Search messages…** and **Copy** the entries shown. **Clear** empties the log for the selected tool, or all of it.
 - The **Debug Log** button in the toolbar opens a quick viewer, oldest entries first, with a filter for each tool that has entries and **Clear**.
 - **Clear All** empties the log.
 
 ![Debug log viewer](images/debug-log-viewer.png)
 
-**When reporting an issue:** turn on logging for the tool, reproduce the problem, then open **Preferences → Debug Logging → View Logs**, click **Copy** and paste the log into your [GitHub issue](https://github.com/MDMMagic/MagicToolBox/issues). Check the log first and remove anything you consider sensitive, such as server names or object names.
+**When reporting an issue:** turn on logging for the tool, reproduce the problem, then open **Preferences → Debug Logging → View Logs**, click **Copy** and paste the log into your [GitHub issue](https://github.com/MDMMagic/Magic-Toolbox/issues). Check the log first and remove anything you consider sensitive, such as server names or object names.

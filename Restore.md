@@ -1,6 +1,6 @@
 # Restore
 
-**Re-create objects from a Wipe backup file on any Jamf Pro server.**
+**Re-create objects from a Wipe or Unused backup file on any Jamf Pro server.**
 
 Restore is how you undo [Wipe](Wipe). You can also use it to copy a few objects from an old backup onto a different server.
 
@@ -9,12 +9,16 @@ Restore is how you undo [Wipe](Wipe). You can also use it to copy a few objects 
 ## How to use it
 
 ### 1. Open a backup
-Click **Choose Backup File…** and pick a `JamfWipe_Backup_*.json` file made by [Wipe](Wipe). The screen shows when the backup was taken (in UTC), the server it came from, and how many items can be restored. If the file has no restorable items, Restore shows an error and doesn't continue. Restore only reads the backup file. It never changes it.
+Click **Choose Backup File…** and pick a `JamfWipe_Backup_*.json` file made by [Wipe](Wipe), or an `Unused_*_Backup_*.json` file made by [Unused](Unused) before it deleted items. In **Enter Backup Passphrase**, type the passphrase used when the backup was made, then click **Decrypt & Continue**. A wrong passphrase, or a file that's been changed, shows *"Incorrect passphrase, or the backup file is corrupt or has been tampered with."*
+
+Restore only opens encrypted backups. Backups saved as plain JSON by older versions of Magic Toolbox can't be opened.
+
+The screen then shows when the backup was taken (in UTC), the server it came from, and how many items can be restored. If the file has no restorable items, Restore shows an error and doesn't continue. Restore only reads the backup file. It never changes it.
 
 ![Restore: open a backup file](images/restore-open-backup.png)
 
 ### 2. Connect
-Connect to the **Target Jamf Pro** server where the items should be created, then click **Connect & Check Permissions**. This can be the original server or a different one. Restore goes straight to selection without showing a permission summary, so make sure the account has **Read** and **Create** for each type in the backup.
+Connect to the **Target Jamf Pro** server where the items should be created, then click **Connect & Check Permissions**. This can be the original server or a different one. The permission screen checks **Read** and **Create** for each type in the backup. Click **Continue →** (or **Proceed Anyway →** if some checks failed), or **Back** to change the server.
 
 ### 3. Select
 - Items are grouped by type, in alphabetical order. Use **All** / **None** for a type, or **Select All** / **Deselect All** for everything.

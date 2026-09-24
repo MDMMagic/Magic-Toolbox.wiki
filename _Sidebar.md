@@ -12,10 +12,13 @@
 - [Compare](Compare)
 - [Wipe](Wipe)
 - [Restore](Restore)
+- [Disable](Disable)
 
 **Audit**
 - [Profile Conflicts](Profile-Conflicts)
 - [Smart Group Audit](Smart-Group-Audit)
+- [Account Audit](Account-Audit)
+- [Cert & Token Expiry](Cert-and-Token-Expiry)
 - [Unused](Unused)
 
 **Profile builders**
@@ -37,4 +40,4 @@
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 
 ---
-[⬇️ Download latest](https://github.com/MDMMagic/MagicToolBox/releases/latest)
+[⬇️ Download latest](https://github.com/MDMMagic/Magic-Toolbox/releases/latest)

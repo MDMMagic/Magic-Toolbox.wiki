@@ -2,7 +2,7 @@
 
 ## The Home screen
 
-When you open Magic Toolbox you see a grid of all 15 tools. Click a tool to open it.
+When you open Magic Toolbox you see a grid of all 18 tools. Click a tool to open it.
 
 ![The Home screen](images/home.png)
 
@@ -37,9 +37,8 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 
 1. **Jamf Pro Instance**: your server address.
    - Typing just the tenant name, for example `acme`, fills in `acme.jamfcloud.com`.
-   - `https://` is added if you leave it out.
-   - On-premises servers work too: enter the full URL, including the port if you use one, e.g. `https://jamf.acme.com:8443`.
-   - If you enter an `http://` address you'll see a warning, because credentials would be sent unencrypted. Only do this on an isolated private network.
+   - Magic Toolbox always connects over HTTPS. `https://` is added if you leave it out, and an `http://` address is changed to `https://`.
+   - On-premises servers work too: enter the full URL, including the port if you use one, e.g. `https://jamf.acme.com:8443`. The server needs a valid certificate your Mac trusts and TLS 1.2 or later.
 2. **Authentication**, one of:
    - **API Client (OAuth)**: a Client ID and Client Secret. **Recommended.**
    - **Username & Password**: a Jamf Pro user account.
@@ -52,7 +51,7 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 - **API Client (OAuth)**: the app requests an access token from `/api/oauth/token` with the client credentials grant.
 - **Username & Password**: the app requests a token from `/api/v1/auth/token` with basic authentication.
 
-The access token is kept in memory only and is never saved. When it expires, the app signs in again with the same credentials. Each request times out after 30 seconds.
+The access token is kept in memory only and is never saved. When it expires, the app signs in again with the same credentials. When a step finishes, the app asks Jamf Pro to revoke the token, so it can't be used again (see the [Security FAQ](Security-FAQ#are-api-tokens-destroyed-after-use)). Each request times out after 30 seconds.
 
 ![Connect form](images/connect-form.png)
 
@@ -102,5 +101,5 @@ The display name, URL, authentication type, username and Client ID are kept in t
 ## Common features
 
 - **Step bar**: most tools show a step bar at the top (for example *Connect → Options → Scan → Results*) so you can see where you are.
-- **HTML reports**: many tools can **Export HTML**. Reports are single, self-contained files that open in any browser. In [Preferences](Preferences#report-theme) you can set the accent colour (used by Compare and Wipe reports) and add your organisation's name and logo (used by Compare, Wipe, PPPC Analyser, Smart Group Audit and Unused reports).
+- **HTML reports**: many tools can **Export HTML**. Reports are single, self-contained files that open in any browser. They all share one layout: a header, summary cards, collapsible sections you can search and filter, **Expand all** / **Collapse all**, and a light/dark switch that's remembered across every Magic Toolbox report. In [Preferences](Preferences#report-theme) you can set the accent colour and add your organisation's name and logo, used by every report.
 - **Drag and drop**: tools that work on a local app or package (Inspector, PPPC Analyser, System Extensions, Web Content Filter, Notifications, and the Icons **Extract from .app** window) accept a file dropped onto the window. If you drop several files, only the first one is used.

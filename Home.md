@@ -2,9 +2,9 @@
 
 **An all-in-one Jamf Pro admin suite for macOS, by [MDM Magic](https://mdmmagic.au).**
 
-Magic Toolbox gives you 15 tools in one Mac app. They cover the jobs Jamf Pro admins keep coming back to: copying configuration between servers, finding conflicting profiles, auditing smart groups, building privacy and system extension profiles, inspecting installers, and cleaning up test servers.
+Magic Toolbox gives you 18 tools in one Mac app. They cover the jobs Jamf Pro admins keep coming back to: copying configuration between servers, finding conflicting profiles, auditing smart groups and admin accounts, watching certificate and token expiry, building privacy and system extension profiles, inspecting installers, and cleaning up test servers.
 
-> **Download:** get the latest installer (`.pkg`) from the **[Releases page](https://github.com/MDMMagic/MagicToolBox/releases/latest)**. It installs **Magic Toolbox.app** in your Applications folder. See [Installation](Installation).
+> **Download:** get the latest installer (`.pkg`) from the **[Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases/latest)**. It installs **Magic Toolbox.app** in your Applications folder. See [Installation](Installation).
 
 ![Magic Toolbox home screen](images/home.png)
 
@@ -32,15 +32,18 @@ Magic Toolbox gives you 15 tools in one Mac app. They cover the jobs Jamf Pro ad
 |---|---|---|
 | **[Clone](Clone)** | Copies policies, profiles, groups, scripts, EAs, apps and more from one server to one or more others | ✏️ Yes (destinations) |
 | **[Compare](Compare)** | Compares two computers, or 2–4 Jamf Pro servers, side by side | 👁️ Read-only |
-| **[Wipe](Wipe)** | Backs up a DEV or TEST server, then deletes the objects you choose | 🗑️ Yes (deletes) |
-| **[Restore](Restore)** | Re-creates objects from a Wipe backup file | ✏️ Yes (creates) |
+| **[Wipe](Wipe)** | Makes an encrypted backup of a DEV or TEST server, then deletes the objects you choose | 🗑️ Yes (deletes) |
+| **[Restore](Restore)** | Re-creates objects from an encrypted Wipe or Unused backup file | ✏️ Yes (creates) |
+| **[Disable](Disable)** | Disables policies and Jamf Pro accounts, and removes scope from profiles, restricted software and apps, without deleting anything | ✏️ Yes (disables) |
 
 ### Audit and health checks
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[Profile Conflicts](Profile-Conflicts)** | Finds configuration profiles that manage the same payloads or keys on the same devices | 👁️ Read-only |
 | **[Smart Group Audit](Smart-Group-Audit)** | Checks smart groups for empty, overly complex, duplicate, contradictory and looping criteria | 👁️ Read-only |
-| **[Unused](Unused)** | Finds unused packages and scripts, unscoped profiles, disabled policies and smart groups with no criteria | 🗑️ Optional delete |
+| **[Account Audit](Account-Audit)** | Lists Jamf Pro admin accounts, API roles and API clients, and flags broad-access clients and single-admin risk | 👁️ Read-only |
+| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Shows when the APNs push certificate, ADE tokens and VPP tokens expire | 👁️ Read-only |
+| **[Unused](Unused)** | Finds unused packages, scripts, dock items and categories, unscoped profiles, apps and restricted software, disabled policies, empty smart groups and searches, and unlinked buildings, departments and network segments | 🗑️ Optional delete (encrypted backup first) |
 
 ### Profile builders
 | Tool | What it does | Changes Jamf? |
@@ -62,5 +65,5 @@ Magic Toolbox gives you 15 tools in one Mac app. They cover the jobs Jamf Pro ad
 
 ## Getting help
 
-- **Bugs and feature requests:** [open an issue](https://github.com/MDMMagic/MagicToolBox/issues). Include your Magic Toolbox version, your macOS version and, if you can, a [debug log](Preferences#debug-logging).
+- **Bugs and feature requests:** [open an issue](https://github.com/MDMMagic/Magic-Toolbox/issues). Include your Magic Toolbox version, your macOS version and, if you can, a [debug log](Preferences#debug-logging).
 - **Licensing and purchases:** [mdmmagic.au](https://mdmmagic.au)

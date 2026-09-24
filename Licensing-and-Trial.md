@@ -4,7 +4,7 @@ Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-
 
 ## The free trial
 
-- The trial starts the first time you open Magic Toolbox and lasts **72 hours**. It counts clock time from that first launch, so it keeps running while the app is closed.
+- The trial starts the first time you open Magic Toolbox and lasts **72 hours**. It counts clock time from that first launch, so it keeps running while the app is closed. The start date is kept in the macOS Keychain.
 - During the trial **every tool is fully usable**.
 - The toolbar badge shows how long is left, for example **Trial – 41h 12m**. You can see the same in **About (?)**: *"Free Trial — 41h 12m remaining"*.
 - When the trial ends, the main window changes to **Activate Magic Toolbox**, with a field for your licence key. This happens even if a tool is open.
@@ -60,7 +60,7 @@ Each successful activation or check gives the Mac a signed licence token that's 
 
 - If the token has more than 12 hours left, the app doesn't contact the server at all.
 - Otherwise it asks the server for a new token. If the server can't be reached but the token hasn't expired yet, the app stays licensed.
-- If the token has expired and the server still can't be reached, a **72-hour grace period** starts. It starts once and doesn't reset each time you open the app. During the grace period the app stays licensed.
+- If the token has expired and the server still can't be reached, a **72-hour grace period** starts. It starts once and doesn't reset each time you open the app. Its end date is kept in the macOS Keychain. During the grace period the app stays licensed.
 - If the app starts after the grace period has ended and still can't reach the server, it removes the licence key from this Mac. Once you're back online, activate the same key again. It's still linked to this Mac, so it activates straight away.
 
 Connect to the internet at any point before then and the licence renews the next time the app starts.

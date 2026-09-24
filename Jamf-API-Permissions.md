@@ -23,7 +23,7 @@ If these privileges are missing, the app tells you which privilege to add and wh
 
 > **Username & password accounts:** the check reads privileges assigned to the account directly. Privileges that come only from a Jamf Pro **group** the account belongs to may show as *Denied*, even though they work. Profile uploads can't skip this check, so they're refused. An API client avoids this.
 
-The **[Compare](Compare)** tool is an exception. It tests access by making a read request to each endpoint it uses, so it doesn't need the extra privileges above. In Instances mode it only tests the first server.
+The **[Compare](Compare)** tool is an exception. It tests access by making a read request to each endpoint it uses, so it doesn't need the extra privileges above. In Instances mode it only tests the first server. An unexpected error from a test request is shown as *Denied*, not *Allowed*.
 
 ---
 
@@ -37,6 +37,8 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 | **[Compare](Compare)**: Instances mode | Read Policies, Read macOS Configuration Profiles, Read Smart Computer Groups, Read Static Computer Groups, Read Scripts, Read Computer Extension Attributes, Read Packages (on **each** server) |
 | **[Profile Conflicts](Profile-Conflicts)** | Read macOS Configuration Profiles, Read iOS Configuration Profiles |
 | **[Smart Group Audit](Smart-Group-Audit)** | Read Smart Computer Groups, Read Smart Mobile Device Groups |
+| **[Account Audit](Account-Audit)** | Read Accounts, Read API Integrations, Read API Roles |
+| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Push Certificates, Automated Device Enrollment and Volume Purchasing Locations. There's no permission screen: anything it can't read shows as **Unknown** |
 | **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles, Read Packages. To download package files from Jamf Cloud: **Read Jamf Cloud Distribution Service Files** |
 | **[Icons](Icons)**: scan | Read Policies. Optional: read access to Self Service branding and Enrollment Customizations to include branding images |
 
@@ -46,9 +48,10 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 |---|---|
 | **[Clone](Clone)**: source server | **Read** for every object type you clone. The check lists all 18 types, so you can ignore *Denied* rows for types you don't clone |
 | **[Clone](Clone)**: destination server(s) | **Read, Create, Update** for every object type you clone, plus **Create** for Categories, Scripts and Extension Attributes (created automatically as dependencies), **Read Packages** (to check for missing packages) and icon upload access (to copy Self Service icons) |
-| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges |
-| **[Restore](Restore)** | **Read, Create** for every object type in the backup |
-| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Smart Computer Groups. Scanning Packages or Scripts also reads every policy, so it needs **Read Policies** too. Packages also checks patch policies. If the account can't read them, that step is skipped quietly, and packages used only by patch policies show as unused. **Delete** for the same, only if you delete items from the results. The smart group row can show *Denied* even when the privilege is there. If so, use **Proceed Anyway →** |
+| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges. **Jamf Pro Accounts** needs Read/Delete Accounts, and **Jamf Users** needs Read/Delete Users |
+| **[Disable](Disable)** | **Read, Update** for every type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications |
+| **[Restore](Restore)** | **Read, Create** for every object type in the backup. The permission screen checks these for each type |
+| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories, Network Segments. Some categories also read objects the permission screen doesn't check: packages, scripts and dock items read every policy (**Read Policies**); packages read patch policies; buildings, departments, categories and network segments read policies, patch policies, macOS configuration profiles, Mac apps, mobile apps and restricted software. If the account can't read those, that step is skipped quietly and more items show as unused. **Delete** for the same, only if you delete items from the results. The smart group row can show *Denied* even when the privilege is there. If so, use **Proceed Anyway →** |
 
 ### Profile builders (upload only)
 

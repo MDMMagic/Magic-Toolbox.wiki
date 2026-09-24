@@ -45,7 +45,7 @@ When **Filter Sockets** is on, the Socket Filter fields are **REQUIRED**. When *
 
 ### Server Configuration *(optional)*
 **Server address**, **Username**, **Password** (`ServerAddress`, `UserName`, `Password`), for filters that sign in to a remote service. Empty fields are left out of the profile.
-> ⚠️ The password is shown on screen as you type and stored **as plain text** in the profile. Use a certificate if your vendor supports it.
+> ⚠️ The password is hidden on screen, but it's stored **as plain text** in the profile. Use a certificate if your vendor supports it.
 
 ### Vendor Configuration *(optional)*
 Key/value pairs for vendor-specific settings (`VendorConfig`). Click **Add Key-Value Pair**. Values are saved as text. Pairs with an empty key are left out.

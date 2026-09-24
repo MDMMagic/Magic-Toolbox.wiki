@@ -8,12 +8,13 @@ Magic Toolbox needs to read the account's own permissions to show the permission
 **Permissions show *Denied*, but I know the account has them.**
 - **Username & password accounts:** privileges that come from a Jamf Pro **group** may not be detected. Click **Proceed Anyway →** (the actions will still work), or use an API client instead.
 - **API clients:** check that the client is **enabled** and that the role is actually assigned to it. The app reads the privileges each time you connect, so after changing the role, go **Back** and connect again.
+- **Compare:** its check makes a test request for each item. If Jamf Pro returns an unexpected error (anything other than success, *forbidden* or *not found*), the item is shown as *Denied* rather than assumed to be allowed. Connect again, or use **Proceed Anyway →** if you're sure the account has it.
 - Jamf sometimes renames privileges between versions. If the tool works after **Proceed Anyway →**, you can ignore the warning.
 
 **I get *"Authentication failed — please check your credentials."***
 - API client: check the Client ID and Secret, check the client is **enabled**, and make sure the secret hasn't been regenerated.
 - Username & password: accounts that sign in only through SSO can't use the API directly. Use an API client.
-- Check the server address. Just `acme` becomes `acme.jamfcloud.com`. For on-premises servers, include `https://` and the port.
+- Check the server address. Just `acme` becomes `acme.jamfcloud.com`. For on-premises servers, include the port. The app always uses HTTPS, so the server needs a trusted certificate and TLS 1.2 or later.
 
 **The connection times out.**
 Check that your Mac can reach the server (VPN, proxy, firewall). Each request times out after 30 seconds, and a network failure shows as *"Network error: …"*.
@@ -51,10 +52,13 @@ These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), de
 No. Package files can't be transferred through the Jamf Pro API. Clone lists any missing packages so you can upload them yourself. See [Clone](Clone#tips-and-limitations).
 
 **Can I undo a Wipe?**
-Only with the backup file and [Restore](Restore). Restore creates new objects with new IDs. App Installers can't be restored.
+Only with the backup file, its passphrase and [Restore](Restore). Restore creates new objects with new IDs. App Installers can't be restored. If you've lost the passphrase, the backup can't be opened.
+
+**Restore says "Incorrect passphrase, or the backup file is corrupt or has been tampered with."**
+Check the passphrase, including capitals and spaces. The same message appears if the file was edited after it was saved, or if it isn't an encrypted Wipe or Unused backup. Plain JSON backups from older versions of Magic Toolbox can't be opened in Restore.
 
 **Can I undo a delete in Unused?**
-No. Unused doesn't make a backup. See the warning in [Unused](Unused#deleting-items).
+Yes, with [Restore](Restore). Unused saves an encrypted backup of the items before it deletes them. Open it in Restore with the passphrase you chose. Restored items get new IDs. See [Unused](Unused#deleting-items).
 
 **My uploaded profile replaced an existing one.**
 Uploading updates an existing profile with the same name. See [Uploading Profiles](Uploading-Profiles#if-a-profile-with-the-same-name-already-exists).
@@ -63,13 +67,13 @@ Uploading updates an existing profile with the same name. See [Uploading Profile
 Magic Toolbox is built for **Jamf Pro**. The local tools ([Inspector](Inspector) and the profile builders' `.mobileconfig` output) work with any MDM that accepts custom configuration profiles.
 
 **Where do I download Magic Toolbox?**
-From the [Releases page](https://github.com/MDMMagic/MagicToolBox/releases/latest). Download the `.pkg` under **Assets** and run it to install **Magic Toolbox.app**. See [Installation](Installation).
+From the [Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases/latest). Download the `.pkg` under **Assets** and run it to install **Magic Toolbox.app**. See [Installation](Installation).
 
 ## Reporting a bug
 1. Turn on [debug logging](Preferences#debug-logging) for the tool.
 2. Reproduce the problem.
 3. Open **Preferences → Debug Logging → View Logs**, click **Copy**, and remove anything sensitive.
-4. [Open an issue](https://github.com/MDMMagic/MagicToolBox/issues) with:
+4. [Open an issue](https://github.com/MDMMagic/Magic-Toolbox/issues) with:
    - your Magic Toolbox version (**About (?)**) and macOS version
    - your Jamf Pro version (and whether it's Jamf Cloud or on-premises)
    - the steps to reproduce, what you expected and what happened
