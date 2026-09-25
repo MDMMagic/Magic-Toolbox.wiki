@@ -38,7 +38,7 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 | **[Profile Conflicts](Profile-Conflicts)** | Read macOS Configuration Profiles, Read iOS Configuration Profiles |
 | **[Smart Group Audit](Smart-Group-Audit)** | Read Smart Computer Groups, Read Smart Mobile Device Groups |
 | **[Account Audit](Account-Audit)** | Read Accounts, Read API Integrations, Read API Roles |
-| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Push Certificates, Automated Device Enrollment and Volume Purchasing Locations. There's no permission screen: anything it can't read shows as **Unknown** |
+| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Push Certificates, PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. There's no permission screen: anything it can't read shows as **Unknown** (the External CA row shows **Could not fetch**) |
 | **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles, Read Packages. To download package files from Jamf Cloud: **Read Jamf Cloud Distribution Service Files** |
 | **[Icons](Icons)**: scan | Read Policies. Optional: read access to Self Service branding and Enrollment Customizations to include branding images |
 

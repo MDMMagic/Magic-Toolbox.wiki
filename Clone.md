@@ -43,7 +43,7 @@ Click **Review →**.
 
 | Option | Result |
 |---|---|
-| **No Scope** *(default)* | Objects arrive with an **empty scope**: no targets, exclusions or limitations. Nothing is deployed until you scope it on the destination. |
+| **No Scope** *(default)* | Objects arrive with an **empty scope**: no targets, exclusions or limitations, and **All Computers**, **All Mobile Devices** and **All Users** turned off. Nothing is deployed until you scope it on the destination. |
 | **Clone Scope** | Scope is copied from the source. Computer and mobile device groups in the scope, exclusions and limitations are matched **by name** to the groups on each destination, and their IDs are changed to the destination's. A group with no same-named match on the destination is **removed** from the scope, so the clone never points at an unrelated group that happens to have the same ID. Buildings, departments and so on must already exist on the destination, or be included in this clone. |
 
 **Dependencies**: Clone checks what your selected objects rely on:

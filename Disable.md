@@ -18,7 +18,7 @@ Use Disable when you want something to stop taking effect but may want it back l
 | **Mac App Store Apps** | Removes all scope |
 | **Mobile Device Apps** | Removes all scope |
 
-**Removes all scope** clears everything under the object's scope: targets, exclusions and limitations. The object stays on the server but no longer applies to any device or user.
+**Removes all scope** clears everything under the object's scope: targets, exclusions and limitations. It also turns off **All Computers**, **All Mobile Devices** and **All Users**, so an object scoped to everyone is unscoped too. The object stays on the server but no longer applies to any device or user.
 
 ## How to use it
 
