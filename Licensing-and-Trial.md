@@ -1,7 +1,7 @@
 # Licensing and Trial
 
 > [!WARNING]
-> **Licence purchasing is not available at the moment, but will be in the near future.** In the meantime, every new install includes a 72-hour free trial with all features unlocked.
+> **Licence purchasing is not available at the moment, but will be in the near future.** If you would like a licence, email [info@mdmmagic.au](mailto:info@mdmmagic.au) to be notified once purchasing becomes available. In the meantime, every new install includes a 72-hour free trial with all features unlocked.
 
 Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-time purchase** from **[mdmmagic.au](https://mdmmagic.au)**.
 
