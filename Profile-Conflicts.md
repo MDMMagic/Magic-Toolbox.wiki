@@ -37,6 +37,7 @@ Reviewed marks are saved on your Mac, keyed on the payload type, target and prof
 
 ## How conflicts are detected
 - **Scope overlap:** profiles are only compared if they can reach the same devices. That means either one is scoped to *All Computers* / *All Mobile Devices*, or both directly target the same group, device, building or department. Unscoped profiles are ignored.
+- **Exclusions:** if everything a profile targets is excluded from the other profile, they can't reach the same device, so they aren't compared. For example, a profile for *All Computers excluding Finance* and a profile scoped only to *Finance* don't conflict. Each profile's scope in the results shows its exclusions, for example *All Devices (excluding: Finance)*.
 - **Per-target payloads** are only compared when they target the same thing, so separate profiles for different apps or vendors don't count as conflicts:
   - PPPC (`com.apple.TCC.configuration-profile-policy`): by app identifier
   - Notifications (`com.apple.notificationsettings`): by bundle ID
@@ -51,7 +52,7 @@ Reviewed marks are saved on your Mac, keyed on the payload type, target and prof
 
 ## Limitations
 - Overlap is judged from **direct targets**. Two *different* groups that happen to contain the same Mac aren't treated as overlapping, so some real conflicts may not be shown.
-- **Exclusions and limitations are ignored**, so a conflict may be listed that an exclusion already prevents.
+- **Limitations are ignored**, and exclusions only rule out an overlap when they cover **every** target of the other profile. A partial exclusion (for example, excluding one of two groups the other profile targets) still counts as an overlap.
 - macOS and iOS profiles with the same payload type (for example Wi-Fi or certificates) can be reported together, even though they never reach the same device. Group and device targets are matched by ID only, so a computer group and a mobile device group with the same ID count as the same target.
 - If a profile's scope can't be read, it's treated as overlapping every other profile.
 - Profiles that fail to download are skipped and aren't included in the *Profiles Scanned* total.

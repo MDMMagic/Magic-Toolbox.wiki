@@ -13,7 +13,7 @@ Drag a **`.pkg`**, **`.mpkg`** or **`.app`** onto the window, or click **Choose 
 
 ## Packages (.pkg)
 
-The header shows the package title, identifier, version and a **Signed** / **Unsigned** badge.
+The header shows the package title, identifier, version and a **Signed** / **Unsigned** badge. A sidebar on the left lists the sections (**Overview**, **Scripts**, **Items**, **Receipts** and **Review**), with a count next to each: scripts, installed items, components already installed, and Review warnings (or cautions, if there are no warnings). Drag the edge of the sidebar to make it wider or narrower.
 
 ![Inspector: package overview](images/inspector-overview.png)
 
@@ -73,7 +73,9 @@ A rule-based safety review of the package signature and the text of each script,
 
 The header shows the icon, name, bundle ID, version and a **Signed** / **Ad Hoc** / **Unsigned** badge. The app is read from disk and never launched.
 
-- **Components**: embedded frameworks (`Contents/Frameworks`), plug-ins (`Contents/PlugIns`), XPC services (`Contents/XPCServices`) and helper tools (`Contents/MacOS`, `Contents/Helpers`, `Contents/Library/PrivilegedHelperTools`), with the version, architecture and signer of each. Click one to see its details. This list only appears if the app has any.
+The sidebar on the left has two parts. **Bundle** holds **Overview**, **Signing** and **Review** (with a count of warnings or cautions). **Contents** lists every embedded component. Drag the edge of the sidebar to resize it.
+
+- **Contents**: embedded frameworks (`Contents/Frameworks`), plug-ins (`Contents/PlugIns`), XPC services (`Contents/XPCServices`) and helper tools (`Contents/MacOS`, `Contents/Helpers`, `Contents/Library/PrivilegedHelperTools`). Click one to see its details, including its version, architecture and signer. This section only appears if the app has any.
 - **Overview**: version and build, signer and **Team ID**, architecture, minimum macOS, copyright, category, main executable.
 - **Signing**: signature status (**Signed (Valid)** or **Signed (Invalid)**), Team ID, **Hardened Runtime**, **Sandbox**, the certificate chain and **every entitlement**. Code-signing exceptions (`com.apple.security.cs.allow…` and `cs.disable…`) are shown in orange, and private Apple entitlements (`…private…`) in red.
 - **Review**:

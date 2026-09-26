@@ -8,12 +8,17 @@ The five profile builders ([PPPC Analyser](PPPC-Analyser), [System Extensions](S
 3. Magic Toolbox signs in and reads the account's privileges. If the account doesn't have **Create macOS Configuration Profiles**, the upload stops. It also stops if the app can't read the account's privileges (see [Jamf API Permissions](Jamf-API-Permissions#privileges-every-account-needs)).
 4. It creates a **macOS Configuration Profile** at **Computer** level, with the profile name and a short description from the tool.
 
-The profile is created **with no scope, category or site**. Open it in Jamf Pro, then set its category and scope before it's deployed anywhere.
+## Scope and category
+**[Notifications](Notifications)** and **[Login Item Profiles](Login-Item-Profiles)** let you set the category and scope as part of the upload. Click **Scan Instance** under **Scope & Category** to read the server's categories and computer groups, then choose a **Category** and a **Scope**: **All Computers**, or one **Computer Group**. The upload button stays unavailable until the scan has run. The scan needs **Read Categories** and **Read Computer Groups** (Smart and Static).
+
+The other builders ([PPPC Analyser](PPPC-Analyser), [System Extensions](System-Extensions) and [Web Content Filter](Web-Content-Filter)) create the profile **with no scope, category or site**. Open it in Jamf Pro, then set its category and scope before it's deployed anywhere.
+
+No builder sets a site.
 
 ## If a profile with the same name already exists
 If Jamf Pro reports a conflict (409), Magic Toolbox looks for an existing macOS profile with **the same name**, first as an exact match and then ignoring upper and lower case. If it finds one, it **updates that profile in place** with the new payload: *"Updated existing profile — Profile ID: N"*.
 
-The update keeps the existing profile's payload UUIDs and identifiers, so Jamf Pro accepts it as the same profile. It only sends the name, description, level and payload. It doesn't send a scope, category or site.
+The update keeps the existing profile's payload UUIDs and identifiers, so Jamf Pro accepts it as the same profile. It sends the name, description, level and payload, plus the category and scope if you chose them in Notifications or Login Item Profiles (replacing the existing profile's). The other builders don't send a scope, category or site, so the existing profile's are kept.
 
 If Jamf Pro refuses that update, a **new** profile with the same name is created instead, and the old one is left alone.
 
@@ -31,4 +36,4 @@ Some payload types can only exist in one profile per Jamf Pro server. If no prof
 | *Permission check failed: …* or *Upload failed: Permission check blocked: …* | The app couldn't read the account's privileges. The message names the privilege to add |
 | *Upload failed: HTTP 409: …* | Jamf Pro rejected the profile. This usually means a required field is missing (see the tool's page) or a clash with an existing profile |
 
-**Permissions:** Create, Read and Update macOS Configuration Profiles, plus the privileges that let the app read the account's own permissions (**Read API Integrations** and **Read API Roles** for an API client, **Read Accounts** for a username and password).
+**Permissions:** Create, Read and Update macOS Configuration Profiles (plus Read Categories and Read Computer Groups for the scope and category scan), plus the privileges that let the app read the account's own permissions (**Read API Integrations** and **Read API Roles** for an API client, **Read Accounts** for a username and password).

@@ -31,10 +31,10 @@ Magic Toolbox gives you 18 tools in one Mac app. They cover the jobs Jamf Pro ad
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[Clone](Clone)** | Copies policies, profiles, groups, scripts, EAs, apps and more from one server to one or more others | ✏️ Yes (destinations) |
-| **[Compare](Compare)** | Compares two computers, or 2–4 Jamf Pro servers, side by side | 👁️ Read-only |
+| **[Compare](Compare)** | Compares two computers, two mobile devices, or 2–4 Jamf Pro servers, side by side | 👁️ Read-only |
 | **[Wipe](Wipe)** | Makes an encrypted backup of a DEV or TEST server, then deletes the objects you choose | 🗑️ Yes (deletes) |
 | **[Restore](Restore)** | Re-creates objects from an encrypted Wipe or Unused backup file | ✏️ Yes (creates) |
-| **[Disable](Disable)** | Disables policies and Jamf Pro accounts, and removes scope from profiles, restricted software and apps, without deleting anything | ✏️ Yes (disables) |
+| **[Disable](Disable)** | Disables policies, Jamf Pro accounts and App Installers, and removes scope from profiles, restricted software and apps, without deleting anything | ✏️ Yes (disables) |
 
 ### Audit and health checks
 | Tool | What it does | Changes Jamf? |

@@ -1,6 +1,6 @@
 # Disable
 
-**Switch things off on a Jamf Pro server without deleting them: disable policies and Jamf Pro accounts, and remove the scope from profiles, restricted software and apps.**
+**Switch things off on a Jamf Pro server without deleting them: disable policies, Jamf Pro accounts and App Installers, and remove the scope from profiles, restricted software and apps.**
 
 > ⚠️ **Disable changes your server straight away.** Nothing is deleted, and there's no backup. To undo a change, re-enable the item or scope it again by hand in Jamf Pro.
 
@@ -17,6 +17,7 @@ Use Disable when you want something to stop taking effect but may want it back l
 | **Restricted Software** | Removes all scope |
 | **Mac App Store Apps** | Removes all scope |
 | **Mobile Device Apps** | Removes all scope |
+| **App Installers** | Turns the App Installer deployment off (**Enabled** set to off). Its scope and other settings are left as they are |
 
 **Removes all scope** clears everything under the object's scope: targets, exclusions and limitations. It also turns off **All Computers**, **All Mobile Devices** and **All Users**, so an object scoped to everyone is unscoped too. The object stays on the server but no longer applies to any device or user.
 
@@ -35,7 +36,7 @@ Disable lists every object of each type. **Nothing is selected by default.**
 Click **Continue →** when you're ready.
 
 ### 3. Confirm
-The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. Tick *"I understand this will immediately disable the selected policies/accounts and remove scope…"*, then click **DISABLE SELECTED**. **Cancel — Go Back** returns to the selection.
+The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. Tick *"I understand this will immediately disable the selected policies/accounts/App Installer deployments and remove scope…"*, then click **DISABLE SELECTED**. **Cancel — Go Back** returns to the selection.
 
 ### 4. Disabling
 Objects are changed one at a time. **Abort** asks for confirmation. The current item finishes, then the run stops and shows what was done so far.
@@ -56,4 +57,4 @@ An account counts as an enabled administrator when it has **Full Access**, the *
 - Removing scope can't be reversed automatically. If you might need the old scope back, export it first (for example with [Downloader](Downloader) for profiles) or note it down.
 - To find candidates, run [Unused](Unused) or [Account Audit](Account-Audit) first.
 
-**Permissions:** Read and Update for each type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications.
+**Permissions:** Read and Update for each type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications. App Installers are listed using **Read Mac Apps**, and turning one off also needs update access to App Installers.

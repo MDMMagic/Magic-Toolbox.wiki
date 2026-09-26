@@ -7,8 +7,8 @@ Security and networking tools often install system extensions that users must ap
 ![System Extensions](images/system-extensions.png)
 
 ## How to use it
-1. Drag a **`.app`**, **`.systemextension`** or **`.pkg`** onto the window, or click **Choose File…**
-   > **Use the installed `.app`.** From a `.pkg`, the Team ID usually shows as *Unknown* and the extension type can only be guessed from the bundle ID. Only extensions the package declares in its `PackageInfo` are found.
+1. Drag a **`.app`** or **`.systemextension`** onto the window, or click **Choose File…**
+   > **Use the installed `.app`.** A `.pkg` is also accepted, but from a `.pkg`, the Team ID usually shows as *Unknown* and the extension type can only be guessed from the bundle ID. Only extensions the package declares in its `PackageInfo` are found.
 2. Review what was found: each extension's name, **bundle ID**, **Team ID** and type:
    - **Endpoint Security**
    - **Network Extension**

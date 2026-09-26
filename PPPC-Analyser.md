@@ -19,13 +19,33 @@ Writing a Privacy Preferences Policy Control profile by hand means looking up th
 | **Upload to Jamf…** | Creates a macOS Configuration Profile called **PPPC — <App>** in Jamf Pro, with your [prefix](Preferences#profile-name-prefixes) in front if you've set one |
 | **Export Report…** | HTML report: `PPPC Report.html` |
 | **Copy Report** | Plain-text summary on the clipboard |
+| **Export AppSettings (macOS 27+)…** | A Declarative Device Management declaration that pre-fills the privacy prompts (see [AppSettings declaration](#appsettings-declaration-macos-27)) |
 
-**Save Profile…** and **Upload to Jamf…** are unavailable until at least one permission is ticked. **Analyze Another App** starts over.
+**Save Profile…**, **Upload to Jamf…** and **Export AppSettings…** are unavailable until at least one permission is ticked. **Analyze Another App** starts over.
 
 ### What goes into the profile
 - One `com.apple.TCC.configuration-profile-policy` payload.
 - Under `Services`, one entry per ticked permission, with `Identifier` (the bundle ID), `IdentifierType` `bundleID`, `CodeRequirement` and `Authorization` (`Allow` or `Deny`).
 - The profile name is **PPPC — <App>**, with your prefix in front if you've set one. The profile is unsigned.
+
+## AppSettings declaration (macOS 27+)
+macOS 27 adds a second way to manage privacy permissions: the Declarative Device Management **AppSettings** configuration (`com.apple.configuration.app.settings`). It works differently from a PPPC profile:
+
+| | PPPC profile | AppSettings declaration |
+|---|---|---|
+| What it does | Silently grants (or denies) the permission | Pre-fills the system's own permission prompt with your reason. **The user can still decline** |
+| Camera, Microphone, Screen Recording | Deny only | Can be suggested as Allow |
+| Format | `.mobileconfig` | JSON declaration |
+
+To make one:
+1. Tick the permissions you want in the list, as for a PPPC profile.
+2. Click **Export AppSettings (macOS 27+)…**
+3. Optionally type an **Organization Justification**: the reason shown to the user, for example *"Needed for screen sharing in support sessions."*
+4. Check the JSON preview, then **Copy JSON** or **Save to File…** (`AppSettings-<bundleID>.json`).
+
+What goes into it: one `Privacy` → `PermissionDefaults` entry for the app, keyed on the bundle ID followed by its code requirement in braces (the bundle ID alone if the app is unsigned or came from a `.pkg`). Each ticked permission is set to `Allow`, and Location Services is set to **While Using** with **Precise** accuracy. The justification is included as `OrganizationJustification`.
+
+> AppSettings needs **supervised** devices and an **AppKit-based** app. PPPC Analyser can't check either from the app you dropped, so check both before deploying. The declaration can't be uploaded to Jamf Pro from Magic Toolbox. Save it to a file and deploy it with your MDM's declarative management options.
 
 ## What it detects
 PPPC Analyser reads the privacy usage descriptions in the app's `Info.plist` and the entitlements in its code signature. It uses the macOS Security framework for this and doesn't run any other tools. The app is never launched.

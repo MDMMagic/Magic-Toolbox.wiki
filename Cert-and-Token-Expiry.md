@@ -9,7 +9,7 @@ Enter the server details and click **Connect & Scan**. There's no separate permi
 
 | Check | Source |
 |---|---|
-| **APNs Push Certificate** | The server's MDM push certificate |
+| **APNs Push Certificate** | Jamf Pro's own push certificate expiry warning (see below) |
 | **Certificate Authority** | Whether an **External CA** is configured, or the server uses Jamf Pro's built-in CA |
 | **Device Enrollment (ADE)** | Every Automated Device Enrollment (DEP) server token |
 | **Volume Purchasing (VPP)** | Every volume purchasing location's token |
@@ -25,13 +25,24 @@ Each item gets a status from the days left until it expires:
 | **Warning** | 30 to 89 |
 | **OK** | 90 or more |
 | **Unknown** | No expiry date could be read. The row explains why |
-| **Info** | Not an expiry check. Used for the **External CA** row |
+| **Info** | No date to show. Used for the **External CA** row, and for the push certificate when Jamf Pro gives no exact date |
 
 Counts for **Expired**, **Critical**, **Warning** and **OK** are shown at the top. Items are listed soonest first, and you can filter by status.
 
-**Unknown** usually means:
-- **APNs Push Certificate:** Jamf Pro versions report the push certificate differently, and the tool couldn't find its expiry date. Check **Settings → Global Management → Push Certificates** in Jamf Pro.
-- **ADE / VPP:** none are set up on the server, or the list couldn't be read.
+**Unknown** usually means none are set up on the server for **ADE / VPP**, or the list couldn't be read.
+
+### APNs Push Certificate
+Jamf Pro doesn't make the push certificate's expiry date available through its API. What it does do is raise its own **push certificate expiring** or **push certificate expired** notification, about 30 days before the certificate expires. This tool reads those notifications:
+
+| Result | Meaning |
+|---|---|
+| A date and status | Jamf Pro's warning included the expiry date, so the row is graded like any other |
+| **Expiring soon — Jamf Pro has flagged this certificate** | Jamf Pro has warned that the certificate will expire soon, but gave no exact date |
+| **Expired — Jamf Pro has flagged this certificate as expired** | Shown with the **Expired** status |
+| **No expiry warning from Jamf Pro** | The certificate isn't within Jamf Pro's ~30-day warning window. It isn't a guarantee it's valid for long, so check the exact date in Jamf Pro |
+| **Could not fetch** / **Could not read Jamf Pro's notifications list** | The notifications couldn't be read |
+
+For the exact expiry date, check **Settings → Global Management → Push Certificates** in Jamf Pro.
 
 ### External CA
 Jamf Pro's built-in certificate authority doesn't expire, so this row has no date. It shows **Info** with one of these:
@@ -49,4 +60,4 @@ Jamf Pro's built-in certificate authority doesn't expire, so this row has no dat
 - Run it regularly, or before a renewal date, so nothing lapses unnoticed.
 - Apple push certificates must be renewed with the **same Apple Account** that created them. Renewing with a different one means re-enrolling every device.
 
-**Permissions:** read access to Push Certificates, PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. If one can't be read, that row shows **Unknown** (or **Could not fetch** for the External CA row) and the rest of the scan continues.
+**Permissions:** read access to Jamf Pro notifications (for the push certificate), PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. If one can't be read, that row shows **Unknown** (or **Could not fetch** for the External CA row) and the rest of the scan continues.

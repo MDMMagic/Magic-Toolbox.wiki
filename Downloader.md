@@ -12,7 +12,7 @@ Useful for backups, code review, keeping Jamf content in Git, or reusing a scrip
    - Mobile Device EAs
    - macOS Config Profiles
    - iOS Config Profiles
-3. Use **Filter…** to find items, then either:
+3. Use **Filter…** to find items. To check an item before downloading it, click its **👁 Preview** button (see [Preview](#preview)). Then either:
    - click the **download** button on a single row and choose where to save it (row buttons are unavailable while another download is running, so downloads happen one at a time), or
    - tick several items (or **Select All**) and click **Download Selected**, then choose a folder.
 4. Each row shows ✅ or ❌ (with the error).
@@ -20,6 +20,14 @@ Useful for backups, code review, keeping Jamf content in Git, or reusing a scrip
 6. **Disconnect** when you're finished. This also clears the report history.
 
 ![Downloader: browse scripts](images/downloader.png)
+
+## Preview
+The **👁** button on each row opens the item's content in a window, without saving anything: the script, the EA script (or definition), or the profile's `.mobileconfig` XML, exactly as it would be downloaded.
+- **Copy** puts the content on the clipboard. You can also select text in the window.
+- **Download** closes the preview and downloads the item in the usual way.
+- **Close** (or **Esc**) closes it.
+
+Preview isn't available for packages, and is unavailable while a download is running.
 
 ## What you get
 

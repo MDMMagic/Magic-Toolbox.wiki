@@ -69,7 +69,7 @@ If an item's record can't be read for the backup, it **isn't deleted**. It stays
 After deleting, a message shows how many items were deleted, how many failed and how many were skipped. Only deleted items are removed from the list. Failed and skipped items stay listed so you can try again or check them in Jamf Pro.
 
 **Permissions:**
-- Read (and Delete, if you'll delete) for each category you scan: Packages, Scripts, macOS Configuration Profiles, Policies, Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories and Network Segments. The permission screen only checks the categories you switched on.
+- Read (and Delete, if you'll delete) for each category you scan: Packages, Scripts, macOS Configuration Profiles, Policies, Smart Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories and Network Segments. The permission screen only checks the categories you switched on.
 - Some categories read other objects too, and those aren't checked on the permission screen:
   - Packages, scripts and dock items read every policy, so they need **Read Policies** even if **Disabled policies** is off. Packages also read patch policies.
   - Buildings, departments, categories and network segments read policies, macOS configuration profiles, Mac apps and mobile apps. Buildings, departments and network segments also read patch policies. Buildings and departments also read restricted software.

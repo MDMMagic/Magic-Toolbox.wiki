@@ -1,12 +1,13 @@
 # Compare
 
-**Compare two computers, or 2–4 Jamf Pro servers, side by side.** Read-only.
+**Compare two computers, two mobile devices, or 2–4 Jamf Pro servers, side by side.** Read-only.
 
-Compare has two modes. Choose one with the switch at the top of the first screen.
+Compare has three modes. Choose one with the switch at the top of the first screen.
 
 | Mode | Answers questions like |
 |---|---|
 | **Compare Computers** | *"Why does this Mac get a policy and that one doesn't?"* |
+| **Compare Mobile Devices** | *"Why does this iPad get an app and that one doesn't?"* |
 | **Compare Instances** | *"What's in TEST that isn't in PROD?"* |
 
 Compare never changes anything in Jamf Pro.
@@ -32,6 +33,26 @@ Compare never changes anything in Jamf Pro.
 **How policies are matched:** a policy counts for a computer if it is **enabled** and is scoped to **All Computers**, to that computer directly, or to a computer group the Mac belongs to. Exclusions are then applied, so a Mac excluded from a policy doesn't count it. Scoping by building, department or user, and limitations, aren't evaluated. Disabled policies are left out.
 
 Group memberships and configuration profiles come from each computer's inventory record.
+
+---
+
+## Compare Mobile Devices
+
+Works the same way as Compare Computers, for two iPhones or iPads. Instead of policies, it compares the **apps** scoped to each device.
+
+### How to use it
+1. **Connect to Jamf Pro** and click **Connect**. Magic Toolbox checks **Read** access for mobile devices, mobile device apps, mobile device configuration profiles and mobile device groups. Click **Continue →**.
+2. On **Pick Two Mobile Devices**, search **Mobile Device 1** and **Mobile Device 2** by device name or serial number, choose one from each list, then click **Compare**.
+3. Magic Toolbox reads both devices' records and checks every mobile device app against them. **Abort** (or **Esc**) cancels.
+
+### Results
+- **Device cards**: serial, model, OS version, IP address, user, department, last inventory update and MDM status (**Managed** or **Unmanaged**) for each device.
+- **Summary cards** for **Apps (scoped)**, **Groups** and **Config Profiles**, split into *shared*, *only on device 1* and *only on device 2*.
+- Three sections (**Apps**, **Mobile Device Groups**, **Configuration Profiles**), with the same search and filters as Compare Computers.
+
+**How apps are matched:** an app counts for a device if it's scoped to **All Mobile Devices**, to that device directly, or to a mobile device group the device belongs to. Exclusions are then applied. Mobile device apps have no enabled/disabled setting, so every app is checked.
+
+Group memberships and configuration profiles come from each device's inventory record.
 
 ---
 
@@ -70,19 +91,20 @@ Mobile device objects aren't included in Instance comparisons.
 ---
 
 ## Exporting
-Click **Export HTML Report**. The report opens in your browser once it's saved, and uses the organisation name and logo from [Preferences](Preferences#report-branding).
+Click **Export HTML Report** and choose where to save it. The saved file's path is shown in the app. The report uses the organisation name and logo from [Preferences](Preferences#report-branding).
 
-- **Computers** report: both computer cards, the summary cards, and the three sections with search and the same filters as in the app.
+- **Computers** and **Mobile Devices** reports: both device cards, the summary cards, and the three sections with search and the same filters as in the app.
 - **Instances** report: each instance's URL, the summary cards, and the seven sections with search. Each row shows ✓ or — for every instance.
 
 | Mode | File name |
 |---|---|
-| Computers | `jamf_compare_<id1>_vs_<id2>_<timestamp>.html` |
-| Instances | `jamf_compare_<inst1>_vs_<inst2>…_<timestamp>.html`, where each name is the first part of the server's host name |
+| Computers | `jamf_compare_computers_<id1>_vs_<id2>_<timestamp>.html` |
+| Mobile Devices | `jamf_compare_mobiledevices_<id1>_vs_<id2>_<timestamp>.html` |
+| Instances | `jamf_compare_instances_<inst1>_vs_<inst2>…_<timestamp>.html`, where each name is the first part of the server's host name |
 
 ## Good to know
 - Compare works **by name**, not by contents. Two policies called *Install Chrome* with different settings count as *shared*. To compare actual settings, use [Downloader](Downloader) to export items from each server and compare the files.
-- In Computers mode, pick two **different** computers. Choosing the same one twice shows *"Choose two different computers to compare."* If the connection to Jamf Pro has been lost, Compare says so and takes you back to the Connect step.
+- In Computers and Mobile Devices modes, pick two **different** records. Choosing the same one twice shows *"Choose two different items to compare."* If the connection to Jamf Pro has been lost, Compare says so and takes you back to the Connect step.
 - The permission check covers Instance 1. Make sure the accounts for Instances 2–4 have the same read privileges.
 - Credentials for Instances 2–4 are only saved to the Keychain with a full licence (see [Licensing](Licensing-and-Trial#the-free-trial)).
 

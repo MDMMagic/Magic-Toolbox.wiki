@@ -27,6 +27,13 @@ The starting values come from [Preferences → Notifications Defaults](Preferenc
 
 4. **Save Profile…** or **Upload to Jamf…**. **Analyze Another App** starts over.
 
+### Uploading with a scope and category
+In the upload window, once the credentials are filled in, click **Scan Instance** under **Scope & Category**. Magic Toolbox reads the server's categories and computer groups, then you choose:
+- **Category**: any category on the server
+- **Scope**: **All Computers**, or **Computer Group** and pick a group
+
+**Upload Profile** stays unavailable until the scan has run. If you change the server or credentials, scan again. **Rescan** refreshes the lists.
+
 ### What goes into the profile
 One `com.apple.notificationsettings` payload with a single `NotificationSettings` entry: `BundleIdentifier`, `NotificationsEnabled`, and, when notifications are on, `AlertType` (0 None, 1 Temporary Banner, 2 Persistent Banner), `BadgesEnabled`, `SoundsEnabled`, `ShowInNotificationCenter`, `ShowInLockScreen`, `ShowInCarPlay` and `CriticalAlertEnabled`.
 
@@ -35,7 +42,7 @@ One `com.apple.notificationsettings` payload with a single `NotificationSettings
 | File | `<App> Notifications.mobileconfig`, or `<prefix> <App> Notifications.mobileconfig` |
 | Jamf Pro profile | **<App> Notifications**, or **<prefix> <App> Notifications** with a [prefix](Preferences#profile-name-prefixes) |
 
-The profile is uploaded unsigned, at **Computer** level, with no scope or category. See [Uploading Profiles](Uploading-Profiles).
+The profile is uploaded unsigned, at **Computer** level, with the category and scope you chose. See [Uploading Profiles](Uploading-Profiles).
 
 ## Tips
 - Each profile covers **one app**. Build one per app. [Profile Conflicts](Profile-Conflicts) won't flag separate notification profiles for different apps.

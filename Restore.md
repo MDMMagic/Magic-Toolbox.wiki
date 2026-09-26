@@ -32,6 +32,9 @@ Click **Continue →**.
 ### 4. Confirm
 The **Ready to Restore** screen shows how many items will be created and on which server. Tick **"I understand — proceed with restore"**, then click **Start Restore**.
 
+### Restoring
+While the restore runs, every selected item is listed by type. Each one shows as waiting, in progress, ✅ created or ❌ failed (with the error from Jamf Pro), so you can follow along as it goes.
+
 ### 5. Summary
 The summary shows counts for **Created** and **Failed**. Each item shows **Created — ID: 123** with its new Jamf Pro ID, or the error message from Jamf Pro. **Restore Again** starts over.
 
@@ -40,7 +43,17 @@ Advanced Computer and Mobile Device Searches, Policies, macOS and iOS Config Pro
 
 ## Important notes
 - **Every restored object gets a new ID.** Anything that referred to the old ID may need re-linking.
-- **Order matters.** Objects are created in the order they appear in the backup. That's Wipe's deletion order, so policies and groups are created before the scripts, extension attributes, packages and categories they use. If some items fail because something they reference doesn't exist yet, **run Restore a second time and select only the failed items**. By then their dependencies will exist.
+- **Objects are restored in dependency order**, so the things other objects refer to are created first:
+
+| Order | Types |
+|---|---|
+| 1 | Categories, Buildings, Departments, API Roles |
+| 2 | Scripts, Packages, Computer and Mobile Device EAs, Restricted Software, Mac App Store and Mobile Device Apps, Jamf Pro Accounts, Jamf Users, API Integrations |
+| 3 | Computer and Mobile Device Groups, Advanced Computer and Mobile Device Searches |
+| 4 | Policies, macOS and iOS Config Profiles |
+| 5 | Computer and Mobile Device Prestages |
+
+  Within each step, items keep the order they have in the backup. If an item still fails because something it references doesn't exist yet (for example a group that refers to another group restored after it), **run Restore a second time and select only the failed items**.
 - Items are sent to Jamf Pro as they were saved: Classic API XML for most types, and Jamf Pro API JSON for prestages, buildings, departments, API integrations and API roles.
 - **API Integrations** get a **new Client ID and no secret**. Generate a new secret in Jamf Pro and update anything that used the old one.
 - **Packages** are restored as package records only. Make sure the package files are on your distribution point.

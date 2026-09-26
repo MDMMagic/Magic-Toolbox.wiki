@@ -34,11 +34,12 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 | Tool | Privileges |
 |---|---|
 | **[Compare](Compare)**: Computers mode | Read Computers, Read Policies, Read macOS Configuration Profiles, Read Smart Computer Groups, Read Static Computer Groups |
+| **[Compare](Compare)**: Mobile Devices mode | Read Mobile Devices, Read Mobile Device Applications, Read iOS Configuration Profiles, Read Smart Mobile Device Groups, Read Static Mobile Device Groups |
 | **[Compare](Compare)**: Instances mode | Read Policies, Read macOS Configuration Profiles, Read Smart Computer Groups, Read Static Computer Groups, Read Scripts, Read Computer Extension Attributes, Read Packages (on **each** server) |
 | **[Profile Conflicts](Profile-Conflicts)** | Read macOS Configuration Profiles, Read iOS Configuration Profiles |
 | **[Smart Group Audit](Smart-Group-Audit)** | Read Smart Computer Groups, Read Smart Mobile Device Groups |
 | **[Account Audit](Account-Audit)** | Read Accounts, Read API Integrations, Read API Roles |
-| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Push Certificates, PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. There's no permission screen: anything it can't read shows as **Unknown** (the External CA row shows **Could not fetch**) |
+| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Jamf Pro notifications (used for the push certificate warning), PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. There's no permission screen: anything it can't read shows as **Unknown** (the External CA row shows **Could not fetch**) |
 | **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles, Read Packages. To download package files from Jamf Cloud: **Read Jamf Cloud Distribution Service Files** |
 | **[Icons](Icons)**: scan | Read Policies. Optional: read access to Self Service branding and Enrollment Customizations to include branding images |
 
@@ -48,10 +49,10 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 |---|---|
 | **[Clone](Clone)**: source server | **Read** for every object type you clone. The check lists all 18 types, so you can ignore *Denied* rows for types you don't clone |
 | **[Clone](Clone)**: destination server(s) | **Read, Create, Update** for every object type you clone, plus **Create** for Categories, Scripts and Extension Attributes (created automatically as dependencies), **Read Packages** (to check for missing packages) and icon upload access (to copy Self Service icons) |
-| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges. **Jamf Pro Accounts** needs Read/Delete Accounts, and **Jamf Users** needs Read/Delete Users |
-| **[Disable](Disable)** | **Read, Update** for every type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications |
+| **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges. **Jamf Pro Accounts** needs Read/Delete Accounts, and **Jamf Users** needs Read/Delete User (Jamf Pro names this privilege in the singular) |
+| **[Disable](Disable)** | **Read, Update** for every type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications. **App Installers** are listed with Read Mac Apps and turned off with update access to App Installers |
 | **[Restore](Restore)** | **Read, Create** for every object type in the backup. The permission screen checks these for each type |
-| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories, Network Segments. Some categories also read objects the permission screen doesn't check: packages, scripts and dock items read every policy (**Read Policies**); packages read patch policies; buildings, departments, categories and network segments read policies, patch policies, macOS configuration profiles, Mac apps, mobile apps and restricted software. If the account can't read those, that step is skipped quietly and more items show as unused. **Delete** for the same, only if you delete items from the results. The smart group row can show *Denied* even when the privilege is there. If so, use **Proceed Anyway →** |
+| **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Smart Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories, Network Segments. Some categories also read objects the permission screen doesn't check: packages, scripts and dock items read every policy (**Read Policies**); packages read patch policies; buildings, departments, categories and network segments read policies, patch policies, macOS configuration profiles, Mac apps, mobile apps and restricted software. If the account can't read those, that step is skipped quietly and more items show as unused. **Delete** for the same, only if you delete items from the results |
 
 ### Profile builders (upload only)
 
@@ -60,6 +61,7 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 - **Create macOS Configuration Profiles**
 - **Read macOS Configuration Profiles** and **Update macOS Configuration Profiles** (used when a profile with the same name already exists and gets updated)
 - the privileges to read the account's own permissions (see [above](#privileges-every-account-needs)). The upload checks for **Create macOS Configuration Profiles** first, and stops if it can't read the account's privileges.
+- for [Notifications](Notifications) and [Login Item Profiles](Login-Item-Profiles) only: **Read Categories**, **Read Smart Computer Groups** and **Read Static Computer Groups**, for the **Scan Instance** step that lets you pick a category and scope.
 
 ### Icons: uploads
 

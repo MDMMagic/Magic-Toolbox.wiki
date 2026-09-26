@@ -11,7 +11,7 @@ Icons has two parts:
 ## Scan
 
 1. **Connect to Jamf Pro.** Under **Additional Sources** (both on by default), you can also collect:
-   - **Self Service branding icons**: the Self Service icon and notification icon from each branding configuration
+   - **Self Service branding icons**: the icon and banner image from each macOS and iOS Self Service branding configuration
    - **Enrollment Customization branding icons**: the icon and banner image from each enrollment customisation
 2. Click **Connect & Check Permissions**, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan and returns to the Connect screen.
 
@@ -26,7 +26,7 @@ Icons has two parts:
 
 **Scan Again** starts over.
 
-Branding icons are named after their source, for example `<App title> Icon.png`, `<App title> Notification Icon.png`, `<Name> Enrollment Icon.png` and `<Name> Enrollment Banner.png`.
+Branding icons are named after their source, for example `<Branding name> macOS Icon.png`, `<Branding name> iOS Banner.png`, `<Name> Enrollment Icon.png` and `<Name> Enrollment Banner.png`. In the results, Self Service branding icons show **Self Service Branding (macOS)** or **Self Service Branding (iOS)** as their source.
 
 **Use it to:** spot policies that share (or should share) the same icon, find low-quality icons worth replacing, or keep a copy of all icons before a migration.
 
