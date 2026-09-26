@@ -45,8 +45,8 @@ Check the file type the tool accepts. Unsupported files are ignored. Inspector t
 ## Tool questions
 
 **Is it safe to point Magic Toolbox at production?**
-These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Downloader](Downloader), the [Icons](Icons) scan, and the scan in [Unused](Unused).
-These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), and [Wipe](Wipe) (**never on production**).
+These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), the [Icons](Icons) scan, and the scan in [Unused](Unused). [Inspector](Inspector) runs only on your Mac and doesn't connect to Jamf Pro.
+These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), [Disable](Disable) (disables policies, accounts and App Installers, and removes scope, straight away), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), and [Wipe](Wipe) (**never on production**).
 
 **Can Clone copy packages?**
 No. Package files can't be transferred through the Jamf Pro API. Clone lists any missing packages so you can upload them yourself. See [Clone](Clone#tips-and-limitations).

@@ -13,11 +13,11 @@
 | Destination | When | What is sent |
 |---|---|---|
 | **Your Jamf Pro server(s)** | When you connect in a tool | Your credentials (to get an access token) and the API requests the tool needs |
-| **MDM Magic licence server** (`magictoolboxlicenses.dan-df5.workers.dev`, on Cloudflare Workers) | Activation, deactivation, and at app launch when the licence token is due for renewal. Not during the trial | Your licence key and your Mac's hardware serial number, which links the licence to this Mac |
+| **MDM Magic licence server** (`magictoolboxlicenses.mdmmagic.workers.dev`, on Cloudflare Workers) | Activation, deactivation, and at app launch when the licence token is due for renewal. Not during the trial | Your licence key and a random ID the app creates for this Mac, which links the licence to this Mac. No serial number or other hardware ID is sent |
 | **Package download links from Jamf Pro** | [Downloader](Downloader), when you download a package | A request for the package. No Jamf token is sent |
 | **Icon links from Jamf Pro** | [Icons](Icons) and [Clone](Clone) | Requests to download the images. The Jamf access token is only attached when the link points to your Jamf Pro server itself, never to other hosts |
 
-If your network uses a firewall or proxy allow-list, allow outbound HTTPS to your Jamf Pro servers, to `magictoolboxlicenses.dan-df5.workers.dev` (licensing), and to the hosts your Jamf Pro package and icon links point to ([Downloader](Downloader), [Clone](Clone) and [Icons](Icons)).
+If your network uses a firewall or proxy allow-list, allow outbound HTTPS to your Jamf Pro servers, to `magictoolboxlicenses.mdmmagic.workers.dev` (licensing), and to the hosts your Jamf Pro package and icon links point to ([Downloader](Downloader), [Clone](Clone) and [Icons](Icons)).
 
 Access tokens are requested for each step and revoked on Jamf Pro when the step finishes, so they can't be reused. See [Are API tokens destroyed after use?](Security-FAQ#are-api-tokens-destroyed-after-use)
 
@@ -27,7 +27,7 @@ Access tokens are requested for each step and revoked on Jamf Pro when the step 
 |---|---|
 | Jamf credentials you choose to save (per tool or as a Saved Server) | macOS Keychain, this Mac only |
 | Saved Server names, URLs, usernames and Client IDs | App preferences, inside the app's sandbox container |
-| Licence key, activation token, trial start date and offline grace period | macOS Keychain, tied to this Mac |
+| Licence key, activation token, this Mac's random licence ID, trial start date and offline grace period | macOS Keychain, tied to this Mac |
 | Preferences, reviewed conflicts | App preferences |
 | [Login Item Profiles](Login-Item-Profiles) rule sets | The app's sandbox container (`~/Library/Containers/au.mdmmagic.MagicToolbox`) |
 | Icons downloaded during an [Icons](Icons) scan | A temporary folder in the app's sandbox container, deleted when you click **Scan Again** |

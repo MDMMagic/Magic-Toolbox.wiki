@@ -60,12 +60,12 @@ Only on the Mac running the app.
 The app does make a few outbound connections besides your Jamf Pro servers:
 
 **Licence check**
-- Contacts a licence server hosted on Cloudflare Workers: `magictoolboxlicenses.dan-df5.workers.dev`.
-- Sends the licence key and the Mac's hardware serial number, used to tie the licence to one Mac. If the serial number can't be read, the app sends a random ID it generates once and keeps in its preferences.
-- The server stores the serial number and the activation date against the licence key. Deactivating clears both. It returns a signed licence token valid for 25 hours.
+- Contacts a licence server hosted on Cloudflare Workers: `magictoolboxlicenses.mdmmagic.workers.dev`.
+- Sends the licence key and a random ID (a UUID) the app generates on first launch and keeps in the Keychain, used to tie the licence to one Mac. No serial number or other hardware ID leaves the Mac.
+- The server stores that ID and the activation date against the licence key. Deactivating clears both. It returns a signed licence token valid for 25 hours.
 - It's contacted when you activate or deactivate, and at app launch when a licence is saved and its token has less than 12 hours left. The free trial doesn't contact it.
 - If the server can't be reached, the app keeps working until the token expires, then for a further 72 hours. After that, the licence key and token are deleted from the Mac.
-- The server code doesn't log licence keys or serial numbers. It logs error messages only. Cloudflare's own request logging and retention aren't set in the app or the server code, so they aren't covered here.
+- The server code doesn't log licence keys or machine IDs. It logs error messages only. Cloudflare's own request logging and retention aren't set in the app or the server code, so they aren't covered here.
 
 **Downloads from links Jamf Pro provides**
 - **[Downloader](Downloader)**: for packages, Jamf Pro returns a pre-signed download link from Jamf Cloud Distribution Service. The app downloads the package from that link, without a Jamf token. If that fails with a network error, it downloads through the Jamf Pro API instead.
@@ -161,7 +161,7 @@ The log records server host names, object names and IDs, profile identifiers and
 - **Self-contained reports.** Exported HTML reports don't load any external scripts, fonts or images. Your report logo is embedded in the file.
 - **HTTPS only.** App Transport Security is on with no exceptions. See [Does the app use TLS, and which version?](#does-the-app-use-tls-and-which-version)
 - **Web Content Filter passwords.** A server **Password** is hidden in the form, but saved as plain text in the `.mobileconfig` and in the profile uploaded to Jamf Pro.
-- **Licence tied to hardware.** The licence server holds the Mac's serial number for as long as the licence is active on it.
+- **Licence tied to one Mac, not to hardware.** The licence server holds a random ID for the Mac, not its serial number, for as long as the licence is active on it.
 
 ### Recommended controls
 

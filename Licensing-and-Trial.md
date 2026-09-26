@@ -4,7 +4,7 @@ Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-
 
 ## The free trial
 
-- The trial starts the first time you open Magic Toolbox and lasts **72 hours**. It counts clock time from that first launch, so it keeps running while the app is closed. The start date is kept in the macOS Keychain.
+- The trial starts the first time you open Magic Toolbox and lasts **72 hours**. It counts clock time from that first launch, so it keeps running while the app is closed. The start date is kept in the macOS Keychain, so reinstalling the app doesn't restart it.
 - During the trial **every tool is fully usable**.
 - The toolbar badge shows how long is left, for example **Trial – 41h 12m**. You can see the same in **About (?)**: *"Free Trial — 41h 12m remaining"*.
 - When the trial ends, the main window changes to **Activate Magic Toolbox**, with a field for your licence key. This happens even if a tool is open.
@@ -34,7 +34,7 @@ Your saved servers, credentials and preferences are kept. They're there again as
 
 The key isn't case-sensitive, and spaces before or after it are ignored. On the activation screen, the field formats the key for you: it adds the `MAGIC-` prefix and hyphens, and drops any character that can't be part of a key. **Activate Licence** stays greyed out until the key is complete.
 
-Activation needs an internet connection. The app sends your licence key and your Mac's hardware serial number to the MDM Magic licence server, which links the key to this Mac. If the serial number can't be read, the app sends a random ID that it creates once and keeps instead. See [Privacy and Security](Privacy-and-Security#network-connections).
+Activation needs an internet connection. The app sends your licence key and a random ID it created for this Mac to the MDM Magic licence server, which links the key to this Mac. The ID is kept in the macOS Keychain. No serial number or other hardware ID is sent. See [Privacy and Security](Privacy-and-Security#network-connections).
 
 Once activated, **About (?)** shows **Licensed** and a masked copy of your key (only the last group of characters is visible). The key and a signed licence token are stored in the macOS Keychain on this Mac only.
 
@@ -44,7 +44,7 @@ Each licence key is active on **one Mac at a time**. If you try to activate a ke
 
 > *Licence key is already active on another machine.*
 
-Activating the same key again on the Mac it's already linked to works, for example after the key has been removed from that Mac.
+Activating the same key again on the Mac it's already linked to works, for example after the key has been removed from that Mac. If macOS is reinstalled, or the app's `machine-id` Keychain entry is deleted, the Mac gets a new ID and counts as a different Mac: deactivate first, or contact MDM Magic to have the key released.
 
 ### Moving a licence to another Mac
 1. On the **old** Mac, **make sure you're online**, then open **About (?)** and click **Deactivate**. This frees the key. It happens straight away, with no confirmation. If you're offline, the licence is only removed from that Mac and the key stays linked to it.
