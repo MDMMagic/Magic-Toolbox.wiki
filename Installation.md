@@ -40,7 +40,9 @@ Because Magic Toolbox comes as a standard `.pkg`, you can deploy it to your admi
 
 Download the newer `.pkg` from the [Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases) and install it over the top of the old version. You keep your licence activation, saved servers, saved credentials, preferences and Login Item Profiles rule sets.
 
-Quit Magic Toolbox before you update. Closing the window isn't enough, because the app keeps running in the menu bar. Click the **wand** icon in the menu bar and choose **Quit Magic Toolbox** (⌘Q).
+Quit Magic Toolbox before you update. Closing the window isn't enough, because the app keeps running in the menu bar. Click the **wand** icon in the menu bar and choose **Quit Magic Toolbox** (⌘Q). If a tool is still changing Jamf Pro, the app asks you to confirm; let it finish first.
+
+After updating, tools that used a saved server keep working. Reviewed conflicts in Profile Conflicts and Login Item Profiles rule sets are carried over. Login item rules the new version can't use are dropped, with a message.
 
 **Tip:** to be told about new versions, click **Watch → Custom → Releases** on the GitHub repository.
 
@@ -51,4 +53,5 @@ Quit Magic Toolbox before you update. Closing the window isn't enough, because t
 3. Delete **Magic Toolbox.app** from `/Applications`.
 4. Optional: remove the app's settings and data by deleting:
    - `~/Library/Containers/au.mdmmagic.MagicToolbox`
-5. Optional: saved Jamf credentials are in the Keychain, not in that folder. Open **Keychain Access**, search for `com.mdmmagic.MagicToolbox`, and delete the saved Jamf credentials.
+5. Optional: saved Jamf credentials and the Tool Lock PIN are in the Keychain, not in that folder. Open **Keychain Access**, search for `com.mdmmagic.MagicToolbox`, and delete the items.
+6. Optional: journals saved to your Downloads folder (`*_Journal_*.log`) and any backup files you saved are left where they are.

@@ -20,7 +20,6 @@ Defaults to `Web Content Filter — <app>`, with your [prefix](Preferences#profi
 | **Organisation** | `Organization`. Optional |
 | **Plugin Bundle ID** | `PluginBundleID`. The main app's bundle ID (filled in automatically) |
 | **Filter grade** | `FilterGrade`: `inspector` (the default) or `firewall`. `firewall` needs extra entitlements from Apple, so use it only if your vendor says so |
-| **Identity certificate** | `PayloadCertificateUUID`. Optional. The UUID of a certificate payload the filter uses to authenticate, instead of a username and password. Type it in: Magic Toolbox doesn't add the certificate payload itself |
 
 ### System Extensions
 Filled in automatically when the app contains filter extensions. Magic Toolbox looks at each `.systemextension` in the app's `Contents/Library/SystemExtensions/` and checks the `EXExtensionPointIdentifier` in its `Info.plist`:
@@ -50,7 +49,7 @@ When **Filter Sockets** is on, the Socket Filter fields are **REQUIRED**. When *
 ### Vendor Configuration *(optional)*
 Key/value pairs for vendor-specific settings (`VendorConfig`). Click **Add Key-Value Pair**. Values are saved as text. Pairs with an empty key are left out.
 
-3. **Save .mobileconfig…** or **Upload to Jamf Pro…** (see [Uploading Profiles](Uploading-Profiles)). The profile is uploaded unsigned, at **Computer** level, with no scope or category.
+3. **Save .mobileconfig…** or **Upload to Jamf Pro…** (see [Uploading Profiles](Uploading-Profiles)). The profile is uploaded unsigned, at **Computer** level, with no scope or category. If a profile with that name exists, you're asked before it's overwritten.
 
 **Analyse Another** starts over.
 
@@ -58,10 +57,15 @@ Key/value pairs for vendor-specific settings (`VendorConfig`). Click **Add Key-V
 One `com.apple.webcontent-filter` payload with `FilterType` set to `Plugin`, plus the fields above. Optional fields are only included when they have a value.
 
 ## Validation
-**Upload to Jamf Pro…** is disabled until the required filter fields are filled in, and the first problem is shown in orange, for example:
+**Save .mobileconfig…** and **Upload to Jamf Pro…** are both disabled until the profile is valid, and every problem is listed in orange, for example:
 > *Socket Filter requires a Designated Requirement (System Extensions → Socket Filter)*
 
-**Save .mobileconfig…** only needs a Plugin Bundle ID, so you can save a draft and finish it later.
+The checks are:
+- a **Plug-in bundle ID** is required
+- at least one of **Filter Sockets** or **Filter Packets** must be on. **Filter Browsers** on its own has no effect on macOS
+- the Bundle ID and Designated Requirement for each filter that's switched on, with the requirement in valid requirement syntax
+
+A profile that doesn't pass these would be rejected by Jamf Pro, and by a Mac if installed another way.
 
 ## Tips
 - Jamf Pro can refuse a second profile with a content filter payload. If the upload names another profile that already has a `com.apple.webcontent-filter` payload, update or delete that profile instead. If no other profile is named, the 409 error usually means a required filter field is missing.

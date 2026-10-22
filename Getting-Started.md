@@ -2,7 +2,11 @@
 
 ## The Home screen
 
-When you open Magic Toolbox you see a grid of all 18 tools. Click a tool to open it.
+When you open Magic Toolbox you see its 21 tools in four categories: **Jamf Pro Tools**, **Audit & Health Check**, **Profile Builders** and **Content & Packages**. Each category shows how many tools it has. Click a category to open or close it, then click a tool to open it.
+
+If you've set up the MDM Reporting Tool in [Preferences](Preferences#third-party-tools), its tile appears below the categories. It opens the app if it's installed, or the MDM Magic tools page if it isn't.
+
+Tools protected by [Tool Lock](Preferences#tool-lock) ask for your PIN before they open.
 
 ![The Home screen](images/home.png)
 
@@ -27,6 +31,12 @@ Magic Toolbox keeps a **wand** icon in the macOS menu bar. From there you can:
 
 Closing the window does **not** quit the app. Use **Quit** in the menu bar menu to quit it completely.
 
+### While a tool is changing Jamf Pro
+While a tool is writing to Jamf Pro (cloning, wiping, disabling, restoring, deleting or uploading), the rest of the app waits for it:
+- **Home** and the other tools are unavailable until it finishes.
+- Closing the window or quitting asks first. **Keep Running** is the default. If you choose **Close Anyway**, the run carries on in the background and the Home screen says so when you reopen the window.
+- If the trial ends during a run, the activation screen appears once the run has finished.
+
 Only one copy of Magic Toolbox runs at a time. If you open it again, the window that's already running comes to the front.
 
 ---
@@ -42,7 +52,7 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 2. **Authentication**, one of:
    - **API Client (OAuth)**: a Client ID and Client Secret. **Recommended.**
    - **Username & Password**: a Jamf Pro user account.
-3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. Once it's on, the form is saved as soon as it's complete. **Clear Saved** removes the saved entry. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
+3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. The credentials are saved when you move on from the Connect step, not while you're typing. Turning the switch off, or clicking **Clear Saved**, removes the saved entry. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
 4. Click **Connect & Check Permissions**.
 
 [Compare](Compare) has its own connect form, with a **Save to Keychain** switch for each instance.
@@ -51,7 +61,9 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 - **API Client (OAuth)**: the app requests an access token from `/api/oauth/token` with the client credentials grant.
 - **Username & Password**: the app requests a token from `/api/v1/auth/token` with basic authentication.
 
-The access token is kept in memory only and is never saved. When it expires, the app signs in again with the same credentials. When a step finishes, the app asks Jamf Pro to revoke the token, so it can't be used again (see the [Security FAQ](Security-FAQ#are-api-tokens-destroyed-after-use)). Each request times out after 30 seconds.
+The access token is kept in memory only and is never saved. Shortly before it expires, the app signs in again with the same credentials. When a step finishes, the app asks Jamf Pro to revoke the token, so it can't be used again (see the [Security FAQ](Security-FAQ#are-api-tokens-destroyed-after-use)). Each request times out after 30 seconds.
+
+If Jamf Pro is busy and answers *Too Many Requests* (429) or *Service Unavailable* (503), the request is retried a few times before it fails. If sign-in fails for a reason other than wrong credentials, such as a wrong URL or a server error, the error shows what Jamf Pro actually returned rather than *Authentication failed*.
 
 ![Connect form](images/connect-form.png)
 
@@ -65,6 +77,8 @@ After you sign in, Magic Toolbox looks up what your account is allowed to do and
 ![Permission check with all privileges allowed](images/clone-permissions.png)
 
 For the privilege checks to work, the account also needs to be able to read its own permissions. See [Jamf API Permissions](Jamf-API-Permissions#privileges-every-account-needs).
+
+For a username and password account set to **Group Access**, the check combines the privileges of every local Jamf Pro account group it belongs to. Privileges that come from an **LDAP** group can't be read through the API, so the check says so and you can **Proceed Anyway →**.
 
 ### Creating an API client in Jamf Pro (recommended)
 1. In Jamf Pro, go to **Settings → System → API Roles and Clients**.
@@ -92,9 +106,9 @@ If you work with several Jamf Pro servers, save them once and choose them from a
 
 ![Add Server sheet](images/add-server.png)
 
-From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server, the tool also remembers it for next time.
+From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server and connect, the tool remembers which server you picked. It keeps a link to the saved server, not a copy of its password or secret, so the secret is only stored once.
 
-The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. You can **Edit** a saved server in **Manage Servers…**, and tools pick up the change the next time you open them. The trash button deletes a server straight away, with no confirmation.
+The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…** you can **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button deletes a server straight away, with no confirmation. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
 
 ---
 
@@ -102,4 +116,6 @@ The display name, URL, authentication type, username and Client ID are kept in t
 
 - **Step bar**: most tools show a step bar at the top (for example *Connect → Options → Scan → Results*) so you can see where you are.
 - **HTML reports**: many tools can **Export HTML**. Reports are single, self-contained files that open in any browser. They all share one layout: a header, summary cards, collapsible sections you can search and filter, **Expand all** / **Collapse all**, and a light/dark switch that's remembered across every Magic Toolbox report. In [Preferences](Preferences#report-theme) you can set the accent colour and add your organisation's name and logo, used by every report.
-- **Drag and drop**: tools that work on a local app or package (Inspector, PPPC Analyser, System Extensions, Web Content Filter, Notifications, and the Icons **Extract from .app** window) accept a file dropped onto the window. If you drop several files, only the first one is used.
+- **Drag and drop**: tools that work on a local app or package (Inspector, PPPC Analyser, System Extensions, Web Content Filter, Notifications, and the Icons **Extract from .app** window) accept a file dropped onto the window. If you drop several files, only the first one is used. [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner) take several files at once.
+- **Journals**: [Clone](Clone), [Wipe](Wipe), [Disable](Disable), [Restore](Restore) and deleting in [Unused](Unused) write every change to a journal file as it happens, so there's a record even if the app is force-quit. It's saved next to the backup file when possible, otherwise in your Downloads folder, otherwise in the app's Application Support folder (`MagicToolbox/Journals`). The results screen shows where, with **Show in Finder**.
+- **Incomplete results**: when something can't be read from Jamf Pro, tools say the results are incomplete and name what's missing, rather than showing an all-clear.

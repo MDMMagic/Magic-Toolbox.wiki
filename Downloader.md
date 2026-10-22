@@ -42,9 +42,12 @@ If a script or profile comes back with no content, the full Jamf Pro XML record 
 
 Characters that aren't allowed in file names (`/ \ : * ? " < > |`) are replaced with `-`.
 
+While a download is running, the type sidebar, **Disconnect** and **Download Selected** are unavailable.
+
 ## Good to know
 - **Select All selects every item of the current type, including ones hidden by your filter.** Clear the filter first if you only want what's shown. **Deselect All** clears the selection.
-- When downloading to a folder, a file with the **same name is overwritten**. This includes two items whose names become the same once characters are replaced.
+- When downloading to a folder, a file that already has the same name is **kept**, and the new file gets `-1`, `-2` and so on before the extension. When you save a single item, the save dialog asks before replacing a file.
+- File names from Jamf Pro are made safe: path separators and reserved characters become `-`, control characters are dropped, names that would be hidden (starting with `.`) are renamed, and very long names are shortened.
 - Profiles downloaded from Jamf Pro are **unsigned**. Certificates and passwords that Jamf Pro doesn't return through the API aren't included.
 - **Packages** show *"Package Downloads Coming Soon"*. Package download isn't available yet.
 

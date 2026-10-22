@@ -7,29 +7,32 @@
 - [Jamf API Permissions](Jamf-API-Permissions)
 - [Preferences](Preferences)
 
-**Across servers**
+**Jamf Pro Tools**
 - [Clone](Clone)
 - [Compare](Compare)
 - [Wipe](Wipe)
 - [Restore](Restore)
 - [Disable](Disable)
 
-**Audit**
+**Audit & Health Check**
 - [Profile Conflicts](Profile-Conflicts)
 - [Smart Group Audit](Smart-Group-Audit)
 - [Account Audit](Account-Audit)
 - [Cert & Token Expiry](Cert-and-Token-Expiry)
 - [Unused](Unused)
+- [Network Check](Network-Check)
 
-**Profile builders**
+**Profile Builders**
 - [PPPC Analyser](PPPC-Analyser)
 - [System Extensions](System-Extensions)
 - [Web Content Filter](Web-Content-Filter)
 - [Notifications](Notifications)
 - [Login Item Profiles](Login-Item-Profiles)
+- [Profile Signer](Profile-Signer)
+- [Profile Unsigner](Profile-Unsigner)
 - [Uploading Profiles](Uploading-Profiles)
 
-**Content**
+**Content & Packages**
 - [Inspector](Inspector)
 - [Downloader](Downloader)
 - [Icons](Icons)

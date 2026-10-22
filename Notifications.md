@@ -42,7 +42,9 @@ One `com.apple.notificationsettings` payload with a single `NotificationSettings
 | File | `<App> Notifications.mobileconfig`, or `<prefix> <App> Notifications.mobileconfig` |
 | Jamf Pro profile | **<App> Notifications**, or **<prefix> <App> Notifications** with a [prefix](Preferences#profile-name-prefixes) |
 
-The profile is uploaded unsigned, at **Computer** level, with the category and scope you chose. See [Uploading Profiles](Uploading-Profiles).
+The profile is uploaded unsigned, at **Computer** level, with the category and scope you chose. If a profile with that name exists, you're asked before it's overwritten. See [Uploading Profiles](Uploading-Profiles).
+
+The profile's identifiers are based on its name, so saving or uploading it again under the same name updates the profile on devices instead of adding a second one. **Analyze Another App** is unavailable while an upload is running.
 
 ## Tips
 - Each profile covers **one app**. Build one per app. [Profile Conflicts](Profile-Conflicts) won't flag separate notification profiles for different apps.
