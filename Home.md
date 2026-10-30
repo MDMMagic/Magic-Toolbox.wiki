@@ -34,7 +34,7 @@ Magic Toolbox gives you 21 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Compare](Compare)** | Compares two computers, two mobile devices, or 2–4 Jamf Pro servers, side by side | 👁️ Read-only |
 | **[Wipe](Wipe)** | Makes an encrypted backup of a DEV or TEST server, then deletes the objects you choose. Includes a dry run | 🗑️ Yes (deletes) |
 | **[Restore](Restore)** | Re-creates objects from an encrypted Wipe or Unused backup, or writes them back over the existing objects | ✏️ Yes (creates or updates) |
-| **[Disable](Disable)** | Disables policies, Jamf Pro accounts and App Installers, and removes scope from profiles, restricted software and apps | ✏️ Yes (disables) |
+| **[Disable](Disable)** | Disables policies, Jamf Pro accounts and App Installers, and removes scope from profiles, restricted software and apps, with an encrypted undo backup | ✏️ Yes (disables) |
 
 ### Audit & Health Check
 | Tool | What it does | Changes Jamf? |
@@ -72,7 +72,7 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 
 - **Three new tools:** [Network Check](Network-Check), [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner).
 - **Tool Lock:** require a PIN before chosen tools can be opened. See [Preferences](Preferences#tool-lock).
-- **Safer write tools:** [Clone](Clone) asks before overwriting objects, [Wipe](Wipe) has a dry run, and every change is written to a journal file as it happens. Wipe and Restore's update mode ask you to type the server name to confirm.
+- **Safer write tools:** [Clone](Clone) asks before overwriting objects, [Disable](Disable) saves an undo backup, [Wipe](Wipe) has a dry run, and every change is written to a journal file as it happens. Wipe and Restore's update mode ask you to type the server name to confirm.
 - **[Restore](Restore)** can update existing objects in place and re-links restored objects to each other.
 - **Profile uploads** ask before overwriting a profile with the same name. See [Uploading Profiles](Uploading-Profiles).
 - **[Inspector](Inspector)** now verifies package and app signatures.

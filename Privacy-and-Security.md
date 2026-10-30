@@ -42,6 +42,7 @@ Exported files are only written where **you** choose in a save or folder dialog.
 
 - **Wipe backups (`.json`)** contain the full configuration of **every** object on the server: scripts, policies, profiles, extension attributes, API roles and more. They're **encrypted** with the passphrase you choose in Wipe. [Restore](Restore) needs the same passphrase and rejects a file that's been changed. Use a long passphrase and keep the file somewhere safe.
 - **Unused backups (`.json`)** are saved before Unused deletes anything. They hold the full records of the deleted items, **encrypted** with the passphrase you enter when deleting, the same way as Wipe backups.
+- **Disable undo backups (`.json`)** hold the original scope and enabled state of everything Disable changed. They're **encrypted** the same way.
 - All backups need a passphrase of at least 12 characters, are readable only by your user account (`0600`), and are read back and checked before anything is changed.
 - **Journals (`.log`)** are plain text. They list the server, and the name, ID and outcome of every object a run changed, but no object contents or credentials.
 - **Signed and unsigned profiles** from [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner). An unsigned profile is plain XML, so any secrets in it are readable.

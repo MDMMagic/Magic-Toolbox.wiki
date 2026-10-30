@@ -11,7 +11,7 @@ Restore has two modes, chosen after you open the backup:
 | **Create new objects** *(default for Wipe and Unused backups)* | Creates each item as a new object. Nothing existing is overwritten. If an object with the same name already exists, Jamf Pro normally rejects the create and the item is reported as failed (switch those items to Update mode). Object types that allow duplicate names may get a second copy |
 | **Update existing objects** | Writes each backed-up item over a live object, replacing its current settings. Use it to roll an object back to the backed-up version. Items with no match are left alone |
 
-Restore never deletes anything. [Disable](Disable) and [Clone](Clone) don't make backups, so their changes can't be undone with Restore.
+Restore never deletes anything. To undo a [Disable](Disable) run, use **Undo from backup…** in Disable instead.
 
 ## How to use it
 
