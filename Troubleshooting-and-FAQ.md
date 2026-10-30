@@ -72,10 +72,10 @@ Only with the backup file, its passphrase and [Restore](Restore). Restore create
 Yes. Connect to the same server in [Disable](Disable), click **Undo from backup…** and open the undo backup it saved, with its passphrase. See [Disable](Disable#undoing-a-disable-run).
 
 **Can I undo a Clone overwrite?**
-No. Clone doesn't back up destination objects before overwriting them. Try it on a non-production destination first.
+Yes. Clone backs up each destination object before overwriting it. Open the `Clone_Backup_*.json` file in [Restore](Restore) and use **Update existing objects**.
 
 **Restore says "Incorrect passphrase, or the backup file is corrupt or has been tampered with."**
-Check the passphrase, including capitals and spaces. The same message appears if the file was edited after it was saved, or if it isn't an encrypted Wipe or Unused backup. Plain JSON backups from older versions of Magic Toolbox can't be opened in Restore. A Disable undo backup opens in Disable, not Restore.
+Check the passphrase, including capitals and spaces. The same message appears if the file was edited after it was saved, or if it isn't an encrypted Wipe, Unused or Clone backup. Plain JSON backups from older versions of Magic Toolbox can't be opened in Restore. A Disable undo backup opens in Disable, not Restore.
 
 **Can I undo a delete in Unused?**
 Yes, with [Restore](Restore). Unused saves an encrypted backup of the items before it deletes them. Open it in Restore with the passphrase you chose. Restored items get new IDs. See [Unused](Unused#deleting-items).
