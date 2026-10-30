@@ -1,22 +1,22 @@
 # Restore
 
-**Re-create objects from a Wipe, Unused or Clone backup file on any Jamf Pro server, or write them back over the objects that are there now.**
+**Re-create objects from a Wipe or Unused backup file on any Jamf Pro server, or write them back over the objects that are there now.**
 
-Restore is how you undo [Wipe](Wipe), a delete in [Unused](Unused), or an overwrite by [Clone](Clone). You can also use it to copy a few objects from an old backup onto a different server.
+Restore is how you undo [Wipe](Wipe) or a delete in [Unused](Unused). You can also use it to copy a few objects from an old backup onto a different server.
 
 Restore has two modes, chosen after you open the backup:
 
 | Mode | What it does |
 |---|---|
 | **Create new objects** *(default for Wipe and Unused backups)* | Creates each item as a new object. Nothing existing is overwritten. If an object with the same name already exists, Jamf Pro normally rejects the create and the item is reported as failed (switch those items to Update mode). Object types that allow duplicate names may get a second copy |
-| **Update existing objects** | Writes each backed-up item over a live object, replacing its current settings. Use it to undo a [Clone](Clone) overwrite, or to roll an object back. Items with no match are left alone |
+| **Update existing objects** | Writes each backed-up item over a live object, replacing its current settings. Use it to roll an object back to the backed-up version. Items with no match are left alone |
 
-Restore never deletes anything. To undo a [Disable](Disable) run, use **Undo from backup…** in Disable instead.
+Restore never deletes anything. [Disable](Disable) and [Clone](Clone) don't make backups, so their changes can't be undone with Restore.
 
 ## How to use it
 
 ### 1. Open a backup
-Click **Choose Backup File…** and pick a `JamfWipe_Backup_*.json` file made by [Wipe](Wipe), an `Unused_*_Backup_*.json` file made by [Unused](Unused) before it deleted items, or a `Clone_Backup_*.json` file made by [Clone](Clone) before it overwrote destination objects. In **Enter Backup Passphrase**, type the passphrase used when the backup was made, then click **Decrypt & Continue**. A wrong passphrase, or a file that's been changed, shows *"Incorrect passphrase, or the backup file is corrupt or has been tampered with."*
+Click **Choose Backup File…** and pick a `JamfWipe_Backup_*.json` file made by [Wipe](Wipe) or an `Unused_*_Backup_*.json` file made by [Unused](Unused) before it deleted items. In **Enter Backup Passphrase**, type the passphrase used when the backup was made, then click **Decrypt & Continue**. A wrong passphrase, or a file that's been changed, shows *"Incorrect passphrase, or the backup file is corrupt or has been tampered with."*
 
 Restore only opens encrypted backups. Backups saved as plain JSON by older versions of Magic Toolbox can't be opened. Backups made with an older, weaker encryption format still open, with a warning suggesting you make a new backup. A file with unusual encryption settings isn't opened at all.
 

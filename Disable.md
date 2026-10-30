@@ -2,9 +2,9 @@
 
 **Switch things off on a Jamf Pro server without deleting them: disable policies, Jamf Pro accounts and App Installers, and remove the scope from profiles, restricted software and apps.**
 
-> ⚠️ **Disable changes your server, and your devices, straight away.** Nothing is deleted, but removing scope **uninstalls** the configuration profiles and managed apps from every device that has them, and disabled policies stop running. Before anything changes, Disable saves an encrypted **undo backup** of the original enabled state and scope, so you can put it all back with [Undo from backup…](#undoing-a-disable-run).
+> ⚠️ **Disable changes your server, and your devices, straight away.** Nothing is deleted, but removing scope **uninstalls** the configuration profiles and managed apps from every device that has them, and disabled policies stop running. There's no backup and no undo: to reverse a run, re-enable or re-scope each item in Jamf Pro yourself. Export the results first so you have a list of what changed.
 
-Use Disable when you want something to stop taking effect but may want it back later, for example before a clean-up, while you investigate a problem policy, or to lock out old admin accounts. If you want objects gone for good, use [Wipe](Wipe) instead.
+Use Disable when you want something to stop taking effect without deleting it, for example before a clean-up, while you investigate a problem policy, or to lock out old admin accounts. If you want objects gone for good, use [Wipe](Wipe) instead.
 
 ## What can be disabled
 
@@ -41,27 +41,15 @@ Click **Continue →** when you're ready.
 ### 3. Confirm
 The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. If you're removing scope, it warns that this uninstalls those profiles and apps from devices.
 
-Enter an **Undo backup passphrase** (at least 12 characters) and confirm it. Tick *"I understand this will immediately disable the selected policies/accounts/App Installer deployments and remove scope … which removes them from devices."*, then click **DISABLE SELECTED**. **Cancel — Go Back** returns to the selection.
-
-Disable then asks where to save the undo backup (`Disable_Undo_<timestamp>.json`). Nothing is changed until it's chosen. Disable reads each item's current enabled state and scope, writes the backup, and reads it back to check it. If an item's current state can't be read, that item isn't changed.
+Tick *"I understand this will immediately disable the selected policies/accounts/App Installer deployments and remove scope … which removes them from devices."*, then click **DISABLE SELECTED**. **Cancel — Go Back** returns to the selection.
 
 ### 4. Disabling
 Objects are changed one at a time, and each change is written to a [journal file](Getting-Started#common-features). **Abort** asks for confirmation. The current item finishes, then the run stops and shows what was done so far. Items that weren't reached are shown as **Skipped – Not attempted**.
 
 ### 5. Results
-Counts for **Disabled / Unscoped** and **Failed**, and a list you can filter by **All**, **Disabled/Unscoped** or **Failed/Skipped**. Failed rows show the error from Jamf Pro. The undo backup and journal locations are shown, with **Show in Finder**.
+Counts for **Disabled / Unscoped** and **Failed**, and a list you can filter by **All**, **Disabled/Unscoped** or **Failed/Skipped**. Failed rows show the error from Jamf Pro. The journal location is shown, with **Show in Finder**.
 
 **Export HTML** saves `DisableResults_<server>.html`, with the totals and a section per type. **Done** returns to the start.
-
-## Undoing a Disable run
-
-1. Connect to the **same server** the Disable run was made on.
-2. On the Connect screen, click **Undo from backup…** and choose the `Disable_Undo_*.json` file.
-3. Enter the passphrase and click **Decrypt & Undo**.
-
-Every item in the backup gets its original enabled state or scope back, and the results show each one as **Restored**. **Export HTML** saves `DisableUndoResults_<server>.html`.
-
-An undo backup made on a different server is refused. If you open an undo backup in [Restore](Restore) by mistake, Restore tells you to use Disable instead.
 
 ## Administrator lockout protection
 
@@ -71,7 +59,7 @@ An account counts as an enabled administrator when it has **Full Access**, the *
 
 ## Tips
 - Disabling the account behind the API client you're using can stop the run partway through. (Your own username and password account can't be selected.)
-- Keep the undo backup and its passphrase until you're sure you won't need to reverse the run.
+- Export the results before you click **Done**. They're your record of what to re-enable or re-scope if you need to reverse the run.
 - To find candidates, run [Unused](Unused) or [Account Audit](Account-Audit) first.
 
 **Permissions:** Read and Update for each type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications. For App Installers, any one of Read Mac Apps, Read Mac Applications or Read App Installers counts, and the same for Update.
