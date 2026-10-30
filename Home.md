@@ -85,4 +85,4 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 ## Getting help
 
 - **Bugs and feature requests:** [open an issue](https://github.com/MDMMagic/Magic-Toolbox/issues). Include your Magic Toolbox version, your macOS version and, if you can, a [debug log](Preferences#debug-logging).
-- **Licensing and purchases:** [mdmmagic.au](https://mdmmagic.au)
+- **Licensing and purchases:** [Buy a licence](Licensing-and-Trial#buy-a-licence)

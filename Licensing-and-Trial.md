@@ -1,9 +1,22 @@
 # Licensing and Trial
 
-> [!WARNING]
-> **Licence purchasing is not available at the moment, but will be in the near future.** If you would like a licence, email [licensing@mdmmagic.au](mailto:licensing@mdmmagic.au) to be notified once purchasing becomes available. In the meantime, every new install includes a 72-hour free trial with all features unlocked.
+Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-time purchase**: see [Buy a licence](#buy-a-licence).
 
-Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-time purchase** from **[mdmmagic.au](https://mdmmagic.au)**.
+## Buy a licence
+
+<p align="center">
+  <a href="https://mdmmagic.onfastspring.com/magic-toolbox"><img src="https://img.shields.io/badge/Buy_Licence_%E2%80%94_%2474.99_AUD-4a9eff?style=for-the-badge" alt="Buy Magic Toolbox Licence — $74.99 AUD"></a>
+</p>
+
+A one-time licence for Magic Toolbox costs **$74.99 AUD**. No subscription. The button opens a secure FastSpring checkout, which shows the price in your local currency. Your licence key is emailed to you once payment goes through.
+
+Want the MDM Reporting Tool as well? Buy both together for **$99.99 AUD** (save $14.99), for a limited time only:
+
+<p align="center">
+  <a href="https://mdmmagic.au/tools.html?buy=popup-Both-Tools"><img src="https://img.shields.io/badge/Buy_Both_Tools_%E2%80%94_%2499.99_AUD-4a9eff?style=for-the-badge" alt="Buy both tools — $99.99 AUD"></a>
+</p>
+
+For volume pricing or a custom licence, email [info@mdmmagic.au](mailto:info@mdmmagic.au). Purchases are subject to the [Terms & Conditions](https://mdmmagic.au/terms.html).
 
 ## The free trial
 
@@ -26,7 +39,7 @@ Your saved servers, credentials and preferences are kept. They're there again as
 
 ## Activating a licence
 
-1. Buy a licence at [mdmmagic.au](https://mdmmagic.au). Your key looks like this:
+1. [Buy a licence](#buy-a-licence). Your key looks like this:
    ```
    MAGIC-XXXXXXXX-XXXXXXXX-XXXXXXXX
    ```
@@ -91,4 +104,4 @@ If the licence server rejects a key outright, for example because it was refunde
 | The activation screen says *"Your free trial has ended, or your licence couldn't be verified"* | Either the trial has ended, or the licence couldn't be confirmed within the grace period. Reconnect to the internet, or enter your licence key. |
 | *Could not reach the licence server — check your internet connection.* | Check your network, proxy or firewall. The app needs outbound HTTPS to the licence server, and gives up after 10 seconds. See [Privacy and Security](Privacy-and-Security#network-connections). |
 
-Buying or billing questions: **[mdmmagic.au](https://mdmmagic.au)**.
+Buying or billing questions: **[info@mdmmagic.au](mailto:info@mdmmagic.au)**.
