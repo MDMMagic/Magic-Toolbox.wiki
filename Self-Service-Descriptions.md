@@ -2,7 +2,7 @@
 
 **Write consistent, standardised Self Service descriptions from an app name, a website or a script.** 💻 Doesn't connect to Jamf Pro.
 
-Self Service Descriptions (previously SS Description Manager) is based on the original work by [Russ Collis](https://github.com/RussCollis). Thank you, Russ.
+Self Service Descriptions is based on the original work by [Russ Collis](https://github.com/RussCollis). Thank you, Russ.
 
 ## How to use it
 1. Choose an **Input Mode**:

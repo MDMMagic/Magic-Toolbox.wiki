@@ -85,21 +85,16 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 
 ## What's new in 1.1.0
 
+- **13 new tools, 34 in all:**
+  - **Jamf Pro Tools:** [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).
+  - **Audit & Health Check:** [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
+  - **Profile Builders:** [Profile Inspector](Profile-Inspector).
 - **Licences from a configuration profile:** IT can activate Magic Toolbox on managed Macs with a `LicenseKey` in a configuration profile. Nobody needs to enter a key, and it can't be deactivated by mistake. See [Managed Preferences → Licensing](Managed-Preferences#licensing).
 - **More managed settings:** pre-fill and lock the Jamf Pro server and username, set the organisation name on reports, and add a **Contact IT Support** link to About. See [Managed Preferences](Managed-Preferences).
 - **[Entra ID](Entra-ID) sign-in:** people sign in with their work Microsoft account, and see only the tools their Entra ID groups allow. A helpdesk group can get Command, Device Logs and LAPS while only senior admins see Wipe and Clone.
 - **[Managed Preferences](Managed-Preferences):** configure Magic Toolbox from Jamf Pro or any MDM. Show only chosen tools, hide categories, require a PIN for chosen tools, lock the appearance, and hide title bar buttons. The page includes a full example plist.
 - **Custom Applications:** add shortcuts to other apps on the Home screen, or deploy them to everyone from a configuration profile. See [Preferences](Preferences#custom-applications).
 - **Additional MDM Magic Tools:** the Home screen now has tiles for the MDM Reporting Tool, Sparkle Feed AutoPkg and Terraform Builder. They're found automatically in your Applications folder, with no setup. See [Preferences](Preferences#third-party-tools).
-- **SS Description Manager is now [Self Service Descriptions](Self-Service-Descriptions).**
-- **Connect Config has been removed.**
-
-### 1.0.5
-
-- **13 new tools, 34 in all:**
-  - **Jamf Pro Tools:** [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (previously SS Description Manager, based on the original work by [Russ Collis](https://github.com/RussCollis)).
-  - **Audit & Health Check:** [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
-  - **Profile Builders:** [Profile Inspector](Profile-Inspector).
 
 ### Earlier
 
