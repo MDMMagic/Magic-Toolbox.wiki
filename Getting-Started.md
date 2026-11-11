@@ -2,9 +2,13 @@
 
 ## The Home screen
 
-When you open Magic Toolbox you see its 21 tools in four categories: **Jamf Pro Tools**, **Audit & Health Check**, **Profile Builders** and **Content & Packages**. Each category shows how many tools it has. Click a category to open or close it, then click a tool to open it.
+When you open Magic Toolbox you see its 34 tools in four categories: **Jamf Pro Tools**, **Audit & Health Check**, **Profile Builders** and **Content & Packages**. Each category shows how many tools it has. Click a category to open or close it, then click a tool to open it.
 
-If you've set up the MDM Reporting Tool in [Preferences](Preferences#third-party-tools), its tile appears below the categories. It opens the app if it's installed, or the MDM Magic tools page if it isn't.
+Below the categories, **Additional MDM Magic Tools** has tiles for the MDM Reporting Tool, Sparkle Feed AutoPkg and Terraform Builder. Each opens the app if it's installed, or the MDM Magic tools page if it isn't. See [Preferences](Preferences#third-party-tools).
+
+If you've added app shortcuts in [Preferences](Preferences#custom-applications), or your organisation has deployed some, they appear in a **Custom Applications** section at the bottom.
+
+If your organisation uses [Entra ID](Entra-ID) sign-in, the Home screen says **Sign In Required** until you sign in, then shows only the tools your groups allow. Your organisation can also hide tools or categories with a [configuration profile](Managed-Preferences).
 
 Tools protected by [Tool Lock](Preferences#tool-lock) ask for your PIN before they open.
 
@@ -16,6 +20,7 @@ The toolbar at the top of the window has these buttons:
 |---|---|
 | **Home** | Goes back to the tool grid. Only shown while a tool is open |
 | **Licence badge** (*Licensed* / *Trial – 41h 12m* / *Unlicensed*) | Opens **About**, where you activate or deactivate your licence |
+| **Sign In** | Signs in with your Microsoft account. Only shown when your organisation has set up [Entra ID](Entra-ID). Once signed in, it shows your first name: click it to sign out |
 | **Appearance** | Cycles through following the system, Light and Dark |
 | **Debug Log** | Opens the captured logs (see [Preferences](Preferences#debug-logging)) |
 | **About (?)** | Shows the version, licence details, and links to the website and GitHub |

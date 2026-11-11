@@ -41,8 +41,14 @@ A tool is changing Jamf Pro (cloning, wiping, disabling, restoring, deleting or 
 **A tool asks for a PIN.**
 It's protected by [Tool Lock](Preferences#tool-lock). If you've forgotten the PIN, delete the `toolLock.hashedPin` item for `com.mdmmagic.MagicToolbox` in **Keychain Access**, which turns Tool Lock off.
 
-**The MDM Reporting Tool tile opens a web page.**
-The app isn't set up, or can't be found. Choose it in [Preferences → Third-Party Tools](Preferences#third-party-tools), or hide the tile there.
+**An Additional MDM Magic Tools tile opens a web page.**
+That app isn't installed in `/Applications` or `~/Applications`. Install it, or hide the section in [Preferences → Third-Party Tools](Preferences#third-party-tools).
+
+**The Home screen says "Sign In Required".**
+Your organisation uses [Entra ID](Entra-ID) sign-in. Click **Sign In** in the title bar. If you're signed in and see **No tools available**, see [Entra ID troubleshooting](Entra-ID#troubleshooting).
+
+**Some tools or settings are missing, or show "Managed".**
+Your organisation has configured them with a configuration profile. See [Managed Preferences](Managed-Preferences).
 
 **I closed the window and can't find the app.**
 It's still running in the menu bar. Click the **wand** icon and choose **Open Magic Toolbox**.
@@ -54,13 +60,13 @@ Click the menu bar icon → **Quit Magic Toolbox** (⌘Q).
 In the macOS Keychain, on this Mac only. Each tool saves its own, and only when **Save credentials to Keychain** is on. Use **Saved Servers** on the Home screen to share one set of credentials across all tools. See [Getting Started → Saved Servers](Getting-Started#saved-servers).
 
 **Drag and drop does nothing.**
-Check the file type the tool accepts. Unsupported files are ignored. Inspector takes `.pkg`, `.mpkg` and `.app`. PPPC Analyser and Notifications take `.app` and `.pkg`. System Extensions takes `.app`, `.systemextension`, `.dext` and `.pkg`. Profile Signer and Profile Unsigner take `.mobileconfig` and `.pkg`. Web Content Filter and the Icons **Extract from .app** window take `.app` only. Disk images (`.dmg`) aren't supported anywhere: mount the image first and drop what's inside.
+Check the file type the tool accepts. Unsupported files are ignored. Inspector takes `.pkg`, `.mpkg` and `.app`. PPPC Analyser and Notifications take `.app` and `.pkg`. System Extensions takes `.app`, `.systemextension`, `.dext` and `.pkg`. Profile Signer and Profile Unsigner take `.mobileconfig` and `.pkg`. Profile Inspector takes unsigned `.mobileconfig` files. Web Content Filter and the Icons **Extract from .app** window take `.app` only. Disk images (`.dmg`) aren't supported anywhere: mount the image first and drop what's inside.
 
 ## Tool questions
 
 **Is it safe to point Magic Toolbox at production?**
-These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), the [Icons](Icons) scan, and the scan in [Unused](Unused). [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner) run only on your Mac and don't connect to Jamf Pro.
-These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), [Disable](Disable) (disables policies, accounts and App Installers, and removes scope, straight away, which uninstalls profiles and apps from devices), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), and [Wipe](Wipe) (**never on production**; use **Dry run** first).
+These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [MDM Command Queue](MDM-Command-Queue), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes), [Self Service Audit](Self-Service-Audit), viewing passwords in [LAPS](LAPS), the [Icons](Icons) scan, and the scan in [Unused](Unused). [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner), [Profile Inspector](Profile-Inspector) and [Self Service Descriptions](Self-Service-Descriptions) don't connect to Jamf Pro.
+These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), [Disable](Disable) (disables policies, accounts and App Installers, and removes scope, straight away, which uninstalls profiles and apps from devices), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), [Create](Create), commands sent from [Command](Command), rotating a password in [LAPS](LAPS), and [Wipe](Wipe) (**never on production**; use **Dry run** first).
 
 **Can Clone copy packages?**
 No. Package files can't be transferred through the Jamf Pro API. Clone lists any missing packages so you can upload them yourself. See [Clone](Clone#tips-and-limitations).

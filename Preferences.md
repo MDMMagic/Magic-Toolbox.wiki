@@ -2,8 +2,12 @@
 
 Open Preferences with **⌘,**, or from the menu bar icon → **Preferences…**. Changes are saved as you make them. Click **Done** to close the sheet.
 
+> **Managed by your organisation?** IT can set or lock some of these settings with a configuration profile. Locked settings show **Managed** and can't be changed here. See [Managed Preferences](Managed-Preferences).
+
 ## Appearance
 Choose **Auto** (follow macOS), **Light** or **Dark**. The default is **Auto**. The appearance button in the toolbar cycles through the same three options.
+
+If your organisation [locks the appearance](Managed-Preferences#appearance-and-the-title-bar), the toolbar button is hidden and this setting has no effect.
 
 ## Profile Name Prefixes
 Add a prefix to the names of profiles the profile builders save or upload. For example, a prefix of `ACME -` turns *Web Content Filter — Zscaler* into *ACME - Web Content Filter — Zscaler*. That keeps generated profiles grouped together in Jamf Pro.
@@ -24,11 +28,33 @@ The certificate [Profile Signer](Profile-Signer) signs with. The list shows ever
 If no identities are found, a warning says so. Import your signing certificate and its private key into your login keychain (for example from a `.p12` file), then click **Refresh**.
 
 ## Third-Party Tools
-Sets up the **MDM Reporting Tool** tile on the Home screen.
-- **Choose Application…** opens a file browser where only `MDM Reporting Tool.app` can be selected. The tile then opens that app, even if it's moved later.
-- **Clear** removes the link.
-- If the app isn't set up, or can no longer be found, the tile opens [mdmmagic.au/tools](https://mdmmagic.au/tools.html) instead.
-- **Show tile on Home screen** hides or shows the tile. It's on by default.
+Shows the other MDM Magic apps that have tiles in the **Additional MDM Magic Tools** section of the Home screen:
+
+- **MDM Reporting Tool**
+- **Sparkle Feed AutoPkg**
+- **Terraform Builder**
+
+There's nothing to set up. Magic Toolbox looks for each app in `/Applications` and `~/Applications`, and each row says **Installed** or **Not installed**. Clicking a tile opens the app if it's installed, or [mdmmagic.au/tools](https://mdmmagic.au/tools.html) if it isn't.
+
+**Show tile on Home screen** hides or shows the section. It's on by default. Your organisation can also hide it with a [configuration profile](Managed-Preferences#appearance-and-the-title-bar).
+
+## Custom Applications
+Add shortcuts to other apps on your Mac, such as Self Service, Terminal or a remote support tool. They appear as tiles in a **Custom Applications** section on the Home screen.
+
+1. Switch on **Show Custom Applications on Home screen**.
+2. Click **Add Application…** and choose an app.
+3. To remove a shortcut, click the **−** button on its row.
+
+If an app is moved or uninstalled, its tile shows **Not installed**.
+
+**Apps deployed by IT.** Your organisation can add shortcuts for everyone with a [configuration profile](Managed-Preferences#custom-applications). These are listed under **Deployed by IT**, always appear on the Home screen and can't be removed. Your own shortcuts are listed under **Your shortcuts**. If your organisation has turned off adding shortcuts, Preferences says *Adding custom applications has been disabled by your IT department* and only the IT apps are shown.
+
+## Entra ID Integration
+This section only appears when your organisation has set up [Entra ID](Entra-ID) sign-in. It shows:
+
+- the **Tenant ID**, **Client ID** (last eight characters) and number of **Group Mappings** received from the configuration profile
+- who you're signed in as, with a **Sign Out** button. To sign in, use the **Sign In** button in the title bar
+- **Show Sign In button in title bar**. If your organisation sets this, it shows **Managed** and can't be changed
 
 ## Report Theme
 The accent colour used in every exported HTML report: **Purple** (default), **Blue**, **Green**, **Red** or **Teal**.
@@ -64,12 +90,14 @@ Require a PIN before chosen tools can be opened, for example to keep [Wipe](Wipe
 
 When you click a locked tool on the Home screen, it asks for the PIN. Once unlocked, the tool stays open to you until the app quits, or until you click **Lock Session Now**.
 
+**Tools locked by your organisation.** A [configuration profile](Managed-Preferences#tool-visibility) can require the PIN for chosen tools. These show a shield lock on the Home screen and ask for the PIN **every time** they open. They use this same PIN, so a PIN must be set on the Mac before they can be opened.
+
 **Change PIN…** asks for the current PIN first. **Remove** asks for the current PIN, then turns Tool Lock off and unlocks every tool.
 
 The PIN is stored in the macOS Keychain as a SHA-256 hash, not as the PIN itself. Tool Lock is a convenience against casual use, not a security boundary: anyone with your Mac account can remove it by deleting its Keychain item. If you forget the PIN, delete the `toolLock.hashedPin` item for `com.mdmmagic.MagicToolbox` in **Keychain Access**.
 
 ## Debug Logging
-Turn on detailed logging for individual tools. Each of the 21 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
+Turn on detailed logging for individual tools. Each of the 34 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
 
 ![Debug Logging settings](images/preferences-debug-logging.png)
 

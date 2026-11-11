@@ -42,6 +42,15 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 | **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Read access to Jamf Pro notifications (used for the push certificate warning), PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations (or Volume Purchasing accounts in the Classic API, used if the Jamf Pro API list fails). There's no permission screen: anything it can't read shows as **Unknown** (the External CA row shows **Could not fetch**) |
 | **[Downloader](Downloader)** | Read Scripts, Read Computer Extension Attributes, Read Mobile Device Extension Attributes, Read macOS Configuration Profiles, Read iOS Configuration Profiles, Read Packages. To download package files from Jamf Cloud: **Read Jamf Cloud Distribution Service Files** |
 | **[Icons](Icons)**: scan | Read Policies. Optional: read access to Self Service branding and Enrollment Customizations to include branding images |
+| **[Device Logs](Device-Logs)** | Read Computers (Macs), Read Mobile Devices (mobile devices) |
+| **[Policy Scope](Policy-Scope)** | Read Computers, Read Policies |
+| **[Pre-stage Audit](Pre-stage-Audit)** | Read Computer PreStage Enrollments, Read Mobile Device PreStage Enrollments. Only the computer privilege is on the permission screen |
+| **[MDM Command Queue](MDM-Command-Queue)** | Read Computers |
+| **[LAPS](LAPS)**: view | Read Computers, View Local Admin Password |
+| **[Script Auditor](Script-Auditor)** | Read Scripts, Read Policies. Only Read Scripts is on the permission screen |
+| **[Fleet Health](Fleet-Health)** | Read Computers. There's no permission screen |
+| **[Extension Attributes](Extension-Attributes)** | Read Computer Extension Attributes, Read Smart Computer Groups |
+| **[Self Service Audit](Self-Service-Audit)** | Read Policies |
 
 ### Tools that change Jamf Pro
 
@@ -52,6 +61,9 @@ The **[Compare](Compare)** tool is an exception. It tests access by making a rea
 | **[Wipe](Wipe)** | **Read, Delete** for every object type you plan to wipe. The check lists every type. The Computer Groups and Mobile Device Groups rows check the *Smart* group privileges only, so add the matching *Static* group privileges too if you wipe static groups. The App Installers row checks the Mac Applications privileges. **Jamf Pro Accounts** needs Read/Delete Accounts, and **Jamf Users** needs Read/Delete User (Jamf Pro names this privilege in the singular) |
 | **[Disable](Disable)** | **Read, Update** for every type you disable: Policies, Accounts, macOS Configuration Profiles, iOS Configuration Profiles, Restricted Software, Mac Applications, Mobile Device Applications. For **App Installers**, any one of Read Mac Apps, Read Mac Applications or Read App Installers counts, and the same for Update. Undo needs the same Update privileges |
 | **[Restore](Restore)** | **Read, Create** for every object type in the backup. In **Update existing objects** mode, **Read, Update** instead. The permission screen checks the ones for the mode you chose |
+| **[Create](Create)** | **Create** for each type you create: Categories, Policies, macOS Configuration Profiles, iOS Configuration Profiles, API Roles, API Integrations (API clients), Restricted Software, Smart and Static Computer Groups, Smart and Static Mobile Device Groups, Scripts, Packages. Plus **Read** for the categories, packages, scripts, groups and API roles the form lists |
+| **[Command](Command)** | Read Computers or Read Mobile Devices, plus Read Smart and Static Computer (or Mobile Device) Groups to search by group. To send, the **Send … Command** privilege for each command you use, under Jamf Pro Server Actions. The permission screen only checks the Read privileges |
+| **[LAPS](LAPS)**: rotate | Rotate Local Admin Password, as well as the view privileges |
 | **[Unused](Unused)** | **Read** for each category you scan: Packages, Scripts, Policies, macOS Configuration Profiles, Smart Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories, Network Segments. **Plus Read** for everything those categories are checked against, for example policies, patch policies, patch software titles, PreStages, printers, smart groups and advanced searches. The permission screen lists all of these for the categories you switched on. If one can't be read, the affected categories are marked incomplete and can't be deleted from. **Delete** for the category itself, only if you delete items from the results |
 
 ### Profile builders (upload only)
@@ -69,7 +81,7 @@ The **Extract from .app** feature in [Icons](Icons) needs permission to upload i
 
 ### No Jamf access needed
 
-[Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner) don't connect to Jamf Pro. Neither does the analysis part of every profile builder.
+[Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner), [Profile Inspector](Profile-Inspector) and [Self Service Descriptions](Self-Service-Descriptions) don't connect to Jamf Pro. Neither does the analysis part of every profile builder.
 
 ---
 
@@ -106,7 +118,8 @@ The **Extract from .app** feature in [Icons](Icons) needs permission to upload i
 
 | Role | Use for | Privileges |
 |---|---|---|
-| **Magic Toolbox – Audit** | Compare, Profile Conflicts, Smart Group Audit, Downloader, Icons, Unused (scan only) | All the *Read* privileges above, plus Read API Integrations and Read API Roles |
+| **Magic Toolbox – Audit** | Compare, Profile Conflicts, Smart Group Audit, Downloader, Icons, Unused (scan only), Device Logs, Policy Scope, Pre-stage Audit, MDM Command Queue, Script Auditor, Fleet Health, Extension Attributes, Self Service Audit | All the *Read* privileges above, plus Read API Integrations and Read API Roles |
 | **Magic Toolbox – Profiles** | Uploads from the profile builders | Read, Create and Update macOS Configuration Profiles, plus Read API Integrations and Read API Roles |
-| **Magic Toolbox – Admin** | Clone destinations, Restore, Disable | Audit role, plus Create and Update for the object types you copy or disable |
+| **Magic Toolbox – Admin** | Clone destinations, Restore, Disable, Create | Audit role, plus Create and Update for the object types you copy, create or disable |
+| **Magic Toolbox – Help Desk** | Command, LAPS | Read Computers and Read Mobile Devices, the **Send … Command** privileges you allow, and View (and optionally Rotate) Local Admin Password |
 | **Magic Toolbox – DEV Wipe** | Wipe, on DEV/TEST servers **only** | Read and Delete for the types you wipe. **Never give this role to a client on a production server.** |

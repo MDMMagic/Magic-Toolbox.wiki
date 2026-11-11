@@ -50,7 +50,9 @@ Only on the Mac running the app.
   - the organisation name and logo for reports
   - which tools have debug logging on
   - a bookmark to your home folder, if you grant access in [Login Item Profiles](Login-Item-Profiles)
-  - which tools are locked, a reference to your chosen signing certificate, and the MDM Reporting Tool's bundle ID
+  - which tools are locked, a reference to your chosen signing certificate, and your Custom Applications shortcuts (app names and paths)
+  - if [Entra ID](Entra-ID) sign-in is used, the list of tools the signed-in person's groups allow
+- **macOS Keychain**, if [Entra ID](Entra-ID) sign-in is used: the Microsoft refresh token and the signed-in person's name and email address, under the service `au.mdmmagic.toolbox.entra`. Sign Out deletes them
 - **[Login Item Profiles](Login-Item-Profiles) rule sets**: `profiles.json` in the app's Application Support folder, inside its sandbox container.
 - **[Icons](Icons) working folder**: icons downloaded during a scan go to a temporary folder in the app's container (`MagicToolbox-Icons-<id>`). It's deleted when you click **Scan Again**, leave the tool or quit the app.
 - **Journals**: a plain-text record of each change made by Clone, Wipe, Disable, Restore and Unused deletes. Saved next to the backup file when possible, otherwise in your Downloads folder, otherwise in the app's container.
@@ -80,7 +82,11 @@ The app does make a few outbound connections besides your Jamf Pro servers:
 
 **Inspector**: when [Inspector](Inspector) verifies a package signature, macOS may contact Apple to check whether the certificate has been revoked.
 
-Nothing else. There are no update checks and no analytics. Links in the About and Licence windows, and the MDM Reporting Tool tile when the app isn't set up, open in your browser only when you click them.
+**Self Service Descriptions**: when you click **Generate Description** with an app name or website, [Self Service Descriptions](Self-Service-Descriptions) looks the app up on `itunes.apple.com`, `formulae.brew.sh`, `en.wikipedia.org`, `www.wikidata.org` and, for GitHub links, `api.github.com`, or fetches the website you entered. Only the app name or URL is sent, never Jamf data or credentials. Its Apple Intelligence option uses Apple's on-device model, so nothing is sent to an AI service. Script mode makes no connections.
+
+**Entra ID sign-in**: only when your organisation has set it up with a [configuration profile](Managed-Preferences). The app signs in through `login.microsoftonline.com` using the authorisation code flow with PKCE, in a private browser window, so it never sees the password. It then reads the person's name, email address and group memberships from `graph.microsoft.com`, using delegated permissions only. Nothing is sent to MDM Magic. See [Entra ID](Entra-ID).
+
+Nothing else. There are no update checks and no analytics. Links in the About and Licence windows, and the Additional MDM Magic Tools tiles when an app isn't installed, open in your browser only when you click them.
 
 ### What level of access does the app need?
 
@@ -88,7 +94,10 @@ It depends on the tool. Some tools only read. Others create, update or delete ob
 
 | Tool | Access to Jamf Pro |
 |---|---|
-| [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader) | Read only |
+| [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [MDM Command Queue](MDM-Command-Queue), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes), [Self Service Audit](Self-Service-Audit) | Read only |
+| [LAPS](LAPS) | View Local Admin Password. Rotate Local Admin Password only if you rotate passwords |
+| [Create](Create) | Create for each object type you create, plus Read for the lists it shows |
+| [Command](Command) | Read Computers or Mobile Devices, plus the Send Command privileges for the commands you send |
 | [Icons](Icons) | Read. Icon upload access, plus Update Policies, only if you upload an icon or attach one to a policy |
 | [Unused](Unused) | Read. Delete only if you delete items from the results (it reads each item's full record for the backup first) |
 | [Clone](Clone) | Read on the source. Read, Create and Update on each destination |
@@ -96,7 +105,7 @@ It depends on the tool. Some tools only read. Others create, update or delete ob
 | [Disable](Disable) | Read and Update |
 | [Wipe](Wipe) | Read and Delete |
 | [PPPC Analyser](PPPC-Analyser), [System Extensions](System-Extensions), [Web Content Filter](Web-Content-Filter), [Notifications](Notifications), [Login Item Profiles](Login-Item-Profiles) | None for analysis. Read, Create and Update macOS Configuration Profiles when you click **Upload**. Notifications and Login Item Profiles also read categories and computer groups when you click **Scan Instance** |
-| [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner) | None |
+| [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner), [Profile Inspector](Profile-Inspector), [Self Service Descriptions](Self-Service-Descriptions) | None |
 
 The full list of privileges per tool is in [Jamf API Permissions](Jamf-API-Permissions). An **API client with a dedicated API role per job** is recommended over username/password.
 
@@ -125,6 +134,9 @@ Yes, in the tools below, and only when you start the action.
 | [Clone](Clone) | Creates objects on each destination. **If an object with the same name already exists there, it's overwritten.** It also creates missing categories, scripts and extension attributes, and uploads Self Service icons. New objects get no scope unless you choose to clone it; existing objects keep theirs. | A review screen and a permission check for each destination. Before anything is overwritten, **Overwrite N Existing Objects?** lists what would be replaced and requires a passphrase for an encrypted, verified backup of those objects. Nothing is written to any destination until you confirm. With **Clone Scope**, an object fails rather than being cloned with a wider scope than the source. Every change is journalled. |
 | [Restore](Restore) | Creates objects from a Wipe, Unused or Clone backup, including API roles and API clients if the backup has them. In **Update existing objects** mode, writes backed-up objects over live ones, matched by ID and name, or by name alone. | You must tick the confirmation. Update mode also needs the server's host name typed. **Abort Restore** asks for confirmation. Every change is journalled. |
 | Profile builders | Creates an unsigned, computer-level macOS configuration profile. If a profile with the same name exists, its payload is replaced. [Notifications](Notifications) and [Login Item Profiles](Login-Item-Profiles) also set the category and scope you choose (All Computers or one computer group). The other builders send no scope or category, and no builder sets a site. | Only runs when you click **Upload**. Stops if the Create privilege is missing. Asks before replacing a same-named profile. |
+| [Create](Create) | Creates the object you fill in: a category, policy, macOS or iOS configuration profile, API role, API client, restricted software record, smart or static group, script or package record. Policies are created with an Ongoing frequency and no triggers. New API clients get a client secret, shown once on the summary screen. | Only runs when you click **Create**. Nothing is overwritten: it only creates new objects. Objects only get the scope you choose. |
+| [Command](Command) | Sends MDM commands to the devices you select, including **Restart**, **Shut Down**, **Remove MDM**, **Lock Device**, **Erase Device**, **Clear Passcode** and Lost Mode. | Nothing is selected by default. A review screen lists every target device before **Send Command**. **Erase Device** is marked in red with a warning that it can't be undone. |
+| [LAPS](LAPS) | **Rotate** sets a new LAPS password for one account on one Mac. | Only shown when the account has **Rotate Local Admin Password**. Passwords are fetched only when you click **View**, and are never logged or saved. |
 | [Icons](Icons) | Uploads icons. **Attach to a Policy…** reads the whole policy, changes its Self Service icon and writes the whole policy back. | Only runs when you ask it to. Shows the policy's name and asks you to confirm before attaching. |
 
 Restore only opens encrypted Wipe, Unused and Clone backups. It needs the passphrase, and it rejects a file that's been changed since Wipe wrote it. It only restores an item when the API endpoint recorded in the file is the one Magic Toolbox uses for that object type, so an edited file can't send data to a different endpoint. Anyone who knows the passphrase could still change an object's contents, so keep backups and their passphrases secure.
