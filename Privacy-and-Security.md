@@ -34,7 +34,7 @@ Access tokens are requested for each step and revoked on Jamf Pro when the step 
 | [Entra ID](Entra-ID) refresh token, and the signed-in person's name and email address | macOS Keychain, this Mac only. Deleted when you sign out |
 | The tools your Entra ID groups allow, so the Home screen appears straight away at launch | App preferences. Deleted when you sign out |
 | Saved Server names, URLs, usernames and Client IDs | App preferences, inside the app's sandbox container |
-| Licence key, activation token, this Mac's random licence ID, trial start date and offline grace period | macOS Keychain, tied to this Mac |
+| Licence key, activation token, this Mac's random licence ID, trial start date and offline grace period | macOS Keychain, tied to this Mac. A key your organisation deploys is also in its configuration profile, which anyone who can log in to the Mac can read |
 | Preferences, reviewed conflicts, which tools are locked, your chosen signing certificate (a reference to it, not the certificate) and your [Custom Applications](Preferences#custom-applications) shortcuts (app names and paths) | App preferences |
 | [Journals](Getting-Started#common-features) from Clone, Wipe, Disable, Restore and Unused | Next to the backup file, or in your Downloads folder, or in the app's container (`MagicToolbox/Journals`) |
 | [Login Item Profiles](Login-Item-Profiles) rule sets | The app's sandbox container (`~/Library/Containers/au.mdmmagic.MagicToolbox`) |

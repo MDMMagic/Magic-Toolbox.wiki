@@ -55,6 +55,20 @@ Activation needs an internet connection. The app sends your licence key and a ra
 
 Once activated, **About (?)** shows **Licensed** and a masked copy of your key (only the last group of characters is visible). The key and a signed licence token are stored in the macOS Keychain on this Mac only.
 
+## Licences deployed by your organisation
+
+Your IT team can activate Magic Toolbox for you with a configuration profile (Magic Toolbox 1.1.0 or later). The key is activated automatically the first time you open the app online, and you don't need to enter anything.
+
+When a licence is managed this way:
+- The toolbar badge shows **Licensed**.
+- **About (?)** shows **Organisation License: Managed by your IT department — cannot be changed**, instead of your key and the **Deactivate** button.
+- You can't change or deactivate the key. Ask your IT team if you need it moved to another Mac.
+- If your organisation has set a support contact, **About (?)** also has a **Contact IT Support** link.
+
+If the badge still shows the trial, the key couldn't be activated. The Mac may be offline, or the key may already be in use on another Mac. The app tries again each time it opens.
+
+For admins: see [Managed Preferences → Licensing](Managed-Preferences#licensing) to set up the profile, including how to give each Mac its own key.
+
 ## One key, one Mac
 
 Each licence key is active on **one Mac at a time**. If you try to activate a key that's already in use on another Mac, you'll see:
@@ -102,6 +116,7 @@ If the licence server rejects a key outright, for example because it was refunde
 | *Magic Toolbox couldn't access the Keychain to read this Mac's ID…* | Unlock your login keychain and try again. |
 | *The licence was accepted but couldn't be saved to the Keychain…* | Try again. If it keeps happening, check the login keychain in **Keychain Access**. |
 | The activation screen says *"Your free trial has ended, or your licence couldn't be verified"* | Either the trial has ended, or the licence couldn't be confirmed within the grace period. Reconnect to the internet, or enter your licence key. |
+| The badge shows the trial, but your organisation deployed a licence | The managed key couldn't be activated. Check the Mac is online, then quit and reopen the app. If it still shows the trial, the key may be in use on another Mac: ask your IT team. |
 | *Could not reach the licence server — check your internet connection.* | Check your network, proxy or firewall. The app needs outbound HTTPS to the licence server, and gives up after 10 seconds. See [Privacy and Security](Privacy-and-Security#network-connections). |
 
 Buying or billing questions: **[info@mdmmagic.au](mailto:info@mdmmagic.au)**.

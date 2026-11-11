@@ -47,6 +47,9 @@ That app isn't installed in `/Applications` or `~/Applications`. Install it, or 
 **The Home screen says "Sign In Required".**
 Your organisation uses [Entra ID](Entra-ID) sign-in. Click **Sign In** in the title bar. If you're signed in and see **No tools available**, see [Entra ID troubleshooting](Entra-ID#troubleshooting).
 
+**My organisation deployed a licence but the badge shows the trial.**
+The key couldn't be activated. See [Licences deployed by your organisation](Licensing-and-Trial#licences-deployed-by-your-organisation).
+
 **Some tools or settings are missing, or show "Managed".**
 Your organisation has configured them with a configuration profile. See [Managed Preferences](Managed-Preferences).
 

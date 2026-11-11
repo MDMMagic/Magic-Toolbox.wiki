@@ -61,7 +61,7 @@ The accent colour used in every exported HTML report: **Purple** (default), **Bl
 
 ## Report Branding
 Put your organisation on every exported HTML report, from [Clone](Clone), [Compare](Compare), [Wipe](Wipe), [Disable](Disable), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Unused](Unused), [PPPC Analyser](PPPC-Analyser) and [Downloader](Downloader):
-- **Organisation**: a name shown in the report header, e.g. *Acme Corp*
+- **Organisation**: a name shown in the report header, e.g. *Acme Corp*. If your organisation [sets it in a configuration profile](Managed-Preferences#report-branding-and-support), the field shows **Managed** and can't be changed
 - **Upload Logo…**: an image shown in the top-left corner of reports. You can choose a PNG, JPEG, GIF, TIFF or BMP file (PNG or JPEG recommended). The app shrinks it to fit within 400 × 160 pixels and keeps a PNG copy in its preferences, so you can move or delete the original. **Remove Logo** clears it.
 
 ![Report Branding and Notifications Defaults](images/preferences-branding.png)

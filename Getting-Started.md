@@ -50,7 +50,7 @@ Only one copy of Magic Toolbox runs at a time. If you open it again, the window 
 
 Most tools start with a **Connect** step. The form looks the same everywhere:
 
-1. **Jamf Pro Instance**: your server address.
+1. **Jamf Pro Instance**: your server address. Your organisation may [fill this in for you](Managed-Preferences#jamf-pro-defaults), and may lock it so it can't be changed.
    - Typing just the tenant name, for example `acme`, fills in `acme.jamfcloud.com`.
    - Magic Toolbox always connects over HTTPS. `https://` is added if you leave it out, and an `http://` address is changed to `https://`.
    - On-premises servers work too: enter the full URL, including the port if you use one, e.g. `https://jamf.acme.com:8443`. The server needs a valid certificate your Mac trusts and TLS 1.2 or later.

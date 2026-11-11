@@ -1,6 +1,8 @@
 # Managed Preferences
 
-**Configure Magic Toolbox for every Mac in your organisation with a configuration profile.** Use it to turn on [Entra ID](Entra-ID) sign-in, choose which tools people can see, require a PIN for risky tools, lock the appearance and add app shortcuts to the Home screen.
+**Configure Magic Toolbox for every Mac in your organisation with a configuration profile.** Use it to activate a licence, turn on [Entra ID](Entra-ID) sign-in, choose which tools people can see, require a PIN for risky tools, pre-fill your Jamf Pro server, brand reports, lock the appearance and add app shortcuts to the Home screen.
+
+These settings need Magic Toolbox **1.1.0** or later.
 
 Settings from a profile are **managed**: they win over anything set on the Mac, and people can't change them. Where a managed setting also appears in [Preferences](Preferences), it's shown with a **Managed** lock and can't be edited.
 
@@ -177,9 +179,58 @@ Entra sign-in is switched on only when **both** `EntraTenantID` and `EntraClient
 
 If an app in `CustomApplications` isn't installed on a Mac, its tile is still shown but marked as not installed.
 
-### Reserved keys
+### Licensing
 
-`DefaultJamfServerURL`, `DefaultJamfUsername`, `LockDefaultServer`, `DisableLicensePrompt`, `OrganisationName` and `SupportContact` are reserved for a future version. The current version ignores them, so setting them changes nothing yet.
+| Key | Type | What it does |
+|---|---|---|
+| `LicenseKey` | String | A licence key in the form `MAGIC-XXXXXXXX-XXXXXXXX-XXXXXXXX`. Magic Toolbox activates it automatically when it opens, and people can't change or deactivate it |
+
+How it works:
+- **At each launch**, if the key in the profile isn't the one already active on this Mac, the app activates it in the background. Activation needs an internet connection and works the same way as [entering a key by hand](Licensing-and-Trial#activating-a-licence): it links the key to this Mac.
+- Once it's active, the toolbar badge shows **Licensed**, and **About (?)** shows **Organisation License: Managed by your IT department**. The key isn't shown, and there's no **Deactivate** button.
+- The licence is then checked and renewed like any other. See [Working offline](Licensing-and-Trial#working-offline).
+- If activation fails, for example because the Mac is offline or the key is in use on another Mac, **no error is shown**. The badge keeps showing the trial, and the app tries again at the next launch. Once the trial has ended, the activation screen appears.
+
+> **Each key is active on one Mac at a time.** A profile with one `LicenseKey` scoped to ten Macs activates on the first Mac that opens the app, and fails on the other nine. Give each Mac its own key. See [Deploying a key to each Mac](#deploying-a-key-to-each-mac).
+
+**Removing the key.** If you remove `LicenseKey` from the profile, the licence stays active on the Mac, and the normal licence controls come back in **About (?)**. To free the key for another Mac, remove it from the profile, then click **Deactivate** in **About (?)** on that Mac while it's online.
+
+**Changing the key.** If you change `LicenseKey` to a different key, the new key is activated at the next launch, but the old one isn't released and stays linked to that Mac. To reuse the old key elsewhere, remove `LicenseKey` from the profile and deactivate the old key first, then deploy the new one.
+
+**Keep keys private.** Anyone who can log in to a Mac can read its managed preferences, including the licence key. Scope each key only to the Mac it belongs to.
+
+#### Deploying a key to each Mac
+
+In Jamf Pro, you can give every Mac its own key from one profile with a [payload variable](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Computer_Configuration_Profiles):
+
+1. Create a computer extension attribute, for example *Magic Toolbox Licence Key*, with **Data Type** *String* and **Input Type** *Text Field*. Note its ID number.
+2. On each Mac's inventory record, enter that Mac's licence key in the attribute.
+3. In the profile, set the key to the variable, using your attribute's ID in place of `42`:
+   ```xml
+   <key>LicenseKey</key>
+   <string>$EXTENSIONATTRIBUTE_42</string>
+   ```
+
+Jamf Pro fills in each Mac's own value when it sends the profile. Check Jamf's payload variable documentation for your Jamf Pro version. With other MDMs, use their equivalent per-device variable, or create one profile per Mac.
+
+For volume licensing, email [info@mdmmagic.au](mailto:info@mdmmagic.au).
+
+### Jamf Pro defaults
+
+| Key | Type | What it does |
+|---|---|---|
+| `DefaultJamfServerURL` | String | Fills in the **Jamf Pro Instance** field when a tool's Connect step is empty, and when you add a new [Saved Server](Getting-Started#saved-servers). Example: `https://your-instance.jamfcloud.com` |
+| `DefaultJamfUsername` | String | Fills in the **username** for username and password sign-in, in the same places. It doesn't fill in an API client ID |
+| `LockDefaultServer` | Boolean | `true` stops people editing the server address in the Connect step and in Saved Servers. Only applies when `DefaultJamfServerURL` is also set |
+
+These only fill in an **empty** form. If someone has already saved credentials for a tool, or picks a Saved Server, the form shows those instead. With `LockDefaultServer`, that saved address is locked too, rather than being replaced with the default.
+
+### Report branding and support
+
+| Key | Type | What it does |
+|---|---|---|
+| `OrganisationName` | String | The organisation name on every exported HTML report. Overrides the name in [Preferences → Report Branding](Preferences#report-branding), where the field shows **Managed** and can't be edited. The logo can still be set in Preferences |
+| `SupportContact` | String | Adds a **Contact IT Support** link to **About (?)**. Use an email address, which opens a new email, or a web address starting with `https://`, which opens in the browser |
 
 ---
 
@@ -215,13 +266,15 @@ In a plist file, write `&` as `&amp;`, for example `<string>Cert &amp; Token Exp
 
 ## Example plist
 
-This example turns on Entra sign-in with four groups, requires a PIN for the tools that change Jamf Pro in bulk, follows the macOS appearance, and adds two app shortcuts. Every ID and group name is a placeholder. Replace them with your own.
+This example activates a licence, turns on Entra sign-in with four groups, requires a PIN for the tools that change Jamf Pro in bulk, follows the macOS appearance, adds two app shortcuts, fills in and locks the Jamf Pro server, and brands reports. Every key, ID, name and address is a placeholder. Replace them with your own, and remember a `LicenseKey` works on [one Mac at a time](#deploying-a-key-to-each-mac).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>LicenseKey</key>
+    <string>MAGIC-00000000-00000000-00000000</string>
     <key>EntraTenantID</key>
     <string>00000000-0000-0000-0000-000000000000</string>
     <key>EntraClientID</key>
@@ -297,6 +350,16 @@ This example turns on Entra sign-in with four groups, requires a PIN for the too
     </array>
     <key>AllowUserCustomApps</key>
     <true/>
+    <key>DefaultJamfServerURL</key>
+    <string>https://your-instance.jamfcloud.com</string>
+    <key>DefaultJamfUsername</key>
+    <string>your-jamf-username</string>
+    <key>LockDefaultServer</key>
+    <true/>
+    <key>OrganisationName</key>
+    <string>Your Organisation</string>
+    <key>SupportContact</key>
+    <string>it-support@example.com</string>
 </dict>
 </plist>
 ```
@@ -334,3 +397,4 @@ To limit the tools without asking anyone to sign in, leave out the four `Entra` 
 - [Entra ID](Entra-ID): set up the app registration, groups and sign-in
 - [Preferences](Preferences): the settings people can change themselves
 - [Tool Lock](Preferences#tool-lock): the PIN used by `LockedTools`
+- [Licensing and Trial](Licensing-and-Trial): how licences, the trial and offline use work
