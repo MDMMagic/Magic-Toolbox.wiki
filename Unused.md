@@ -11,8 +11,10 @@
 | **Config Profiles** | A **macOS** profile has no targets: not All Computers, and no computers, computer groups, buildings or departments | ✅ |
 | **Disabled Policies** | The policy is disabled | ✅ |
 | **Smart Groups** | A computer smart group has **no criteria**, so it matches every computer, **and** nothing uses it: no scope, and no other group's or search's criteria. Slower on large servers | ⬜ |
-| **Mac Advanced Searches** | An advanced computer search has no criteria (this may be intentional, for example a search saved as an inventory report) | ✅ |
-| **Mobile Advanced Searches** | An advanced mobile device search has no criteria (may be intentional) | ✅ |
+| **Static Groups** | A static computer group isn't referenced anywhere: no scope (policies, patch policies, profiles, apps) and no smart group or search criterion. Slower on large servers | ⬜ |
+| **Extension Attributes** | A computer extension attribute isn't used as a criterion in any smart group or advanced computer search | ✅ |
+| **Mac Advanced Searches** | An advanced computer search has no criteria, **or** a *Computer Group* criterion that points to a group that no longer exists. No criteria may be intentional, for example a search saved as an inventory report | ✅ |
+| **Mobile Advanced Searches** | The same rule for advanced mobile device searches | ✅ |
 | **Mac Applications** | A Mac App Store app has no scope at all (see below) | ✅ |
 | **Mobile Applications** | A mobile device app has no scope at all | ✅ |
 | **Mac Dock Items** | The dock item isn't in any policy's Dock Items payload | ✅ |
@@ -37,7 +39,9 @@ If anything a category depends on can't be read, for example one policy's detail
    - **Configuration profiles with no scope**
    - **Disabled policies**
    - **Smart groups with no criteria**
-   - Under **Apps, Searches & Dock Items**: **Mac advanced searches with no criteria**, **Mobile advanced searches with no criteria**, **Mac applications with no scope**, **Mobile applications with no scope**, **Dock items not linked**, **Restricted software not linked**
+   - **Static groups not linked**
+   - **Extension attributes not used**
+   - Under **Apps, Searches & Dock Items**: **Mac advanced searches — no or invalid criteria**, **Mobile advanced searches — no or invalid criteria**, **Mac applications with no scope**, **Mobile applications with no scope**, **Dock items not linked**, **Restricted software not linked**
    - Under **Infrastructure**: **Buildings not linked**, **Departments not linked**, **Categories not linked**, **Network segments not linked**
 3. Click **Check Permissions →**. The permission screen checks Read and Delete access for the categories you picked, plus Read access to everything those categories are checked against. Click **Continue →** (or **Proceed Anyway →**) to start the scan.
 
@@ -68,11 +72,11 @@ If an item's record can't be read for the backup, it **isn't deleted**. It stays
 > - Profiles count as scoped if they have any target, exclusion or limitation, including users, user groups, network segments and iBeacons, the same check used for apps and restricted software.
 > - **Buildings and departments:** computer, mobile device and user inventory assignments aren't checked. A building or department used only by devices can show up here.
 > - **Categories:** other object types than those listed above aren't checked.
-> - **Smart groups:** use by features outside scopes and criteria (webhooks, Jamf Protect, API workflows) isn't checked.
+> - **Smart groups, static groups and extension attributes:** use by features outside scopes and criteria (webhooks, Jamf Protect, API workflows, inventory display) isn't checked.
 
 After deleting, a message shows how many items were deleted, how many failed and how many were skipped. Only deleted items are removed from the list. Failed and skipped items stay listed so you can try again or check them in Jamf Pro.
 
 **Permissions:**
-- Read (and Delete, if you'll delete) for each category you scan: Packages, Scripts, macOS Configuration Profiles, Policies, Smart Computer Groups, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories and Network Segments. The permission screen only checks the categories you switched on.
+- Read (and Delete, if you'll delete) for each category you scan: Packages, Scripts, macOS Configuration Profiles, Policies, Smart Computer Groups, Static Computer Groups, Computer Extension Attributes, Advanced Computer Searches, Advanced Mobile Device Searches, Mac Applications, Mobile Device Applications, Dock Items, Restricted Software, Buildings, Departments, Categories and Network Segments. The permission screen only checks the categories you switched on.
 - Each category also needs **Read** for everything it's checked against, for example policies, patch software titles, PreStages, printers, smart groups and advanced searches. The permission screen lists these for the categories you switched on.
 - If an object can't be read, the categories that depend on it are marked incomplete and can't be deleted from.

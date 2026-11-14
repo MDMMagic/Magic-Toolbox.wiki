@@ -1,8 +1,12 @@
 # Cert & Token Expiry
 
-**See when a Jamf Pro server's Apple push certificate, Automated Device Enrollment tokens and Volume Purchasing tokens expire, and whether it uses an External CA.** Read-only.
+**See when a Jamf Pro server's Apple push certificate, Automated Device Enrollment tokens and Volume Purchasing tokens expire, whether it uses an External CA, and which certificates on your Macs are about to expire.** Read-only.
 
 When one of these lapses, devices stop checking in, stop enrolling or stop getting apps. This tool puts all the expiry dates in one place.
+
+The tool has two tabs at the top:
+- **Infrastructure Certs**: the server's own certificates and tokens, described first on this page.
+- **Device Certificates**: certificates installed on your Macs that are about to expire. See [Device Certificates](#device-certificates) below.
 
 ## How to use it
 Enter the server details and click **Connect & Scan**. There's no separate permission screen. The scan checks, in order:
@@ -61,8 +65,23 @@ A second row shows when the active CA certificate expires, graded like the other
 ## Export
 **Export HTML** saves `CertExpiry_<server>.html` with the counts and a section per type that you can filter by status. The Certificate Authority section has no **Expires** column. **Scan Again** returns to the start.
 
+## Device Certificates
+
+**Find certificates on your Macs that have expired or will expire soon**, such as the identity certificates used for 802.1X Wi-Fi, VPN and conditional access.
+
+1. On the **Device Certificates** tab, **connect to Jamf Pro** and click **Connect →**. The tool checks **Read Computers**. Then click **Continue →** (or **Proceed Anyway →**).
+2. Choose a **Warning Window**: **30**, **60**, **90** (default), **180** or **365** days. Certificates expiring within this window, and any that have already expired, are reported.
+3. **Identity certificates only** is on by default. It hides certificates that aren't identities (a certificate with its private key), such as trusted root and intermediate certificates.
+4. Click **Scan Certificates**. The tool reads the certificate list from every Mac's inventory.
+
+Counts at the top show **Expired**, **< 30 days**, **< 90 days** and **OK**. Each certificate shows the **Device**, **Common Name**, **Issuer**, **Expires** date and the days left. The soonest to expire are listed first. Type in **Filter…** to search.
+
+If nothing is due within the window, you see *No certificates are expiring within N days.*
+
+The dates come from the last inventory each Mac submitted. A certificate renewed since then still shows its old date until the Mac updates its inventory. Certificates with no expiry date in inventory aren't listed.
+
 ## Tips
 - Run it regularly, or before a renewal date, so nothing lapses unnoticed.
 - Apple push certificates must be renewed with the **same Apple Account** that created them. Renewing with a different one means re-enrolling every device.
 
-**Permissions:** read access to Jamf Pro notifications (for the push certificate), PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. If one can't be read, that row shows **Unknown** (or **Could not fetch** for the External CA row) and the rest of the scan continues.
+**Permissions:** read access to Jamf Pro notifications (for the push certificate), PKI (certificate authority), Automated Device Enrollment and Volume Purchasing Locations. If one can't be read, that row shows **Unknown** (or **Could not fetch** for the External CA row) and the rest of the scan continues. The **Device Certificates** tab needs Read Computers.

@@ -19,11 +19,12 @@
 - [Disable](Disable)
 - [Create](Create)
 - [Command](Command)
+- [Broadcast Command](Broadcast-Command)
 - [Device Logs](Device-Logs)
-- [Policy Scope](Policy-Scope)
-- [Pre-stage Audit](Pre-stage-Audit)
 - [LAPS](LAPS)
 - [MDM Command Queue](MDM-Command-Queue)
+- [Redeploy](Redeploy)
+- [Webhook Manager](Webhook-Manager)
 - [Self Service Descriptions](Self-Service-Descriptions)
 
 **Audit & Health Check**
@@ -37,6 +38,14 @@
 - [Fleet Health](Fleet-Health)
 - [Extension Attributes](Extension-Attributes)
 - [Self Service Audit](Self-Service-Audit)
+- [Stale Devices](Stale-Devices)
+- [Profile Drift](Profile-Drift)
+- [Policy Audit](Policy-Audit)
+- [Patch Compliance](Patch-Compliance)
+- [Conditional Access](Conditional-Access)
+- [Category Audit](Category-Audit)
+- [Pre-stage Audit](Pre-stage-Audit)
+- [Enrolment Funnel](Enrolment-Funnel)
 
 **Profile Builders**
 - [PPPC Analyser](PPPC-Analyser)
@@ -53,11 +62,9 @@
 - [Inspector](Inspector)
 - [Downloader](Downloader)
 - [Icons](Icons)
+- [App Icon Fetcher](App-Icon-Fetcher)
 
 **Reference**
 - [Privacy and Security](Privacy-and-Security)
 - [Security FAQ](Security-FAQ)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
-
----
-[⬇️ Download latest](https://github.com/MDMMagic/Magic-Toolbox/releases/latest)

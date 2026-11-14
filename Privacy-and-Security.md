@@ -4,7 +4,7 @@
 
 ## At a glance
 - Magic Toolbox is a **sandboxed** macOS app.
-- It connects to the Jamf Pro servers you enter, to the MDM Magic licence server, to download links your Jamf Pro server gives it (packages and icons), to the endpoints [Network Check](Network-Check) tests, to a few public lookup services when [Self Service Descriptions](Self-Service-Descriptions) generates a description, and to Microsoft when your organisation uses [Entra ID](Entra-ID) sign-in.
+- It connects to the Jamf Pro servers you enter, to the MDM Magic licence server, to download links your Jamf Pro server gives it (packages and icons), to the endpoints [Network Check](Network-Check) tests, to a few public lookup services when [Self Service Descriptions](Self-Service-Descriptions) generates a description or [App Icon Fetcher](App-Icon-Fetcher) searches for an icon, and to Microsoft when your organisation uses [Entra ID](Entra-ID) sign-in.
 - Credentials are kept in the **macOS Keychain**, and only when you choose to save them. They never sync to other devices.
 - There is **no analytics or telemetry**. Nothing about your Jamf data is sent to MDM Magic.
 
@@ -19,6 +19,7 @@
 | **Endpoints you test** | [Network Check](Network-Check), when you click **Run Scan** | A TCP connection that's closed as soon as it opens, or a single UDP packet. No data is sent |
 | **Apple's certificate servers** | [Inspector](Inspector), when it verifies a package signature | macOS may check whether the signing certificate has been revoked |
 | **App lookup services** (`itunes.apple.com`, `formulae.brew.sh`, `en.wikipedia.org`, `www.wikidata.org`, `api.github.com`) and **the website you enter** | [Self Service Descriptions](Self-Service-Descriptions), when you click **Generate Description** with an app name or website | The app name or URL you entered. No Jamf data or credentials. Script mode makes no connections, and Apple Intelligence runs on-device |
+| **App Store and Wikipedia search** (`itunes.apple.com`, `en.wikipedia.org`), then their image servers | [App Icon Fetcher](App-Icon-Fetcher), when you search and preview an icon | The text you typed. No Jamf data or credentials |
 | **Microsoft** (`login.microsoftonline.com`, `graph.microsoft.com`) | Only when your organisation has set up [Entra ID](Entra-ID) sign-in: when you sign in, and at launch to refresh the sign-in | Your Microsoft sign-in, then requests for your name, email address and group memberships. No Jamf data |
 
 If your network uses a firewall or proxy allow-list, allow outbound HTTPS to your Jamf Pro servers, to `magictoolboxlicenses.mdmmagic.workers.dev` (licensing), and to the hosts your Jamf Pro package and icon links point to ([Downloader](Downloader), [Clone](Clone) and [Icons](Icons)). If you use [Entra ID](Entra-ID) sign-in, also allow `login.microsoftonline.com` and `graph.microsoft.com`.
@@ -31,11 +32,12 @@ Access tokens are requested for each step and revoked on Jamf Pro when the step 
 |---|---|
 | Jamf credentials you choose to save (per tool or as a Saved Server) | macOS Keychain, this Mac only. A tool that uses a Saved Server stores a link to it, not a second copy of the secret |
 | Tool Lock PIN | macOS Keychain, as a SHA-256 hash, not the PIN itself |
+| Jamf credentials for each [scheduled command](Command#scheduled-commands) | macOS Keychain, this Mac only. Deleted when the command completes, or when you cancel or remove it |
 | [Entra ID](Entra-ID) refresh token, and the signed-in person's name and email address | macOS Keychain, this Mac only. Deleted when you sign out |
 | The tools your Entra ID groups allow, so the Home screen appears straight away at launch | App preferences. Deleted when you sign out |
 | Saved Server names, URLs, usernames and Client IDs | App preferences, inside the app's sandbox container |
 | Licence key, activation token, this Mac's random licence ID, trial start date and offline grace period | macOS Keychain, tied to this Mac. A key your organisation deploys is also in its configuration profile, which anyone who can log in to the Mac can read |
-| Preferences, reviewed conflicts, which tools are locked, your chosen signing certificate (a reference to it, not the certificate) and your [Custom Applications](Preferences#custom-applications) shortcuts (app names and paths) | App preferences |
+| The list of scheduled commands (command, device names and IDs, time and status, but no credentials), your Favourites, [Network Check](Network-Check) profiles, preferences, reviewed conflicts, which tools are locked, your chosen signing certificate (a reference to it, not the certificate) and your [Custom Applications](Preferences#custom-applications) shortcuts (app names and paths) | App preferences |
 | [Journals](Getting-Started#common-features) from Clone, Wipe, Disable, Restore and Unused | Next to the backup file, or in your Downloads folder, or in the app's container (`MagicToolbox/Journals`) |
 | [Login Item Profiles](Login-Item-Profiles) rule sets | The app's sandbox container (`~/Library/Containers/au.mdmmagic.MagicToolbox`) |
 | Icons downloaded during an [Icons](Icons) scan | A temporary folder in the app's sandbox container, deleted when you click **Scan Again**, leave the tool or quit |

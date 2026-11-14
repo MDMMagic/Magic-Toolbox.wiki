@@ -73,7 +73,9 @@ Groups used in scope or in *Member of* criteria, and sites, buildings and depart
 
 If some of your selected objects couldn't be read from the source, a warning names them, because their dependencies couldn't be checked.
 
-Click **Add Destinations →**.
+**Preview only — don't write to destination**: turn this on to do a dry run. Clone connects to the destinations and works out everything it would do, but writes nothing. See [Preview (dry run)](#preview-dry-run).
+
+Click **Add Destinations →** (or **Preview →** in preview mode).
 
 ![Clone: Review & Options](images/clone-review.png)
 
@@ -115,6 +117,16 @@ Every change is written to a [journal file](Getting-Started#common-features) as 
 The results show counts for **Created**, **Updated** and **Failed**, and a table (Category, Object, Destination, Outcome) you can filter by outcome. Failed rows show the reason. Notes, such as target groups left out of a scope, are shown in orange. Banners show where the destination backups and the journal were saved. Dependencies appear as their own rows, for example *Category (dependency)*, and missing packages as *Package (missing — upload manually)*.
 
 Click **Export HTML** to save a report (`CloneReport_<source>.html`). It has the Created, Updated and Failed totals and a section per destination, each with a searchable table you can filter by outcome. **Start Over** goes back to the source screen.
+
+### Preview (dry run)
+With **Preview only — don't write to destination** on, Clone goes through every step, including connecting to each destination and checking which objects already exist, but makes **no changes**:
+- Nothing is created, updated or uploaded, including dependencies and icons.
+- There's no **Overwrite N Existing Objects?** prompt and no backup, because nothing is overwritten.
+- No journal is written, and the rest of the app stays available while it runs.
+
+The results say *Preview only — no changes were made to the destination.* Rows show **Would Create** or **Would Update** with a **PREVIEW** tag, and missing dependencies show what would be created. Failures that can be found without writing, such as a missing exclusion group with **Clone Scope**, are still reported.
+
+To clone for real, click **Start Over**, select the objects again and turn preview off.
 
 ## Tips and limitations
 - **Package files** are never copied. Upload them to each destination (or use your distribution point's replication), with **the same package name**, before or after cloning.

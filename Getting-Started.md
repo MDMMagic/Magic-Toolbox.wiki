@@ -2,7 +2,7 @@
 
 ## The Home screen
 
-When you open Magic Toolbox you see its 34 tools in four categories: **Jamf Pro Tools**, **Audit & Health Check**, **Profile Builders** and **Content & Packages**. Each category shows how many tools it has. Click a category to open or close it, then click a tool to open it.
+When you open Magic Toolbox you see its 44 tools in four categories: **Jamf Pro Tools**, **Audit & Health Check**, **Profile Builders** and **Content & Packages**. Each category shows how many tools it has. Click a category to open or close it, then click a tool to open it.
 
 Below the categories, **Additional MDM Magic Tools** has tiles for the MDM Reporting Tool, Sparkle Feed AutoPkg and Terraform Builder. Each opens the app if it's installed, or the MDM Magic tools page if it isn't. See [Preferences](Preferences#third-party-tools).
 
@@ -11,6 +11,13 @@ If you've added app shortcuts in [Preferences](Preferences#custom-applications),
 If your organisation uses [Entra ID](Entra-ID) sign-in, the Home screen says **Sign In Required** until you sign in, then shows only the tools your groups allow. Your organisation can also hide tools or categories with a [configuration profile](Managed-Preferences).
 
 Tools protected by [Tool Lock](Preferences#tool-lock) ask for your PIN before they open.
+
+### Favourites
+Pin the tools you use most to the top of the Home screen. **Right-click** a tool and choose **Pin to Favourites**. Pinned tools appear in a **Favourites** section above the categories, in the order you pinned them, with a count. Click **Favourites** to fold the section away.
+
+To remove a tool, right-click it (in Favourites or its category) and choose **Unpin from Favourites**. Favourites are remembered on this Mac. A tool that's hidden by your organisation doesn't appear in Favourites, even if it's pinned.
+
+Some tools have **tabs** at the top that switch between related views, for example **Send Command** and **Scheduled Commands** in [Command](Command).
 
 ![The Home screen](images/home.png)
 
@@ -113,7 +120,7 @@ If you work with several Jamf Pro servers, save them once and choose them from a
 
 From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server and connect, the tool remembers which server you picked. It keeps a link to the saved server, not a copy of its password or secret, so the secret is only stored once.
 
-The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…** you can **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button deletes a server straight away, with no confirmation. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
+The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…**, click **Test** next to a server to check that its credentials work: it signs in and shows **Connected** or **Failed** (hover over **Failed** to see why). You can also **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button deletes a server straight away, with no confirmation. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
 
 ---
 

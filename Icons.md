@@ -6,6 +6,8 @@ Icons has two parts:
 - **Scan**: read-only. Collects icons from your server.
 - **Extract from .app**: makes a new icon, and can optionally upload it to Jamf Pro.
 
+To find an icon for an app you don't have installed, use [App Icon Fetcher](App-Icon-Fetcher), which searches the App Store and Wikipedia.
+
 ---
 
 ## Scan

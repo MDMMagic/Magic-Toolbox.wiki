@@ -4,7 +4,7 @@
 
 ## How to use it
 1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **View Local Admin Password**, and **Rotate Local Admin Password** if your account has it. Then click **Continue →** (or **Proceed Anyway →**).
-2. Under **Search for a device**, enter a device name and click **Search**, then pick the Mac.
+2. Every computer in Jamf Pro is loaded into the list on the left, which shows how many are shown out of the total. Type in **Filter devices…** to narrow it by name or serial number, then click the Mac.
 3. The Mac's LAPS-managed accounts are listed with their username, UID and when the password was last rotated.
 
 ## Viewing and rotating
@@ -17,4 +17,4 @@ If you see **No LAPS accounts found**, LAPS may not be set up for that Mac, or n
 ## Privacy
 Passwords aren't logged, saved to disk or included in debug logs. Jamf Pro records each view and rotation in its own audit log, as usual.
 
-**Permissions:** Read Computers (to search), View Local Admin Password. Rotate Local Admin Password, only if you rotate passwords.
+**Permissions:** Read Computers (to list the Macs), View Local Admin Password. Rotate Local Admin Password, only if you rotate passwords.

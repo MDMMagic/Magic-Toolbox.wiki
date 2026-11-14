@@ -16,11 +16,20 @@ Use it when devices won't enrol, check in, update or install apps, and you suspe
    | **Google** | Workspace, Chrome and ChromeOS, Google Meet, Google Play and Firebase |
    | **Okta**, **CrowdStrike**, **Zoom**, **Slack** | Each service's sign-in, console and core endpoints |
 
-2. Optionally, add your own endpoints under **Custom Hosts**: click **Add Host**, then enter a host name, a port (1–65535) and **TCP** or **UDP**. Rows that aren't valid are ignored.
-3. Choose a **Timeout**: **5s**, **10s**, **20s** or **30s**.
-4. Click **Run Scan**. All the endpoints are tested at once. **Cancel** stops the scan.
+2. Optionally, enter **Your Jamf Pro URL**, for example `company.jamfcloud.com`. Your server is then tested on port **443** (web interface and API) and port **8443** (MDM enrolment), in a **Your Jamf Pro Server** group at the top of the Jamf results. `https://` and any path are ignored.
+3. Optionally, add your own endpoints under **Custom Hosts**: click **Add Host**, then enter a host name, a port (1–65535) and **TCP** or **UDP**. Rows that aren't valid are ignored.
+4. Choose a **Timeout**: **5s**, **10s**, **20s** or **30s**.
+5. Click **Run Scan**. All the endpoints are tested at once. **Cancel** stops the scan.
 
 **Run Again** repeats the scan, and **Reset** clears the results.
+
+### Saved profiles
+If you test the same set of endpoints often, for example once per site or customer, save it as a profile. A profile stores the ticked vendors, the timeout, your Jamf Pro URL and your custom hosts.
+
+- **Save Current…**: enter a **Profile name** and click **Save**.
+- **Load Profile**: pick a saved profile to fill everything in. Each profile also has a **Delete** option in this menu.
+
+Profiles are kept in the app's preferences on this Mac.
 
 ## Results
 

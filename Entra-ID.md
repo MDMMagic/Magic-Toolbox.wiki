@@ -74,7 +74,7 @@ Create a group in Entra ID for each level of access you want, and add people to 
 | Group | Tools |
 |---|---|
 | `MT-FullAccess` | Every tool |
-| `MT-Helpdesk` | Command, Device Logs, LAPS, MDM Command Queue, Policy Scope, Fleet Health, Network Check |
+| `MT-Helpdesk` | Command, Device Logs, LAPS, MDM Command Queue, Policy Audit, Fleet Health, Network Check |
 | `MT-Auditors` | The audit tools |
 | `MT-ProfileBuilders` | The profile builders |
 
@@ -107,7 +107,7 @@ Add these keys to the Magic Toolbox configuration profile, using your own IDs an
         <string>Device Logs</string>
         <string>LAPS</string>
         <string>MDM Command Queue</string>
-        <string>Policy Scope</string>
+        <string>Policy Audit</string>
         <string>Fleet Health</string>
         <string>Network Check</string>
     </array>

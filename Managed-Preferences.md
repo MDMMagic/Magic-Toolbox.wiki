@@ -255,10 +255,16 @@ Tool names in `AllowedTools`, `LockedTools` and `EntraGroupMappings` must match 
 
 | Category | Tool names |
 |---|---|
-| **Jamf Pro Tools** | `Clone`, `Compare`, `Wipe`, `Restore`, `Disable`, `Create`, `Command`, `Device Logs`, `Policy Scope`, `Pre-stage Audit`, `LAPS`, `MDM Command Queue`, `Self Service Descriptions` |
-| **Audit & Health Check** | `Profile Conflicts`, `Smart Group Audit`, `Account Audit`, `Cert & Token Expiry`, `Unused`, `Network Check`, `Script Auditor`, `Fleet Health`, `Extension Attributes`, `Self Service Audit` |
+| **Jamf Pro Tools** | `Clone`, `Compare`, `Wipe`, `Restore`, `Disable`, `Create`, `Command`, `Device Logs`, `LAPS`, `MDM Command Queue`, `Self Service Descriptions`, `Redeploy`, `Broadcast Command`, `Webhook Manager` |
+| **Audit & Health Check** | `Profile Conflicts`, `Smart Group Audit`, `Account Audit`, `Cert & Token Expiry`, `Unused`, `Network Check`, `Script Auditor`, `Fleet Health`, `Extension Attributes`, `Self Service Audit`, `Stale Devices`, `Profile Drift`, `Policy Audit`, `Patch Compliance`, `Conditional Access`, `Category Audit`, `Pre-stage Audit`, `Enrolment Funnel` |
 | **Profile Builders** | `PPPC Analyser`, `System Extensions`, `Web Content Filter`, `Notifications`, `Login Item Profiles`, `Profile Signer`, `Profile Unsigner`, `Profile Inspector` |
-| **Content & Packages** | `Inspector`, `Downloader`, `Icons` |
+| **Content & Packages** | `Inspector`, `Downloader`, `Icons`, `App Icon Fetcher` |
+
+Tabs inside a tool, such as **Scheduled Commands** in Command or **Device Certificates** in Cert & Token Expiry, aren't separate tools. They come with the tool they're in.
+
+> **`Policy Scope` has been renamed `Policy Audit`.** Profiles that still list `Policy Scope` in `AllowedTools`, `LockedTools` or `EntraGroupMappings` keep working, because the old name is mapped to the new one. Use `Policy Audit` in new profiles. Tool Lock and Favourites set on Policy Scope in the app carry over too.
+>
+> **Pre-stage Audit** has moved from **Jamf Pro Tools** to **Audit & Health Check**. If you use `HiddenCategories`, check it still hides what you expect.
 
 In a plist file, write `&` as `&amp;`, for example `<string>Cert &amp; Token Expiry</string>`.
 
@@ -293,7 +299,7 @@ This example activates a licence, turns on Entra sign-in with four groups, requi
             <string>Device Logs</string>
             <string>LAPS</string>
             <string>MDM Command Queue</string>
-            <string>Policy Scope</string>
+            <string>Policy Audit</string>
             <string>Fleet Health</string>
             <string>Network Check</string>
         </array>
@@ -382,7 +388,7 @@ To limit the tools without asking anyone to sign in, leave out the four `Entra` 
 <array>
     <string>Fleet Health</string>
     <string>Device Logs</string>
-    <string>Policy Scope</string>
+    <string>Policy Audit</string>
     <string>Network Check</string>
 </array>
 <key>HiddenCategories</key>

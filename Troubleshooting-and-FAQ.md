@@ -53,6 +53,15 @@ The key couldn't be activated. See [Licences deployed by your organisation](Lice
 **Some tools or settings are missing, or show "Managed".**
 Your organisation has configured them with a configuration profile. See [Managed Preferences](Managed-Preferences).
 
+**Policy Scope has disappeared after updating.**
+It's now the **Policy Scope** tab of [Policy Audit](Policy-Audit), in **Audit & Health Check**. Any Tool Lock, Favourite or configuration profile setting for Policy Scope applies to Policy Audit automatically.
+
+**Pre-stage Audit isn't under Jamf Pro Tools any more.**
+It's moved to **Audit & Health Check**. You can also right-click it and **Pin to Favourites**.
+
+**A scheduled command didn't run.**
+Scheduled commands are sent by Magic Toolbox on your Mac, so the app has to be running. If it wasn't, the command is sent within about 30 seconds of the app starting again. If it shows **Failed**, the message says why, for example a sign-in problem with the credentials you scheduled it with. See [Scheduled Commands](Command#scheduled-commands).
+
 **I closed the window and can't find the app.**
 It's still running in the menu bar. Click the **wand** icon and choose **Open Magic Toolbox**.
 
@@ -68,8 +77,8 @@ Check the file type the tool accepts. Unsupported files are ignored. Inspector t
 ## Tool questions
 
 **Is it safe to point Magic Toolbox at production?**
-These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [MDM Command Queue](MDM-Command-Queue), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes), [Self Service Audit](Self-Service-Audit), viewing passwords in [LAPS](LAPS), the [Icons](Icons) scan, and the scan in [Unused](Unused). [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner), [Profile Inspector](Profile-Inspector) and [Self Service Descriptions](Self-Service-Descriptions) don't connect to Jamf Pro.
-These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), [Disable](Disable) (disables policies, accounts and App Installers, and removes scope, straight away, which uninstalls profiles and apps from devices), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), [Create](Create), commands sent from [Command](Command), rotating a password in [LAPS](LAPS), and [Wipe](Wipe) (**never on production**; use **Dry run** first).
+These tools are **read-only** and safe on production: [Compare](Compare), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Downloader](Downloader), [Device Logs](Device-Logs), [Policy Audit](Policy-Audit) (except **Remove from scope**), [Pre-stage Audit](Pre-stage-Audit), [MDM Command Queue](MDM-Command-Queue), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes), [Self Service Audit](Self-Service-Audit), [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit), [Enrolment Funnel](Enrolment-Funnel), viewing passwords in [LAPS](LAPS), the [Icons](Icons) scan, and the scan in [Unused](Unused). [Inspector](Inspector), [Network Check](Network-Check), [Profile Signer](Profile-Signer), [Profile Unsigner](Profile-Unsigner), [Profile Inspector](Profile-Inspector) and [Self Service Descriptions](Self-Service-Descriptions) don't connect to Jamf Pro. [Clone](Clone) in **Preview only** mode doesn't change anything.
+These **change** Jamf Pro: [Clone](Clone) (destinations), [Restore](Restore), [Disable](Disable) (disables policies, accounts, apps and App Installers, and removes scope from profiles and restricted software, straight away, which uninstalls those profiles from devices), deleting in [Unused](Unused), uploads from the profile builders and [Icons](Icons), [Create](Create), commands sent from [Command](Command) (including scheduled ones), [Broadcast Command](Broadcast-Command) and [Redeploy](Redeploy), [Webhook Manager](Webhook-Manager), **Remove from scope** in [Policy Audit](Policy-Audit), uploads from [App Icon Fetcher](App-Icon-Fetcher), rotating a password in [LAPS](LAPS), and [Wipe](Wipe) (**never on production**; use **Dry run** first).
 
 **Can Clone copy packages?**
 No. Package files can't be transferred through the Jamf Pro API. Clone lists any missing packages so you can upload them yourself. See [Clone](Clone#tips-and-limitations).

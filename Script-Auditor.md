@@ -3,7 +3,7 @@
 **List every script in Jamf Pro with the policies that use it, and find orphaned scripts that nothing runs.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Scripts**.
+1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Scripts** and **Read Policies**.
 2. Click **Continue →** (or **Proceed Anyway →**) to scan. The tool reads every script, works out its language from the shebang line, then reads every policy to see which scripts it runs.
 
 ## Results
@@ -28,4 +28,4 @@ Only **policies** are checked. A script can still be needed if it's used somewhe
 
 **Scan Again** returns to the start.
 
-**Permissions:** Read Scripts, Read Policies. Only Read Scripts appears on the permission screen, but without Read Policies every script shows as orphaned.
+**Permissions:** Read Scripts, Read Policies. Without Read Policies every script shows as orphaned.

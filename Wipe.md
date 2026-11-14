@@ -11,28 +11,28 @@ Use Wipe to reset a sandbox, clear out a lab tenant between training sessions, o
 
 Nothing is selected by default. Types are deleted in this order:
 
-1. Advanced Computer Searches
-2. Advanced Mobile Device Searches
-3. Policies
-4. macOS Config Profiles
-5. iOS Config Profiles
-6. Restricted Software
-7. Computer Groups (smart and static)
-8. Mobile Device Groups (smart and static)
-9. Scripts
-10. Computer EAs
-11. Mobile Device EAs
-12. Mac App Store Apps
-13. Mobile Device Apps
-14. Packages (the package records in Jamf Pro; files on your distribution point aren't touched)
-15. Categories (*No category assigned* and *Unknown* are always skipped)
-16. Computer Prestages
-17. Mobile Device Prestages
-18. Buildings
-19. Departments
-20. API Integrations
-21. API Roles
-22. App Installers
+1. App Installers (first, because Jamf Pro won't delete a group or category an App Installer refers to)
+2. Advanced Computer Searches
+3. Advanced Mobile Device Searches
+4. Policies
+5. macOS Config Profiles
+6. iOS Config Profiles
+7. Restricted Software
+8. Computer Groups (smart and static)
+9. Mobile Device Groups (smart and static)
+10. Scripts
+11. Computer EAs
+12. Mobile Device EAs
+13. Mac App Store Apps
+14. Mobile Device Apps
+15. Packages (the package records in Jamf Pro; files on your distribution point aren't touched)
+16. Categories (*No category assigned* and *Unknown* are always skipped)
+17. Computer Prestages
+18. Mobile Device Prestages
+19. Buildings
+20. Departments
+21. API Integrations
+22. API Roles
 23. Jamf Pro Accounts (admin login accounts)
 24. Jamf Users (the users in inventory, used for assignment and LDAP)
 
@@ -81,11 +81,10 @@ Wipe then:
 
 ### 4. Confirm: POINT OF NO RETURN
 The confirmation screen shows:
-- the **server**, the **total number of objects to delete**, and where the backup was saved
 - the **server**, the **total number of objects to delete** (including any added below), and where the backup was saved and verified
 - every item to be deleted, by type
-- **auto-added** items: things Jamf Pro refuses to delete your selection without, such as smart groups that use a selected EA as a criterion, or that refer to a selected group through *member of*. Each one says why it was added. To keep one, go back and deselect the item that requires it
-- **Related Items (not selected)**: objects that refer to something you're deleting, for example a policy that runs a script, deploys a package or is scoped to a group you're removing, or an App Installer that uses a group or category you're removing. **None of these are ticked, and they aren't deleted unless you tick them.** Some may make the related deletion fail if they're left in place
+- **auto-added** items: things Jamf Pro refuses to delete your selection without, such as smart groups that use a selected EA as a criterion, or that refer to a selected group through *member of*, and App Installers that are scoped to a selected group or use a selected category. Each one says why it was added. To keep one, go back and deselect the item that requires it
+- **Related Items (not selected)**: objects that refer to something you're deleting, for example a policy that runs a script, deploys a package or is scoped to a group you're removing. **None of these are ticked, and they aren't deleted unless you tick them.** Some may make the related deletion fail if they're left in place
 - **items that can't be restored**: anything whose type Restore can't re-create (App Installers, Jamf Pro Accounts) or whose details couldn't be backed up. Click **Exclude these from the wipe**, or tick *"I understand these will be deleted permanently with no way to restore them"*
 - **your own credentials**, if any are selected (see below)
 
@@ -102,7 +101,9 @@ If your selection includes the API integration, API role or Jamf Pro account thi
 ### 5. Wiping
 Objects are deleted one at a time, in the order listed in [What can be wiped](#what-can-be-wiped). Deletions that fail are retried in later passes, up to the **Retry passes** limit. Retrying stops early if a pass deletes nothing new. Every deletion is written to a [journal file](Getting-Started#common-features) as it happens.
 
-App Installers are deleted last. A computer group or category that an App Installer still uses fails on the first pass, then is retried once the App Installer has gone.
+App Installers are deleted **first**, because Jamf Pro won't delete a computer group or category while an App Installer still refers to it.
+
+The built-in smart groups **All Computers**, **All Managed Clients**, **All Managed Servers** and **All Mobile Devices** can't be deleted in Jamf Pro, so Wipe never tries to.
 
 *No category assigned* and *Unknown* are never deleted. They're listed as **Skipped – Protected**.
 

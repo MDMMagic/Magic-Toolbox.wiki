@@ -1,8 +1,8 @@
 # Disable
 
-**Switch things off on a Jamf Pro server without deleting them: disable policies, Jamf Pro accounts and App Installers, and remove the scope from profiles, restricted software and apps.**
+**Switch things off on a Jamf Pro server without deleting them: disable policies, Jamf Pro accounts, Mac and mobile apps and App Installers, and remove the scope from profiles and restricted software.**
 
-> ⚠️ **Disable changes your server, and your devices, straight away.** Nothing is deleted, but removing scope **uninstalls** the configuration profiles and managed apps from every device that has them, and disabled policies stop running. Before anything changes, Disable saves an encrypted **undo backup** of the original enabled state and scope, so you can put it all back with [Undo from backup…](#undoing-a-disable-run).
+> ⚠️ **Disable changes your server, and your devices, straight away.** Nothing is deleted, but removing scope **uninstalls** configuration profiles from every device that has them, disabled apps stop being deployed, and disabled policies stop running. Before anything changes, Disable saves an encrypted **undo backup** of the original enabled state and scope, so you can put it all back with [Undo from backup…](#undoing-a-disable-run).
 
 Use Disable when you want something to stop taking effect but may want it back later, for example before a clean-up, while you investigate a problem policy, or to lock out old admin accounts. If you want objects gone for good, use [Wipe](Wipe) instead.
 
@@ -15,11 +15,13 @@ Use Disable when you want something to stop taking effect but may want it back l
 | **macOS Config Profiles** | Removes all scope |
 | **iOS Config Profiles** | Removes all scope |
 | **Restricted Software** | Removes all scope |
-| **Mac App Store Apps** | Removes all scope |
-| **Mobile Device Apps** | Removes all scope |
+| **Mac App Store Apps** | Turns the app off (**Enabled** unticked). Its scope is left as it is |
+| **Mobile Device Apps** | Turns the app off (**Enabled** unticked). Its scope is left as it is |
 | **App Installers** | Turns the App Installer deployment off (**Enabled** set to off). Its scope and other settings are left as they are |
 
-**Removes all scope** clears everything under the object's scope: targets, exclusions and limitations. It also turns off **All Computers**, **All Mobile Devices** and **All Users**, so an object scoped to everyone is unscoped too. The object stays on the server but no longer applies to any device or user, so profiles and apps are removed from devices and restricted software stops being enforced.
+**Removes all scope** clears everything under the object's scope: targets, exclusions and limitations. It also turns off **All Computers**, **All Mobile Devices** and **All Users**, so an object scoped to everyone is unscoped too. The object stays on the server but no longer applies to any device or user, so profiles are removed from devices and restricted software stops being enforced.
+
+> **Changed:** earlier versions removed the scope from Mac App Store apps and mobile device apps. They're now disabled instead, and undo turns them back on.
 
 ## How to use it
 
@@ -39,7 +41,7 @@ Disable lists every object of each type. **Nothing is selected by default.**
 Click **Continue →** when you're ready.
 
 ### 3. Confirm
-The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. If you're removing scope, it warns that this uninstalls those profiles and apps from devices.
+The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. If you're removing scope, it warns that this uninstalls those profiles from devices.
 
 Enter an **Undo backup passphrase** (at least 12 characters) and confirm it. Tick *"I understand this will immediately disable the selected policies/accounts/App Installer deployments and remove scope … which removes them from devices."*, then click **DISABLE SELECTED**. **Cancel — Go Back** returns to the selection.
 

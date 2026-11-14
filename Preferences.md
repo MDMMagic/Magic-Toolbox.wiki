@@ -2,6 +2,8 @@
 
 Open Preferences with **⌘,**, or from the menu bar icon → **Preferences…**. Changes are saved as you make them. Click **Done** to close the sheet.
 
+Each section is folded away when you first open Preferences. Click a section's heading to open or close it. Which sections are open is remembered.
+
 > **Managed by your organisation?** IT can set or lock some of these settings with a configuration profile. Locked settings show **Managed** and can't be changed here. See [Managed Preferences](Managed-Preferences).
 
 ## Appearance
@@ -57,7 +59,9 @@ This section only appears when your organisation has set up [Entra ID](Entra-ID)
 - **Show Sign In button in title bar**. If your organisation sets this, it shows **Managed** and can't be changed
 
 ## Report Theme
-The accent colour used in every exported HTML report: **Purple** (default), **Blue**, **Green**, **Red** or **Teal**.
+The accent colour used in every exported HTML report. Click the colour well next to **Accent colour** to choose any colour. A sample report header below it shows how the colour looks. The default is purple.
+
+If you chose one of the preset colours (Purple, Blue, Green, Red or Teal) in an earlier version, it's kept.
 
 ## Report Branding
 Put your organisation on every exported HTML report, from [Clone](Clone), [Compare](Compare), [Wipe](Wipe), [Disable](Disable), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Unused](Unused), [PPPC Analyser](PPPC-Analyser) and [Downloader](Downloader):
@@ -97,13 +101,13 @@ When you click a locked tool on the Home screen, it asks for the PIN. Once unloc
 The PIN is stored in the macOS Keychain as a SHA-256 hash, not as the PIN itself. Tool Lock is a convenience against casual use, not a security boundary: anyone with your Mac account can remove it by deleting its Keychain item. If you forget the PIN, delete the `toolLock.hashedPin` item for `com.mdmmagic.MagicToolbox` in **Keychain Access**.
 
 ## Debug Logging
-Turn on detailed logging for individual tools. Each of the 34 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
+Turn on detailed logging for individual tools. Each of the 44 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
 
 ![Debug Logging settings](images/preferences-debug-logging.png)
 
 - Logs are **held in memory only** and are **cleared when the app quits**. Nothing is written to disk. The newest 5,000 entries are kept.
 - Each entry has a time, the tool name and a message. Messages include things like server host names, object names and the error text Jamf Pro returns. Passwords, client secrets and tokens aren't logged. As a safeguard, anything that looks like one (a `Bearer` token, or a value after *password*, *passphrase*, *secret*, *client secret*, *API key* or *token*) is replaced with `[REDACTED]` before it's stored.
-- **View Logs**, and the **Debug Log** button in the toolbar, open the same log viewer, newest entries first. You can filter by tool, **Search messages…** and **Copy** the entries shown. **Clear** empties the log for the selected tool, or all of it.
+- **View Logs**, and the **Debug Log** button in the toolbar, open the same log viewer, newest entries first. You can filter by tool (listed alphabetically), **Search messages…** and **Copy** the entries shown. **Clear** empties the log for the selected tool, or all of it.
 - **Clear All** empties the log.
 
 ![Debug log viewer](images/debug-log-viewer.png)

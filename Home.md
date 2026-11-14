@@ -2,7 +2,7 @@
 
 **An all-in-one Jamf Pro admin suite for macOS, by [MDM Magic](https://mdmmagic.au).**
 
-Magic Toolbox gives you 34 tools in one Mac app. They cover the jobs Jamf Pro admins keep coming back to: copying configuration between servers, creating objects, sending MDM commands, troubleshooting devices, finding conflicting profiles, auditing smart groups, scripts, extension attributes, Self Service and admin accounts, watching certificate and token expiry, testing firewall access, building, inspecting, signing and unsigning profiles, inspecting installers, and cleaning up test servers.
+Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro admins keep coming back to: copying configuration between servers, creating objects, sending and scheduling MDM commands, troubleshooting devices, finding stale Macs and expiring certificates, checking patch and security compliance, finding conflicting profiles, auditing smart groups, scripts, extension attributes, Self Service and admin accounts, watching certificate and token expiry, testing firewall access, building, inspecting, signing and unsigning profiles, inspecting installers, and cleaning up test servers.
 
 > **Download:** get the latest installer (`.pkg`) from the **[Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases/latest)**. It installs **Magic Toolbox.app** in your Applications folder. See [Installation](Installation).
 
@@ -38,12 +38,13 @@ Magic Toolbox gives you 34 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Restore](Restore)** | Re-creates objects from an encrypted Wipe, Unused or Clone backup, or writes them back over the existing objects | ✏️ Yes (creates or updates) |
 | **[Disable](Disable)** | Disables policies, Jamf Pro accounts and App Installers, and removes scope from profiles, restricted software and apps, with an encrypted undo backup | ✏️ Yes (disables) |
 | **[Create](Create)** | Creates categories, policies, configuration profiles, API roles and clients, restricted software, groups, scripts and package records from one guided form | ✏️ Yes (creates) |
-| **[Command](Command)** | Finds Macs or mobile devices by name or group and sends them MDM commands | ✏️ Yes (sends commands) |
+| **[Command](Command)** | Finds Macs or mobile devices by name or group and sends them MDM commands, now or on a schedule | ✏️ Yes (sends commands) |
+| **[Broadcast Command](Broadcast-Command)** | Sends one MDM command to devices you pick on several Jamf Pro servers at once | ✏️ Yes (sends commands) |
 | **[Device Logs](Device-Logs)** | Shows a device's policy logs, MDM commands, usage, audits and other history in one place | 👁️ Read-only |
-| **[Policy Scope](Policy-Scope)** | Lists every policy scoped to a Mac, and whether it's through All Computers, direct scoping or a group | 👁️ Read-only |
-| **[Pre-stage Audit](Pre-stage-Audit)** | Lists Mac and mobile device PreStage enrolments, with defaults, authentication and assigned devices | 👁️ Read-only |
 | **[LAPS](LAPS)** | Shows the LAPS passwords for a Mac's managed local admin accounts, and rotates them | 👁️ Read-only (✏️ optional rotate) |
-| **[MDM Command Queue](MDM-Command-Queue)** | Shows a Mac's pending, failed and completed MDM commands | 👁️ Read-only |
+| **[MDM Command Queue](MDM-Command-Queue)** | Shows a Mac's, iPhone's or iPad's pending, failed and completed MDM commands | 👁️ Read-only |
+| **[Redeploy](Redeploy)** | Reinstalls the Jamf management framework on one or more Macs | ✏️ Yes (sends commands) |
+| **[Webhook Manager](Webhook-Manager)** | Lists webhooks, and turns them on or off or deletes them | ✏️ Yes (webhooks) |
 | **[Self Service Descriptions](Self-Service-Descriptions)** | Writes standardised Self Service descriptions from an app name, website or script | 💻 Local only |
 
 ### Audit & Health Check
@@ -52,13 +53,21 @@ Magic Toolbox gives you 34 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Profile Conflicts](Profile-Conflicts)** | Finds configuration profiles that manage the same payloads or keys on the same devices | 👁️ Read-only |
 | **[Smart Group Audit](Smart-Group-Audit)** | Checks smart groups for empty, overly complex, duplicate, contradictory and looping criteria | 👁️ Read-only |
 | **[Account Audit](Account-Audit)** | Lists Jamf Pro admin accounts, API roles and API clients, and flags broad-access clients and single-admin risk | 👁️ Read-only |
-| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Shows when the APNs push certificate, ADE tokens and VPP tokens expire, and whether an External CA is configured | 👁️ Read-only |
-| **[Unused](Unused)** | Finds unused packages, scripts, dock items and categories, unscoped profiles, apps and restricted software, disabled policies, empty smart groups and searches, and unlinked buildings, departments and network segments | 🗑️ Optional delete (encrypted backup first) |
+| **[Cert & Token Expiry](Cert-and-Token-Expiry)** | Shows when the APNs push certificate, ADE tokens and VPP tokens expire, whether an External CA is configured, and which certificates on your Macs are about to expire | 👁️ Read-only |
+| **[Unused](Unused)** | Finds unused packages, scripts, static groups, extension attributes, dock items and categories, unscoped profiles, apps and restricted software, disabled policies, empty smart groups and searches, and unlinked buildings, departments and network segments | 🗑️ Optional delete (encrypted backup first) |
 | **[Network Check](Network-Check)** | Tests whether this Mac can reach the endpoints Jamf, Apple, Microsoft, Google and other services need | 💻 Local only |
 | **[Script Auditor](Script-Auditor)** | Lists every script with the policies that use it, and finds orphaned scripts | 👁️ Read-only |
-| **[Fleet Health](Fleet-Health)** | Shows managed counts, check-in health and the top macOS versions across your Macs | 👁️ Read-only |
+| **[Fleet Health](Fleet-Health)** | Shows managed counts, check-in health, the top macOS versions and security compliance scores across your Macs | 👁️ Read-only |
 | **[Extension Attributes](Extension-Attributes)** | Lists computer extension attributes with the smart groups that use them, and finds orphaned ones | 👁️ Read-only |
 | **[Self Service Audit](Self-Service-Audit)** | Finds Self Service policies that are disabled or have no description or icon | 👁️ Read-only |
+| **[Stale Devices](Stale-Devices)** | Finds Macs that haven't checked in within a number of days you choose | 👁️ Read-only |
+| **[Profile Drift](Profile-Drift)** | Finds profiles installed on few Macs or none, and profiles on Macs that are no longer in Jamf Pro | 👁️ Read-only |
+| **[Policy Audit](Policy-Audit)** | Lists every policy scoped to a Mac, and shows how often a policy completes or fails across its Macs | 👁️ Read-only (✏️ optional remove from scope) |
+| **[Patch Compliance](Patch-Compliance)** | Shows each patch title's latest version and how many Macs are on it | 👁️ Read-only |
+| **[Conditional Access](Conditional-Access)** | Checks Macs against rules you set (OS version, inventory age, FileVault, Gatekeeper, SIP, firewall) | 👁️ Read-only |
+| **[Category Audit](Category-Audit)** | Finds unused categories, sites with no computers and policies with no scope | 👁️ Read-only |
+| **[Pre-stage Audit](Pre-stage-Audit)** | Lists Mac and mobile device PreStage enrolments, with defaults, authentication and assigned devices | 👁️ Read-only |
+| **[Enrolment Funnel](Enrolment-Funnel)** | Follows ADE devices from Apple Business or School Manager through to enrolment in Jamf Pro | 👁️ Read-only |
 
 ### Profile Builders
 | Tool | What it does | Changes Jamf? |
@@ -78,12 +87,39 @@ Magic Toolbox gives you 34 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Inspector](Inspector)** | Looks inside `.pkg` installers and `.app` bundles: verified signatures, files, scripts, a safety review | 💻 Local only |
 | **[Downloader](Downloader)** | Downloads scripts, extension attributes and configuration profiles from Jamf Pro | 👁️ Read-only |
 | **[Icons](Icons)** | Collects all Self Service icons, and turns an app's icon into a PNG for Self Service | ⬆️ Optional upload |
+| **[App Icon Fetcher](App-Icon-Fetcher)** | Finds an app's icon on the App Store or Wikipedia and saves it as a PNG | ⬆️ Optional upload |
 
-On the Home screen the tools are grouped into these four categories. Click a category to open it.
+On the Home screen the tools are grouped into these four categories. Click a category to open it. Right-click any tool to pin it to **Favourites** at the top.
 
 ---
 
-## What's new in 1.1.0
+## What's new in 1.2.0
+
+- **11 new tools, 44 in all:**
+  - **Jamf Pro Tools:** [Broadcast Command](Broadcast-Command), [Redeploy](Redeploy) and [Webhook Manager](Webhook-Manager).
+  - **Audit & Health Check:** [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit) and [Enrolment Funnel](Enrolment-Funnel).
+  - **Content & Packages:** [App Icon Fetcher](App-Icon-Fetcher).
+- **New tabs in existing tools:**
+  - [Command](Command) → **Scheduled Commands**: queue a command to be sent at a later time.
+  - [Device Logs](Device-Logs) → **Device History**: a quick view of a Mac's policy runs, MDM commands and management history.
+  - [Cert & Token Expiry](Cert-and-Token-Expiry) → **Device Certificates**: find certificates on your Macs that are about to expire.
+- **Policy Scope is now [Policy Audit](Policy-Audit)**, with a new **Policy Failures** tab. Policy Scope now takes exclusions into account, and can remove a Mac from a policy's direct scope. Profiles and Entra ID mappings that list `Policy Scope` keep working. See [Managed Preferences → Tool names](Managed-Preferences#tool-names).
+- **Pre-stage Audit** has moved to **Audit & Health Check**.
+- **Favourites:** right-click a tool on the Home screen and choose **Pin to Favourites**. See [Getting Started](Getting-Started#favourites).
+- **Saved Servers** have a **Test** button that checks a server's credentials in one click.
+- **[Command](Command)** has many more commands, including Lock Computer, Wipe Computer, software updates, Bluetooth, roaming, Personal Hotspot, Set Time Zone and Recommend Software Update, and suggests devices as you type.
+- **[Fleet Health](Fleet-Health)** adds security compliance scores (FileVault, Gatekeeper, SIP, firewall, Activation Lock, Recovery Lock, Secure Boot and more), XProtect versions, and login banner and password hint checks.
+- **[Clone](Clone)** has a **Preview only** mode that shows what would be created and updated without changing anything.
+- **[Restore](Restore)** can restore a whole folder of backup files in one go.
+- **[Unused](Unused)** finds static groups and extension attributes nothing uses, and advanced searches that refer to deleted groups.
+- **[Network Check](Network-Check)** tests your own Jamf Pro server, and saves sets of endpoints as profiles.
+- **[Disable](Disable)** now disables Mac App Store and mobile device apps, instead of removing their scope.
+- **[MDM Command Queue](MDM-Command-Queue)** now works for iPhones and iPads as well as Macs, and finds devices as you type.
+- **[LAPS](LAPS)** lists every Mac straight away, with a filter, instead of a search.
+- **[Account Audit](Account-Audit)** shows each API client's token lifetime, and warns when it has none.
+- **[Preferences](Preferences)**: sections fold away, and the report accent colour can be any colour.
+
+### 1.1.0
 
 - **13 new tools, 34 in all:**
   - **Jamf Pro Tools:** [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).

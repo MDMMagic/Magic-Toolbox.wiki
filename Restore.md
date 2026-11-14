@@ -26,6 +26,17 @@ The screen then shows when the backup was taken (in UTC), the server it came fro
 
 ![Restore: open a backup file](images/restore-open-backup.png)
 
+### Restoring a whole folder of backups
+To restore several backup files in one go, for example every file a Wipe or a series of Unused deletes produced, click **Restore Folder…** instead of **Choose Backup File…**, and choose the folder.
+
+- Every `.json` file directly inside the folder is queued (subfolders aren't included).
+- All the files must use the **same passphrase**. It's checked against the first file before you continue.
+- Each file is restored in turn with the same connection. **Every restorable item in every file is restored**: there's no selection step, and items are always **created** as new objects (the **Create new objects** mode).
+- After the permission screen, **Ready to Bulk Restore N Files** shows the target server. Tick *I understand — start bulk restore* and click **Start Bulk Restore (N files)**. **Back** returns to the permission screen.
+- A file that can't be opened is reported as failed and the rest carry on.
+
+While it runs you see *Restoring file N of M*. The summary shows the number of **Files**, and the **Created** and **Failed** totals across all of them. Each file gets its own journal, next to the file.
+
 ### 2. Connect
 Connect to the **Target Jamf Pro** server where the items should be restored, then click **Connect & Check Permissions**. This can be the original server or a different one. The permission screen checks **Read** and **Create** for each type in the backup (**Read** and **Update** in Update mode). Click **Continue →** (or **Proceed Anyway →** if some checks failed), or **Back** to change the server.
 
