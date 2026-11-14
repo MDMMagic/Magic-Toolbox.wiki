@@ -93,7 +93,7 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 
 ---
 
-## What's new in 1.2.0
+## What's new in 1.1.0
 
 - **11 new tools, 44 in all:**
   - **Jamf Pro Tools:** [Broadcast Command](Broadcast-Command), [Redeploy](Redeploy) and [Webhook Manager](Webhook-Manager).
