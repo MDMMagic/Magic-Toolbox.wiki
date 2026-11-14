@@ -100,11 +100,11 @@ On the Home screen the tools are grouped into these four categories. Click a cat
   - **Audit & Health Check:** [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit), [Enrolment Funnel](Enrolment-Funnel), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
   - **Content & Packages:** [App Icon Fetcher](App-Icon-Fetcher).
   - **Profile Builders:** [Profile Inspector](Profile-Inspector).
-- **New tabs in existing tools:**
+- **Added tabs in tools:**
   - [Command](Command) → **Scheduled Commands**: queue a command to be sent at a later time.
   - [Device Logs](Device-Logs) → **Device History**: a quick view of a Mac's policy runs, MDM commands and management history.
   - [Cert & Token Expiry](Cert-and-Token-Expiry) → **Device Certificates**: find certificates on your Macs that are about to expire.
-- **Policy Scope is now [Policy Audit](Policy-Audit)**, with a new **Policy Failures** tab. Policy Scope now takes exclusions into account, and can remove a Mac from a policy's direct scope. Profiles and Entra ID mappings that list `Policy Scope` keep working. See [Managed Preferences → Tool names](Managed-Preferences#tool-names).
+- **Policy Scope has [Policy Audit](Policy-Audit)**, with a **Policy Failures** tab. Policy Scope takes exclusions into account, and can remove a Mac from a policy's direct scope. Profiles and Entra ID mappings that list `Policy Scope` keep working. See [Managed Preferences → Tool names](Managed-Preferences#tool-names).
 - **Pre-stage Audit** has moved to **Audit & Health Check**.
 - **Favourites:** right-click a tool on the Home screen and choose **Pin to Favourites**. See [Getting Started](Getting-Started#favourites).
 - **Saved Servers** have a **Test** button that checks a server's credentials in one click.
