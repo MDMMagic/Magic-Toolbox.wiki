@@ -95,10 +95,11 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 
 ## What's new in 1.1.0
 
-- **11 new tools, 44 in all:**
-  - **Jamf Pro Tools:** [Broadcast Command](Broadcast-Command), [Redeploy](Redeploy) and [Webhook Manager](Webhook-Manager).
-  - **Audit & Health Check:** [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit) and [Enrolment Funnel](Enrolment-Funnel).
+- **24 new tools, 44 in all:**
+  - **Jamf Pro Tools:** [Broadcast Command](Broadcast-Command), [Redeploy](Redeploy), [Webhook Manager](Webhook-Manager), [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).
+  - **Audit & Health Check:** [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit), [Enrolment Funnel](Enrolment-Funnel), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
   - **Content & Packages:** [App Icon Fetcher](App-Icon-Fetcher).
+  - **Profile Builders:** [Profile Inspector](Profile-Inspector).
 - **New tabs in existing tools:**
   - [Command](Command) → **Scheduled Commands**: queue a command to be sent at a later time.
   - [Device Logs](Device-Logs) → **Device History**: a quick view of a Mac's policy runs, MDM commands and management history.
@@ -118,13 +119,6 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 - **[LAPS](LAPS)** lists every Mac straight away, with a filter, instead of a search.
 - **[Account Audit](Account-Audit)** shows each API client's token lifetime, and warns when it has none.
 - **[Preferences](Preferences)**: sections fold away, and the report accent colour can be any colour.
-
-### 1.1.0
-
-- **13 new tools, 34 in all:**
-  - **Jamf Pro Tools:** [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).
-  - **Audit & Health Check:** [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
-  - **Profile Builders:** [Profile Inspector](Profile-Inspector).
 - **Licences from a configuration profile:** IT can activate Magic Toolbox on managed Macs with a `LicenseKey` in a configuration profile. Nobody needs to enter a key, and it can't be deactivated by mistake. See [Managed Preferences → Licensing](Managed-Preferences#licensing).
 - **More managed settings:** pre-fill and lock the Jamf Pro server and username, set the organisation name on reports, and add a **Contact IT Support** link to About. See [Managed Preferences](Managed-Preferences).
 - **[Entra ID](Entra-ID) sign-in:** people sign in with their work Microsoft account, and see only the tools their Entra ID groups allow. A helpdesk group can get Command, Device Logs and LAPS while only senior admins see Wipe and Clone.
