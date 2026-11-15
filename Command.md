@@ -23,6 +23,8 @@ To send the same command to devices on several Jamf Pro servers at once, use [Br
 
 Nothing is sent until you click **Send Command** on the review screen.
 
+![Command: search for devices](images/command-search.png)
+
 ## Commands
 
 ### Mac Computers
@@ -38,6 +40,8 @@ Nothing is sent until you click **Send Command** on the review screen.
 | **Enable Bluetooth** / **Disable Bluetooth** | Turns Bluetooth on or off |
 | **Enable Remote Desktop** / **Disable Remote Desktop** | Turns Screen Sharing (Apple Remote Desktop) on or off |
 | **Set Activation Lock** | Sets the Activation Lock bypass code on the Mac |
+
+![Command: Mac commands](images/command-mac-commands.png)
 
 ### Mobile Devices
 | Command | What it does |
@@ -62,6 +66,8 @@ Nothing is sent until you click **Send Command** on the review screen.
 | **Set Time Zone** | Sets the time zone. Pick it from a list grouped by region. **Required** |
 | **Recommend Software Update** | Recommends a specific iOS or iPadOS version to install. Pick it from a list of iOS 17, 18 and 26 versions. **Required** |
 
+![Command: mobile device commands](images/command-mobile-commands.png)
+
 > **Changed from earlier versions:** for Macs, **Update Inventory**, **Restart**, **Shut Down** and **Remove MDM** are no longer offered. Use **Remove MDM Profile** to unenrol a Mac.
 
 ---
@@ -78,6 +84,8 @@ Nothing is sent until you click **Send Command** on the review screen.
    - Under **Target Devices**, search by name or serial number and tick the devices.
    - Set the **Scheduled Time**. It must be in the future.
 3. Click **Schedule Command**.
+
+![Scheduled Commands: Schedule a Command](images/command-schedule.png)
 
 ### The list
 Every scheduled command is listed with its command, device type, target devices, scheduled time and status. Filter by **All**, **Pending**, **Running**, **Completed** or **Failed**.

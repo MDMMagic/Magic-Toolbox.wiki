@@ -303,7 +303,7 @@ This example activates a licence, turns on Entra sign-in with four groups, requi
             <string>Fleet Health</string>
             <string>Network Check</string>
         </array>
-        <key>MT-Auditors</key>
+        <key>MT-AuditTeam</key>
         <array>
             <string>Account Audit</string>
             <string>Cert &amp; Token Expiry</string>
@@ -314,7 +314,7 @@ This example activates a licence, turns on Entra sign-in with four groups, requi
             <string>Self Service Audit</string>
             <string>Unused</string>
         </array>
-        <key>MT-ProfileBuilders</key>
+        <key>MT-ProfileEngineers</key>
         <array>
             <string>PPPC Analyser</string>
             <string>System Extensions</string>
@@ -376,7 +376,7 @@ With this profile:
 |---|---|
 | `MT-FullAccess` | Every tool. Wipe, Disable, Clone and Restore ask for the PIN |
 | `MT-Helpdesk` | The seven helpdesk tools |
-| `MT-Helpdesk` and `MT-Auditors` | All fifteen tools from both groups |
+| `MT-Helpdesk` and `MT-AuditTeam` | All fifteen tools from both groups |
 | None of the four groups | No tools |
 
 ### Without Entra ID

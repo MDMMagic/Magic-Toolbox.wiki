@@ -44,6 +44,8 @@ Nested loops are matched on group **names**, with computer and mobile device gro
 - Groups with errors are listed first.
 - **Start Over** returns to the Connect screen.
 
+![Smart Group Audit: results](images/smart-group-audit-results.png)
+
 ## Exports
 Both exports ask where to save, and always include every group (filters and search don't apply).
 

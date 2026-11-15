@@ -20,6 +20,8 @@ Counts at the top:
 
 **Top OS Versions** shows the ten most common macOS versions, with how many Macs run each.
 
+![Fleet Health dashboard](images/fleet-health.png)
+
 ### Security Compliance
 An overall security score, then a row for each setting with the share of Macs that comply, a progress bar, and how many Macs didn't report it:
 

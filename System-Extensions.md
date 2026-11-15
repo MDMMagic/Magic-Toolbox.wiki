@@ -36,7 +36,7 @@ Types are only written when they can be read from the extension itself. If any e
 ## Where it looks
 - **`.app`**: every `.systemextension` and `.dext` in `Contents/Library/SystemExtensions/`
 - **`.systemextension`** or **`.dext`**: the extension itself
-- **`.pkg`**: bundles in the package's `PackageInfo` whose path contains `.systemextension`, including nested packages. The package is read directly, without installing it or running any tools.
+- **`.pkg`**: the `Info.plist` of each `.systemextension` in the package's payload, including nested packages. If the payload can't be read, the bundles listed in the package's `PackageInfo` whose path ends in `.systemextension` or `.dext` are used instead. Bundle IDs that are unresolved Xcode build variables (starting `$(`) are skipped. The package is read directly, without installing it or running any tools.
 
 ## How it works out the details
 - **Team ID**: read from the code signature with the macOS Security framework. For a `.pkg`, it's read from the installer's signing certificate and needs confirming.

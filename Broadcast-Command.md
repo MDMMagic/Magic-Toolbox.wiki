@@ -16,6 +16,8 @@ Broadcast Command uses your [Saved Servers](Getting-Started#saved-servers). Ther
 4. Click **Review & Send →**. It's available once at least one ticked server has a device selected. The review screen shows the command, the number of servers and devices, and the devices for each server (the first 8, then *…and N more*).
 5. Click **Send to All Servers**. Every server is contacted at the same time.
 
+![Broadcast Command: choose the command, servers and devices](images/broadcast-command.png)
+
 Nothing is sent until you click **Send to All Servers**.
 
 ## Results

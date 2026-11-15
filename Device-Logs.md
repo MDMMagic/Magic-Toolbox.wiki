@@ -28,6 +28,8 @@ Tabs across the top split the history into sections. Each tab shows how many ent
 
 Entries are marked as succeeded, failed, pending or for information. In the **All** section, the **Show:** chips limit the list to one or more of those statuses, and **Clear** shows everything again. Type in **Filter…** to narrow the list.
 
+![Device Logs: a device's history](images/device-logs.png)
+
 ## Export
 - **Copy Logs** copies the entries shown to the clipboard. **Copy Entry** copies one entry.
 - **Save CSV…** saves the entries shown as `<device name>.csv`.
@@ -54,6 +56,8 @@ Type in **Filter…** to narrow the list. **Back** returns to the search.
 Device History is for Macs only. For mobile devices, usage logs, audits and CSV export, use the **Device Logs** tab.
 
 ---
+
+![Device History: policy runs for a Mac](images/device-history.png)
 
 ## Tips
 - To see only a Mac's pending and failed MDM commands, use [MDM Command Queue](MDM-Command-Queue).

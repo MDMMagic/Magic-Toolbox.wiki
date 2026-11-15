@@ -128,6 +128,10 @@ The results say *Preview only — no changes were made to the destination.* Rows
 
 To clone for real, click **Start Over**, select the objects again and turn preview off.
 
+![Clone: Preview only, before cloning](images/clone-preview-option.png)
+
+![Clone: preview results, with nothing changed on the destination](images/clone-preview-results.png)
+
 ## Tips and limitations
 - **Package files** are never copied. Upload them to each destination (or use your distribution point's replication), with **the same package name**, before or after cloning.
 - **Static groups** can't be copied with their members, because device IDs differ between servers. See [Static Groups](#3-review--options).

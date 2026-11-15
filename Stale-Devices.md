@@ -14,6 +14,8 @@ If every Mac has checked in within the threshold, you see **No stale devices fou
 
 **Back** changes the threshold, and **Change Server** goes back to the start.
 
+![Stale Devices: results](images/stale-devices.png)
+
 ## Export
 - **Export CSV** saves `stale_devices_<days>d.csv`.
 - **Export HTML** saves `stale_devices_<days>d.html`. Devices are banded as **Critical** (more than 90 days, or never), **Warning** (more than 30 days) and **Moderate**, with a filter button for each.

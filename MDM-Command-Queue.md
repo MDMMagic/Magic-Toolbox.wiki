@@ -24,6 +24,8 @@ Each command shows its name, when it was issued, the **Last push** date and, whe
 
 **New Search** looks up another device, and **Reset** goes back to the start.
 
+![MDM Command Queue: a device's pending commands](images/mdm-command-queue.png)
+
 ## Tips
 - Lots of pending commands and an old **Last push** date usually mean the device isn't checking in. Try a **Blank Push** from [Command](Command), and if that doesn't help, run [Network Check](Network-Check) from a Mac on the same network.
 - For the device's full history, use [Device Logs](Device-Logs).

@@ -19,6 +19,8 @@ Each script shows its name, category and language. Select a script to read its c
 
 **Download Script** saves the selected script with a file extension that matches its language.
 
+![Script Auditor: results](images/script-auditor.png)
+
 ## What isn't checked
 Only **policies** are checked. A script can still be needed if it's used somewhere else, for example by a PreStage, by another script, or by something outside Jamf Pro. Check before you delete an orphaned script, or use [Unused](Unused), which checks more places and takes a backup before it deletes anything.
 

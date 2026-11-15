@@ -8,6 +8,8 @@
 3. Fill in the form. The fields for each type are below. **Create** stays disabled until the required fields are filled in.
 4. Click **Create**. When it's done you see **Created Successfully** with the object's name and ID. **Create Another** keeps you connected for the next one, and **Start Over** goes back to the beginning.
 
+![Create: choose what to create](images/create-object-type.png)
+
 ## Object types
 
 | Type | What you fill in |
@@ -17,7 +19,7 @@
 | **macOS Config Profile** / **iOS Config Profile** | Name, an optional description, a `.mobileconfig` file (**Choose .mobileconfig…**), category and scope (computer or mobile device groups) |
 | **API Role** | Display name and privileges. Privileges are grouped by area, with **Filter privileges…**, **All**, **None** and **Clear All** |
 | **API Client** | Display name, the API role to assign, **Enabled**, and the access token lifetime: 15 minutes, 30 minutes, 1 hour, 4 hours or 8 hours |
-| **Restricted Software** | Name, process name, **Kill process when found**, **Delete executable when found**, **Send notification to user** with an optional message, and scope (computer groups) |
+| **Restricted Software** | Name, process name, **Kill process when found**, **Delete executable when found**, **Send notification to user**, an optional **Notification message**, and scope (computer groups) |
 | **Computer Smart Group** / **Mobile Device Smart Group** | Name and criteria. **Add Criterion** adds a row with a criterion, an operator (such as *is*, *is not*, *like*, *not like*) and a value. Rows after the first are joined with **and** or **or** |
 | **Computer Static Group** / **Mobile Device Static Group** | Name. The group is created empty: add members in Jamf Pro |
 | **Script** | Name, category, priority (**Before**, **After** or **At Reboot**), an optional OS requirement and the script contents |

@@ -2,30 +2,33 @@
 
 **Build a Managed Login Items profile (`com.apple.servicemanagement`) so approved launch agents, launch daemons and login items run without macOS "Background Items Added" alerts, and users can't turn them off.**
 
-Finding the right Team ID, bundle ID or launchd label for every background item is tedious. This tool lists the items installed on your Mac so you can pick them with a click.
+Finding the right Team ID, bundle ID or launchd label for every background item is tedious. Drop the vendor's app onto this tool and it lists the background items inside it, so you can pick them with a click.
 
-> The scan covers **the Mac running Magic Toolbox**. Install the software you want to manage on your own Mac (or a test Mac running Magic Toolbox) first.
+> Only the apps and `.plist` files you drop in are inspected. Magic Toolbox doesn't scan the rest of your Mac.
 
-The tool walks you through five steps: **Connect → Scan → Select → Confirm → Done**.
+The tool walks you through five steps: **Connect → Drop Apps → Select → Confirm → Done**.
 
 ## 1. Connect
 Connecting to Jamf Pro is only needed if you want to upload the finished profile.
 
-- **Connect & Check Permissions**: signs in and checks **Create macOS Configuration Profiles**. Click **Continue →** (or **Proceed Anyway →**) to start the scan.
-- **Continue Without Connecting**: skips Jamf Pro and goes straight to the scan. You can still save a `.mobileconfig` or export JSON at the end. To upload later, click **Start Over** and connect at this step.
+- **Connect & Check Permissions**: signs in and checks **Create macOS Configuration Profiles**. Click **Continue →** (or **Proceed Anyway →**) to go to **Drop Apps**.
+- **Continue Without Connecting**: skips Jamf Pro and goes straight to **Drop Apps**. You can still save a `.mobileconfig` or export JSON at the end. To upload later, click **Start Over** and connect at this step.
 
-## 2. Scan
-Magic Toolbox scans this Mac for launch agents, launch daemons and login items.
+## 2. Drop Apps
+Drag one or more **`.app`** bundles from Finder onto **Drop App Bundles Here**, or click **Choose Apps…**. For a script installed straight into `/Library/LaunchAgents` or `/Library/LaunchDaemons`, drop its **`.plist`** file instead.
 
-| Type | Location |
+![Login Item Profiles: Drop Apps](images/login-item-profiles-drop.png)
+
+Each app you add is listed with the number of background items found in it, or *No embedded background items*. Drop more apps onto the smaller drop area under the list, or click **Choose…**. The **✕** on a row removes that app and its items. The footer shows **Inspecting…** while it works, then how many items were found in total.
+
+| What you drop | What's listed |
 |---|---|
-| Launch Agents | `/Library/LaunchAgents`, `~/Library/LaunchAgents`, and `Contents/Library/LaunchAgents` inside apps |
-| Launch Daemons | `/Library/LaunchDaemons`, and `Contents/Library/LaunchDaemons` inside apps |
-| Login Items | Helper apps in `Contents/Library/LoginItems` inside apps |
+| An `.app` | Launch agents in `Contents/Library/LaunchAgents`, launch daemons in `Contents/Library/LaunchDaemons`, and helper apps (login items) in `Contents/Library/LoginItems` |
+| A `.plist` | One launch daemon if the folder it's in has *daemon* in its name (such as `LaunchDaemons`), otherwise one launch agent |
 
-Apps are looked for in `/Applications` and `~/Applications`, including one level of folders (such as `/Applications/Utilities` or a vendor's suite folder). The apps themselves aren't login items: only the background items they contain are listed.
+Other kinds of file are ignored. An app or `.plist` that's already in the list isn't added twice. The app itself isn't a login item: only the background items inside it are listed.
 
-The `~/Library/LaunchAgents` and `~/Applications` locations are only scanned after you grant home folder access (see below).
+Click **Review Items** when you're done. It's available once at least one item has been found.
 
 **How identifiers are found**
 - **Launch agents and daemons**: the `Label` from the plist, and the program from `Program`, the first item in `ProgramArguments`, or `BundleProgram` for agents and daemons inside an app.
@@ -36,8 +39,8 @@ The `~/Library/LaunchAgents` and `~/Applications` locations are only scanned aft
 Items are listed by type (Login Item, Launch Agent, Launch Daemon), each showing its name, Team ID and bundle ID or label.
 
 - **Search** by name, Team ID or bundle ID, and filter by **Type**.
-- Each type has **Select All** and **Deselect All**. **Rescan** scans the Mac again, and keeps your ticks.
-- **Home folder access needed**: Magic Toolbox is sandboxed, so it can't see items in your home folder until you click **Grant Access…** and choose your home folder. Choosing a different folder shows an error. Access is remembered for later scans.
+- Each type has **Select All** and **Deselect All**.
+- **Add Apps…** adds more apps without going back. **Back** returns to **Drop Apps**.
 
 Tick an item to allow it. An **Identifier** menu then appears on its row, offering only the identifiers the item has:
 
@@ -49,7 +52,7 @@ Tick an item to allow it. An **Identifier** menu then appears on its row, offeri
 
 A new rule uses the **Team ID** if the item has one, otherwise its **Bundle ID** (login items) or **Label** (agents and daemons). Bundle ID and Label rules also include the Team ID when it's known. An item with no Team ID and no bundle ID or label can't be ticked.
 
-If you've built a profile before, your saved rules are matched to the scanned items and ticked for you, with the same identifier.
+If you've built a profile before, your saved rules are matched to the items found and ticked for you, with the same identifier.
 
 Click **Review Rules** when you're ready. The footer shows how many items are selected.
 
@@ -82,4 +85,4 @@ Your rules are saved automatically to `profiles.json` in the app's Application S
 - For launch agents and daemons, use **Label** to target one launchd job.
 - Check your profile on a test Mac: in Terminal, `sfltool dumpbtm` lists background items and shows whether they're managed.
 
-**Permissions:** none for the scan and exports. To upload: Create, Read and Update macOS Configuration Profiles, plus Read Categories and Read Computer Groups for the scope and category scan. See [Jamf API Permissions](Jamf-API-Permissions#profile-builders-upload-only).
+**Permissions:** none to inspect apps or export. To upload: Create, Read and Update macOS Configuration Profiles, plus Read Categories and Read Computer Groups for the scope and category scan. See [Jamf API Permissions](Jamf-API-Permissions#profile-builders-upload-only).

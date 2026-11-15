@@ -35,6 +35,8 @@ Counts for **Expired**, **Critical**, **Warning** and **OK** are shown at the to
 
 If no ADE or VPP tokens are set up on the server, the row says **None configured**. **Unknown** means the list or the date couldn't be read, and the row explains why.
 
+![Cert & Token Expiry: results](images/cert-token-expiry.png)
+
 ### APNs Push Certificate
 Jamf Pro doesn't make the push certificate's expiry date available through its API. What it does do is raise its own **push certificate expiring** or **push certificate expired** notification, about 30 days before the certificate expires. This tool reads those notifications:
 
@@ -70,13 +72,15 @@ A second row shows when the active CA certificate expires, graded like the other
 **Find certificates on your Macs that have expired or will expire soon**, such as the identity certificates used for 802.1X Wi-Fi, VPN and conditional access.
 
 1. On the **Device Certificates** tab, **connect to Jamf Pro** and click **Connect →**. The tool checks **Read Computers**. Then click **Continue →** (or **Proceed Anyway →**).
-2. Choose a **Warning Window**: **30**, **60**, **90** (default), **180** or **365** days. Certificates expiring within this window, and any that have already expired, are reported.
+2. Choose a **Warning Window**: **30**, **60**, **90** (default), **180** or **365** days. It's shown in the results heading (*N certificates expiring within 90 days*).
 3. **Identity certificates only** is on by default. It hides certificates that aren't identities (a certificate with its private key), such as trusted root and intermediate certificates.
 4. Click **Scan Certificates**. The tool reads the certificate list from every Mac's inventory.
 
-Counts at the top show **Expired**, **< 30 days**, **< 90 days** and **OK**. Each certificate shows the **Device**, **Common Name**, **Issuer**, **Expires** date and the days left. The soonest to expire are listed first. Type in **Filter…** to search.
+Every certificate with an expiry date is listed, including ones that expire after the warning window, with the soonest to expire first. Counts at the top show **Expired**, **< 30 days**, **< 90 days** and **OK** (90 days or more). These bands are fixed and don't change with the warning window. Each certificate shows the **Device**, **Common Name**, **Issuer**, **Expires** date and the days left. Type in **Filter…** to search.
 
-If nothing is due within the window, you see *No certificates are expiring within N days.*
+> **Changed:** earlier versions listed only certificates expiring within the warning window. Now every certificate is listed, so use the counts, the order and **Filter…** to find the ones that need attention.
+
+If no certificates are found, you see *No certificates are expiring within N days.*
 
 The dates come from the last inventory each Mac submitted. A certificate renewed since then still shows its old date until the Mac updates its inventory. Certificates with no expiry date in inventory aren't listed.
 

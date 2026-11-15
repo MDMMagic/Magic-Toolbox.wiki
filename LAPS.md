@@ -14,6 +14,8 @@
 
 If you see **No LAPS accounts found**, LAPS may not be set up for that Mac, or no local admin accounts are managed on it.
 
+![LAPS: managed admin accounts for a Mac](images/laps.png)
+
 ## Privacy
 Passwords aren't logged, saved to disk or included in debug logs. Jamf Pro records each view and rotation in its own audit log, as usual.
 

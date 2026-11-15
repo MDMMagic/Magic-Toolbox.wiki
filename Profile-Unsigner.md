@@ -12,6 +12,8 @@ Signed profiles are stored as binary CMS data, so you can't open them in a text 
 
 Unsigned files are named `<name>_unsigned.mobileconfig` or `<name>_unsigned.pkg`. The original file is never changed.
 
+![Profile Unsigner](images/profile-unsigner.png)
+
 ## What it does
 
 | File | Result |

@@ -17,6 +17,8 @@ Counts at the top show **Unused Categories**, **Unused Sites** and **Unscoped Po
 
 **Unused only** (on by default) hides categories and sites that are in use. Type in **Filter…** to search. **New Scan** scans again.
 
+![Category Audit: unused categories](images/category-audit.png)
+
 ## Limitations
 - On a large server, only the **first 500 policies** are checked. A banner says so, for example *Large instance: only the first 500 of 812 policies were checked.* Categories used only by policies after the first 500 can show as unused.
 - Categories are only checked against policies, scripts, packages and configuration profiles. A category used by an app, eBook, printer or patch title can still show as **UNUSED**.

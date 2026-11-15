@@ -4,9 +4,11 @@
 
 ## How to use it
 1. **Connect to Jamf Pro** and click **Connect →**. The tool checks it can read **Webhooks**. Then click **Continue →** (or **Proceed Anyway →**).
-2. Every webhook is listed. The header shows how many there are, and how many are enabled and disabled.
+2. Every webhook is listed. The header shows how many there are, and how many are enabled and disabled. Webhooks are read through the Jamf Pro API, or the Classic API on servers where that isn't available. If they can't be read at all, you go back to the Connect step with the reason.
 
 If there aren't any, you see **No webhooks configured** with where to add one in Jamf Pro.
+
+![Webhook Manager with no webhooks](images/webhook-manager-empty.png)
 
 ## The list
 Each webhook shows its **Name**, the **Event** that triggers it, its **Status** and its URL. Type in **Filter…** to search. **Refresh** reloads the list from Jamf Pro.

@@ -24,6 +24,10 @@ Switch between two tables:
   - If an account's or group's details couldn't be read, its access level and status show **Unknown** rather than disabled, with the reason when you hover over it.
 - **API Roles & Clients**: each API client with its status, **Token Expiry** (the access token lifetime set on the client, in hours or seconds), assigned roles and total privilege count. A client with no token lifetime set shows **No Expiry** with a warning sign. Clients with broad access are marked **Broad**. If a client's privileges couldn't be read, its count shows **Unknown**.
 
+![Account Audit: Accounts](images/account-audit-accounts.png)
+
+![Account Audit: API Roles & Clients](images/account-audit-api-clients.png)
+
 ### Seeing exactly which privileges are granted
 - **Accounts:** when an account's privilege level is **Custom**, it shows as a link with an **ⓘ**. Click it to see every privilege the account has, grouped the way Jamf Pro groups them (Jamf Pro Server Objects, Settings and Actions, plus Casper Admin, Casper Remote, Casper Imaging and Recon where used). Jamf's fixed sets (**Administrator**, **Auditor**, **Enrollment Only**) are shown as plain text.
 - **API clients:** click the privilege count to see the full list of privileges the client gets from all its roles.

@@ -6,6 +6,8 @@ Each section is folded away when you first open Preferences. Click a section's h
 
 > **Managed by your organisation?** IT can set or lock some of these settings with a configuration profile. Locked settings show **Managed** and can't be changed here. See [Managed Preferences](Managed-Preferences).
 
+![Preferences, with every section folded away](images/preferences.png)
+
 ## Appearance
 Choose **Auto** (follow macOS), **Light** or **Dark**. The default is **Auto**. The appearance button in the toolbar cycles through the same three options.
 
@@ -40,6 +42,10 @@ There's nothing to set up. Magic Toolbox looks for each app in `/Applications` a
 
 **Show tile on Home screen** hides or shows the section. It's on by default. Your organisation can also hide it with a [configuration profile](Managed-Preferences#appearance-and-the-title-bar).
 
+![Preferences: Third-Party Tools](images/preferences-third-party-tools.png)
+
+![Additional MDM Magic Tools on the Home screen](images/home-additional-tools.png)
+
 ## Custom Applications
 Add shortcuts to other apps on your Mac, such as Self Service, Terminal or a remote support tool. They appear as tiles in a **Custom Applications** section on the Home screen.
 
@@ -49,7 +55,11 @@ Add shortcuts to other apps on your Mac, such as Self Service, Terminal or a rem
 
 If an app is moved or uninstalled, its tile shows **Not installed**.
 
+![Preferences: Custom Applications](images/preferences-custom-applications.png)
+
 **Apps deployed by IT.** Your organisation can add shortcuts for everyone with a [configuration profile](Managed-Preferences#custom-applications). These are listed under **Deployed by IT**, always appear on the Home screen and can't be removed. Your own shortcuts are listed under **Your shortcuts**. If your organisation has turned off adding shortcuts, Preferences says *Adding custom applications has been disabled by your IT department* and only the IT apps are shown.
+
+![Custom Applications deployed by IT, with adding shortcuts turned off](images/preferences-custom-applications-managed.png)
 
 ## Entra ID Integration
 This section only appears when your organisation has set up [Entra ID](Entra-ID) sign-in. It shows:
@@ -58,10 +68,14 @@ This section only appears when your organisation has set up [Entra ID](Entra-ID)
 - who you're signed in as, with a **Sign Out** button. To sign in, use the **Sign In** button in the title bar
 - **Show Sign In button in title bar**. If your organisation sets this, it shows **Managed** and can't be changed
 
+![Preferences: Entra ID Integration](images/preferences-entra-id.png)
+
 ## Report Theme
 The accent colour used in every exported HTML report. Click the colour well next to **Accent colour** to choose any colour. A sample report header below it shows how the colour looks. The default is purple.
 
 If you chose one of the preset colours (Purple, Blue, Green, Red or Teal) in an earlier version, it's kept.
+
+![Preferences: Report Theme with the colour picker](images/preferences-report-theme.png)
 
 ## Report Branding
 Put your organisation on every exported HTML report, from [Clone](Clone), [Compare](Compare), [Wipe](Wipe), [Disable](Disable), [Profile Conflicts](Profile-Conflicts), [Smart Group Audit](Smart-Group-Audit), [Account Audit](Account-Audit), [Cert & Token Expiry](Cert-and-Token-Expiry), [Unused](Unused), [PPPC Analyser](PPPC-Analyser) and [Downloader](Downloader):
@@ -94,9 +108,13 @@ Require a PIN before chosen tools can be opened, for example to keep [Wipe](Wipe
 
 When you click a locked tool on the Home screen, it asks for the PIN. Once unlocked, the tool stays open to you until the app quits, or until you click **Lock Session Now**.
 
+![Preferences: Tool Lock](images/preferences-tool-lock.png)
+
 **Tools locked by your organisation.** A [configuration profile](Managed-Preferences#tool-visibility) can require the PIN for chosen tools. These show a shield lock on the Home screen and ask for the PIN **every time** they open. They use this same PIN, so a PIN must be set on the Mac before they can be opened.
 
 **Change PIN…** asks for the current PIN first. **Remove** asks for the current PIN, then turns Tool Lock off and unlocks every tool.
+
+![Removing Tool Lock](images/preferences-tool-lock-remove.png)
 
 The PIN is stored in the macOS Keychain as a SHA-256 hash, not as the PIN itself. Tool Lock is a convenience against casual use, not a security boundary: anyone with your Mac account can remove it by deleting its Keychain item. If you forget the PIN, delete the `toolLock.hashedPin` item for `com.mdmmagic.MagicToolbox` in **Keychain Access**.
 

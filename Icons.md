@@ -40,6 +40,8 @@ During the scan, icons are downloaded to a temporary folder on your Mac. It's de
 
 ---
 
+![Icons: results](images/icons-results.png)
+
 ## Extract from .app
 
 Click **Extract from .app** at any time to open the **Extract App Icon** window.

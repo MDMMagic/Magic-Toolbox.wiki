@@ -20,6 +20,8 @@ Counts at the top show how many profiles have each status, and how many devices 
 
 **Issues only** hides healthy profiles, and **Orphaned** shows only orphaned ones. Type in **Filter…** to search by name. If every profile is healthy, you see **No issues found**.
 
+![Profile Drift with no issues found](images/profile-drift.png)
+
 ## Reading the results
 Coverage is measured against **all** Macs scanned, not against each profile's scope. A profile scoped to one department will show as **Partial** even when it's on every Mac it should be on. Use the list to spot profiles worth a closer look, not as a pass or fail.
 

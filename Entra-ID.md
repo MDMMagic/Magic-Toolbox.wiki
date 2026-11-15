@@ -75,14 +75,16 @@ Create a group in Entra ID for each level of access you want, and add people to 
 |---|---|
 | `MT-FullAccess` | Every tool |
 | `MT-Helpdesk` | Command, Device Logs, LAPS, MDM Command Queue, Policy Audit, Fleet Health, Network Check |
-| `MT-Auditors` | The audit tools |
-| `MT-ProfileBuilders` | The profile builders |
+| `MT-AuditTeam` | The audit tools |
+| `MT-ProfileEngineers` | The profile builders |
 
 Things to know:
 - **Groups are matched by display name**, exactly, including capitals and spaces. If you rename a group in Entra ID, update the configuration profile too.
 - **Only direct membership counts.** If a person is a member of a group that's itself a member of `MT-Helpdesk`, they don't get the helpdesk tools. Add people to the mapped groups directly.
 - Use security groups or Microsoft 365 groups. Either works.
 - Use group names that are unique in your tenant, so the wrong group can't match.
+
+![An Entra ID group and its direct members](images/entra-group-members.png)
 
 ## 4. Add the settings to your configuration profile
 
@@ -120,6 +122,8 @@ Add these keys to the Magic Toolbox configuration profile, using your own IDs an
 
 [Managed Preferences](Managed-Preferences) has a complete example plist and the steps to build and deploy the profile in Jamf Pro.
 
+![EntraGroupMappings in a configuration profile](images/entra-group-mappings.png)
+
 ## 5. Test it
 
 1. Deploy the profile to a test Mac, or [test it locally](Managed-Preferences#test-on-one-mac-first).
@@ -127,13 +131,25 @@ Add these keys to the Magic Toolbox configuration profile, using your own IDs an
 3. Sign in with an account in one of your mapped groups. You should see only that group's tools.
 4. Open **Preferences → Entra ID Integration** to check the tenant, client ID and number of group mappings the app has received.
 
+![The Magic Toolbox configuration profile in System Settings → Device Management](images/entra-profile-installed.png)
+
+![The Home screen before signing in](images/entra-sign-in-required.png)
+
 ---
 
 ## What people see
 
 **The Sign In button.** In the title bar, next to the appearance button. While signing in, it shows a spinner. Once signed in, it shows the person's first name in green. Click the name and choose **Sign Out** to sign out.
 
+![The Sign In button in the title bar](images/entra-sign-in-button.png)
+
+![Signed in: the button shows the person's first name](images/entra-signed-in-name.png)
+
 **Signing in.** Microsoft's sign-in page opens in a private browser window, so it doesn't use cookies from Safari or other browsers. After signing in, a **Welcome** message appears and the tools load.
+
+![Microsoft sign-in in a private browser window](images/entra-microsoft-sign-in.png)
+
+![After signing in, only the tools the person's groups allow are shown](images/entra-signed-in-home.png)
 
 **If sign-in fails,** an orange warning icon replaces the button. Click it to see Microsoft's error message, then **Try Again**.
 
@@ -143,6 +159,8 @@ Add these keys to the Magic Toolbox configuration profile, using your own IDs an
 - how many **group mappings** the profile has
 - who is signed in, with a **Sign Out** button
 - **Show Sign In button in title bar**, which people can switch off unless `ShowEntraSignIn` is set in the profile. Then it shows **Managed** and can't be changed
+
+![Preferences: Entra ID Integration](images/preferences-entra-id.png)
 
 ---
 

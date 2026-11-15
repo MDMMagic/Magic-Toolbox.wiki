@@ -50,7 +50,6 @@ Only on the Mac running the app.
   - reviewed [Profile Conflicts](Profile-Conflicts)
   - the organisation name and logo for reports
   - which tools have debug logging on
-  - a bookmark to your home folder, if you grant access in [Login Item Profiles](Login-Item-Profiles)
   - which tools are locked, a reference to your chosen signing certificate, and your Custom Applications shortcuts (app names and paths)
   - if [Entra ID](Entra-ID) sign-in is used, the list of tools the signed-in person's groups allow
 - **macOS Keychain**, if [Entra ID](Entra-ID) sign-in is used: the Microsoft refresh token and the signed-in person's name and email address, under the service `au.mdmmagic.toolbox.entra`. Sign Out deletes them
@@ -124,7 +123,7 @@ The full list of privileges per tool is in [Jamf API Permissions](Jamf-API-Permi
 - Runs as a standard user; no admin rights needed.
 - Built with the **App Sandbox** and **Hardened Runtime**.
 - Entitlements: outgoing network connections only (no incoming), read/write access to files and folders you pick, read/write access to the Downloads folder, and access to its own Keychain items.
-- Runs one external program: `/usr/bin/codesign`, in [Login Item Profiles](Login-Item-Profiles), to read the Team ID of items it finds. Nothing else is launched. [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner) sign and unsign files inside the app, using the macOS Security framework.
+- Runs one external program: `/usr/bin/codesign`, in [Login Item Profiles](Login-Item-Profiles), to read the Team ID of background items inside the apps you drop in. Nothing else is launched. [Profile Signer](Profile-Signer) and [Profile Unsigner](Profile-Unsigner) sign and unsign files inside the app, using the macOS Security framework.
 - Packages and apps are read inside the app. Package scripts are analysed as text and never run.
 - No access to the camera, microphone, location, contacts, calendars, USB or Bluetooth.
 

@@ -16,6 +16,8 @@ Choose your signing certificate in **[Preferences → Profile Signing Certificat
 
 Signed files are named `<name>_signed.mobileconfig` or `<name>_signed.pkg`. The original file is never changed.
 
+![Profile Signer](images/profile-signer.png)
+
 ## How files are signed
 
 | File | Signature |

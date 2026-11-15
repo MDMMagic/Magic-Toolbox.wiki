@@ -22,6 +22,8 @@ If you have more than one ADE token, pick one with the buttons at the top. Count
 
 Each device shows its **Serial Number**, **Description** (the model from Apple), **ADE Status** (**Assigned**, **Awaiting Enrolment**, **Removed** or **Unknown**) and **Enrolment**: the device's name in Jamf Pro, or **Not enrolled**.
 
+![Enrolment Funnel: results](images/enrolment-funnel.png)
+
 ## Limitations
 - Devices are matched by serial number, so a device that enrolled without ADE still counts as enrolled.
 - Mobile device inventory is read through the Jamf Pro API, or the Classic API on servers where that isn't available. If neither can be read (for example without **Read Mobile Devices**), the scan still runs, but a banner says mobile inventory couldn't be read and iPhones and iPads show as **Not enrolled**.

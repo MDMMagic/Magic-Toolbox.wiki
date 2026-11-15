@@ -16,6 +16,8 @@ Use it when you need an icon for a Self Service policy and don't have the app in
 
 If nothing matches, you see *No results found for "…"*.
 
+![App Icon Fetcher: search results and the chosen icon](images/app-icon-fetcher.png)
+
 ## Tips
 - Wikipedia images aren't always app icons. They can be logos, screenshots or photos, so check the preview before you use one.
 - Make sure you're allowed to use an icon in your organisation, especially a Wikipedia image.

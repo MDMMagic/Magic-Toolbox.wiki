@@ -9,6 +9,8 @@ Drag a **`.pkg`**, **`.mpkg`** or **`.app`** onto the window, or click **Choose 
 
 **Inspect Another** starts over. If the file can't be read, **Try Another File** takes you back.
 
+![Inspector: drop a .pkg or .app](images/inspector-drop.png)
+
 ---
 
 ## Packages (.pkg)

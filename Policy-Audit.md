@@ -34,6 +34,8 @@ Filter the list with **All Computers**, **Direct** or **Group**. If nothing matc
 
 **Limitations** (users, user groups, network segments, iBeacons) and building and department targets aren't checked. Disabled policies are listed too, marked as disabled.
 
+![Policy Scope: policies scoped to a Mac](images/policy-scope.png)
+
 ### Removing a Mac from a policy's scope
 Policies that reach the Mac **directly** have a **Remove from scope** button. It asks first: *Remove from "<policy name>"?* Click **Remove from Scope** to take the Mac out of that policy's scope straight away. The policy's other targets, exclusions and limitations aren't changed.
 
@@ -59,6 +61,9 @@ This needs **Update Policies**.
 4. Click **Analyse Policy →**.
 
 ### Results
+
+![Policy Failures: Select Policy](images/policy-failures-select.png)
+
 Counts at the top show **Completed**, **Failed**, **Pending** and **Not Run**, with the **Pass Rate %**. Each Mac shows its most recent run of the policy: status, time and user. Failed Macs are listed first.
 
 Which Macs are sampled:

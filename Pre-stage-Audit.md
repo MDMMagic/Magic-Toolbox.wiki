@@ -21,6 +21,8 @@ Expand a PreStage to see the serial numbers of the devices assigned to it.
 
 If a type can't be read, a warning explains why. For Mac PreStages, an *HTTP 404* warning means the server is older than Jamf Pro 10.31 (which added the computer PreStage API), or the account is missing **Read Computer PreStage Enrollments**. The tool uses the newest PreStage API your server supports. If neither type returns anything, you see **No Pre-stage Enrollments Found**.
 
+![Pre-stage Audit: results](images/prestage-audit.png)
+
 ## Export
 - **Export CSV** saves `PrestageAudit_<server>.csv`.
 - **Export HTML** saves `PrestageAudit_<server>.html` with a table for each type.

@@ -45,6 +45,8 @@ A pass means the port is open from this Mac. It doesn't check the service behind
 
 Where a vendor documents a wildcard domain, such as `*.push.apple.com`, a representative host from that domain is tested.
 
+![Network Check: results](images/network-check.png)
+
 ## Export
 
 **Export HTML…** saves `NetworkCheck-<date>.html` with the counts and a section per vendor that you can filter by **Pass**, **Fail** or **Warn**. The footer shows the timeout used.

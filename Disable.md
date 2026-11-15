@@ -40,6 +40,8 @@ Disable lists every object of each type. **Nothing is selected by default.**
 
 Click **Continue →** when you're ready.
 
+![Disable: select what to disable](images/disable-select.png)
+
 ### 3. Confirm
 The confirmation screen shows the server, the total number of objects affected and a list of everything selected, grouped by type. If you're removing scope, it warns that this uninstalls those profiles from devices.
 

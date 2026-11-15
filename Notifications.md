@@ -15,7 +15,7 @@ Choose exactly how an app's notifications behave (banners, badges, sounds, Lock 
 | Setting | Options |
 |---|---|
 | **Notifications Enabled** | On / Off. When off, the app's notifications are turned off, the other settings are hidden and left out of the profile |
-| **Alert Type** | None · Temporary Banner · Persistent Banner |
+| **Alert Type** | Temporary Banner · Persistent Banner |
 | **Badges Enabled** | On / Off |
 | **Sounds Enabled** | On / Off |
 | **Show in Notification Center** | On / Off |
@@ -34,8 +34,10 @@ In the upload window, once the credentials are filled in, click **Scan Instance*
 
 **Upload Profile** stays unavailable until the scan has run. If you change the server or credentials, scan again. **Rescan** refreshes the lists.
 
+When the upload succeeds, a **Profile Uploaded** message shows the result. Click **OK** to close the upload window. If the upload fails, the error is shown in the upload window so you can fix it and try again.
+
 ### What goes into the profile
-One `com.apple.notificationsettings` payload with a single `NotificationSettings` entry: `BundleIdentifier`, `NotificationsEnabled`, and, when notifications are on, `AlertType` (0 None, 1 Temporary Banner, 2 Persistent Banner), `BadgesEnabled`, `SoundsEnabled`, `ShowInNotificationCenter`, `ShowInLockScreen`, `ShowInCarPlay` and `CriticalAlertEnabled`.
+One `com.apple.notificationsettings` payload with a single `NotificationSettings` entry: `BundleIdentifier`, `NotificationsEnabled`, and, when notifications are on, `AlertType` (1 Temporary Banner, 2 Persistent Banner, written as a number), `BadgesEnabled`, `SoundsEnabled`, `ShowInNotificationCenter`, `ShowInLockScreen`, `ShowInCarPlay` and `CriticalAlertEnabled`.
 
 | Output | Name |
 |---|---|

@@ -18,6 +18,8 @@ Policies are split into two tabs, **Issues** and **Healthy**, each with a count.
 
 **Issues Only** and **Search** narrow the list. If no policies use Self Service, you see **No Self Service Policies Found**.
 
+![Self Service Audit: results](images/self-service-audit.png)
+
 ## Fixing what it finds
 - Write missing descriptions with [Self Service Descriptions](Self-Service-Descriptions), then paste them into Jamf Pro.
 - Add missing icons with [Icons](Icons): **Extract from .app** turns an app's icon into a PNG, and **Attach to a Policy…** uploads it.

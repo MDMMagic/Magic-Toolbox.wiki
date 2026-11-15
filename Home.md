@@ -30,6 +30,9 @@ Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro ad
 ## The tools
 
 ### Jamf Pro Tools
+
+![Jamf Pro Tools on the Home screen](images/home-jamf-pro-tools.png)
+
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[Clone](Clone)** | Copies policies, profiles, groups, scripts, EAs, apps and more from one server to one or more others | ✏️ Yes (destinations) |
@@ -48,6 +51,9 @@ Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Self Service Descriptions](Self-Service-Descriptions)** | Writes standardised Self Service descriptions from an app name, website or script | 💻 Local only |
 
 ### Audit & Health Check
+
+![Audit & Health Check on the Home screen](images/home-audit-health-check.png)
+
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[Profile Conflicts](Profile-Conflicts)** | Finds configuration profiles that manage the same payloads or keys on the same devices | 👁️ Read-only |
@@ -70,6 +76,9 @@ Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Enrolment Funnel](Enrolment-Funnel)** | Follows ADE devices from Apple Business or School Manager through to enrolment in Jamf Pro | 👁️ Read-only |
 
 ### Profile Builders
+
+![Profile Builders on the Home screen](images/home-profile-builders.png)
+
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[PPPC Analyser](PPPC-Analyser)** | Works out the privacy (TCC) permissions for an app or installer and builds a PPPC profile | ⬆️ Optional upload |
@@ -82,6 +91,9 @@ Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro ad
 | **[Profile Inspector](Profile-Inspector)** | Shows every payload and setting in a `.mobileconfig` file | 💻 Local only |
 
 ### Content & Packages
+
+![Content & Packages on the Home screen](images/home-content-packages.png)
+
 | Tool | What it does | Changes Jamf? |
 |---|---|---|
 | **[Inspector](Inspector)** | Looks inside `.pkg` installers and `.app` bundles: verified signatures, files, scripts, a safety review | 💻 Local only |
@@ -95,36 +107,32 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 
 ## What's new in 1.1.0
 
-- **24 new tools, 44 in all:**
-  - **Jamf Pro Tools:** [Broadcast Command](Broadcast-Command), [Redeploy](Redeploy), [Webhook Manager](Webhook-Manager), [Create](Create), [Command](Command), [Device Logs](Device-Logs), [Policy Scope](Policy-Scope), [Pre-stage Audit](Pre-stage-Audit), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).
-  - **Audit & Health Check:** [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit), [Enrolment Funnel](Enrolment-Funnel), [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes) and [Self Service Audit](Self-Service-Audit).
-  - **Content & Packages:** [App Icon Fetcher](App-Icon-Fetcher).
+- **23 new tools, 44 in all:**
+  - **Jamf Pro Tools:** [Create](Create), [Command](Command), [Broadcast Command](Broadcast-Command), [Device Logs](Device-Logs), [LAPS](LAPS), [MDM Command Queue](MDM-Command-Queue), [Redeploy](Redeploy), [Webhook Manager](Webhook-Manager) and [Self Service Descriptions](Self-Service-Descriptions) (based on the original work by [Russ Collis](https://github.com/RussCollis)).
+  - **Audit & Health Check:** [Script Auditor](Script-Auditor), [Fleet Health](Fleet-Health), [Extension Attributes](Extension-Attributes), [Self Service Audit](Self-Service-Audit), [Stale Devices](Stale-Devices), [Profile Drift](Profile-Drift), [Policy Audit](Policy-Audit), [Patch Compliance](Patch-Compliance), [Conditional Access](Conditional-Access), [Category Audit](Category-Audit), [Pre-stage Audit](Pre-stage-Audit) and [Enrolment Funnel](Enrolment-Funnel).
   - **Profile Builders:** [Profile Inspector](Profile-Inspector).
-- **Added tabs in tools:**
+  - **Content & Packages:** [App Icon Fetcher](App-Icon-Fetcher).
+- **Tabs inside tools:**
   - [Command](Command) → **Scheduled Commands**: queue a command to be sent at a later time.
   - [Device Logs](Device-Logs) → **Device History**: a quick view of a Mac's policy runs, MDM commands and management history.
+  - [Policy Audit](Policy-Audit) → **Policy Scope** (every policy scoped to a Mac, including exclusions) and **Policy Failures** (how often one policy completes or fails across its Macs).
   - [Cert & Token Expiry](Cert-and-Token-Expiry) → **Device Certificates**: find certificates on your Macs that are about to expire.
-- **Policy Scope has [Policy Audit](Policy-Audit)**, with a **Policy Failures** tab. Policy Scope takes exclusions into account, and can remove a Mac from a policy's direct scope. Profiles and Entra ID mappings that list `Policy Scope` keep working. See [Managed Preferences → Tool names](Managed-Preferences#tool-names).
-- **Pre-stage Audit** has moved to **Audit & Health Check**.
 - **Favourites:** right-click a tool on the Home screen and choose **Pin to Favourites**. See [Getting Started](Getting-Started#favourites).
 - **Saved Servers** have a **Test** button that checks a server's credentials in one click.
-- **[Command](Command)** has many more commands, including Lock Computer, Wipe Computer, software updates, Bluetooth, roaming, Personal Hotspot, Set Time Zone and Recommend Software Update, and suggests devices as you type.
-- **[Fleet Health](Fleet-Health)** adds security compliance scores (FileVault, Gatekeeper, SIP, firewall, Activation Lock, Recovery Lock, Secure Boot and more), XProtect versions, and login banner and password hint checks.
-- **[Clone](Clone)** has a **Preview only** mode that shows what would be created and updated without changing anything.
-- **[Restore](Restore)** can restore a whole folder of backup files in one go.
-- **[Unused](Unused)** finds static groups and extension attributes nothing uses, and advanced searches that refer to deleted groups.
-- **[Network Check](Network-Check)** tests your own Jamf Pro server, and saves sets of endpoints as profiles.
-- **[Disable](Disable)** now disables Mac App Store and mobile device apps, instead of removing their scope.
-- **[MDM Command Queue](MDM-Command-Queue)** now works for iPhones and iPads as well as Macs, and finds devices as you type.
-- **[LAPS](LAPS)** lists every Mac straight away, with a filter, instead of a search.
-- **[Account Audit](Account-Audit)** shows each API client's token lifetime, and warns when it has none.
-- **[Preferences](Preferences)**: sections fold away, and the report accent colour can be any colour.
 - **Licences from a configuration profile:** IT can activate Magic Toolbox on managed Macs with a `LicenseKey` in a configuration profile. Nobody needs to enter a key, and it can't be deactivated by mistake. See [Managed Preferences → Licensing](Managed-Preferences#licensing).
-- **More managed settings:** pre-fill and lock the Jamf Pro server and username, set the organisation name on reports, and add a **Contact IT Support** link to About. See [Managed Preferences](Managed-Preferences).
+- **[Managed Preferences](Managed-Preferences):** configure Magic Toolbox from Jamf Pro or any MDM. Show only chosen tools, hide categories, require a PIN for chosen tools, pre-fill and lock the Jamf Pro server and username, set the organisation name on reports, add a **Contact IT Support** link to About, lock the appearance, and hide title bar buttons. The page includes a full example plist.
 - **[Entra ID](Entra-ID) sign-in:** people sign in with their work Microsoft account, and see only the tools their Entra ID groups allow. A helpdesk group can get Command, Device Logs and LAPS while only senior admins see Wipe and Clone.
-- **[Managed Preferences](Managed-Preferences):** configure Magic Toolbox from Jamf Pro or any MDM. Show only chosen tools, hide categories, require a PIN for chosen tools, lock the appearance, and hide title bar buttons. The page includes a full example plist.
 - **Custom Applications:** add shortcuts to other apps on the Home screen, or deploy them to everyone from a configuration profile. See [Preferences](Preferences#custom-applications).
-- **Additional MDM Magic Tools:** the Home screen now has tiles for the MDM Reporting Tool, Sparkle Feed AutoPkg and Terraform Builder. They're found automatically in your Applications folder, with no setup. See [Preferences](Preferences#third-party-tools).
+- **Additional MDM Magic Tools:** the Home screen has tiles for the MDM Reporting Tool, Sparkle Feed AutoPkg and Terraform Builder. They're found automatically in your Applications folder, with no setup. See [Preferences](Preferences#third-party-tools).
+- **Improvements to existing tools:**
+  - **[Clone](Clone)** has a **Preview only** mode that shows what would be created and updated without changing anything.
+  - **[Restore](Restore)** can restore a whole folder of backup files in one go.
+  - **[Unused](Unused)** finds static groups and extension attributes nothing uses, and advanced searches that refer to deleted groups.
+  - **[Disable](Disable)** disables Mac App Store and mobile device apps, instead of removing their scope.
+  - **[Network Check](Network-Check)** tests your own Jamf Pro server, and saves sets of endpoints as profiles.
+  - **[Account Audit](Account-Audit)** shows each API client's token lifetime, and warns when it has none.
+  - **[Login Item Profiles](Login-Item-Profiles)** inspects the apps (and `.plist` files) you drop in, instead of scanning the whole Mac. It no longer needs access to your home folder.
+  - **[Preferences](Preferences)**: sections fold away, and the report accent colour can be any colour.
 
 ### Earlier
 

@@ -21,6 +21,8 @@ Some tools have **tabs** at the top that switch between related views, for examp
 
 ![The Home screen](images/home.png)
 
+![The Home screen with Jamf Pro Tools open](images/home-jamf-pro-tools.png)
+
 The toolbar at the top of the window has these buttons:
 
 | Button | What it does |

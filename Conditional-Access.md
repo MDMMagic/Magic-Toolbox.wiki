@@ -20,10 +20,16 @@ This tool doesn't connect to Entra ID or Intune, and doesn't change any complian
    Every Mac is also checked for **MDM Managed**.
 3. Click **Run Assessment →**. The tool reads your whole computer inventory.
 
+![Conditional Access: Compliance Policy](images/conditional-access-policy.png)
+
 ## Results
 Counts at the top show how many Macs are **Compliant** and **Non-Compliant**. The policy you used is shown above the list, for example *Policy: OS ≥ 14.0, inventory ≤ 30d, FileVault, Firewall*.
 
 Each Mac shows its name, macOS version, user, the number of **Issues** (rules it fails) and its status. Turn on **Failing only** to hide compliant Macs, and type in **Filter…** to search. Click a Mac to see each rule with a pass or fail and the detail, for example *Last inventory: 45d ago (threshold: 30d)*. The detail also shows the Mac's serial number and last inventory. **Back to List** returns to all Macs.
+
+![Conditional Access: results](images/conditional-access-results.png)
+
+![Conditional Access: one Mac's rules](images/conditional-access-device.png)
 
 If every Mac passes, you see **All devices compliant**.
 

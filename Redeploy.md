@@ -11,8 +11,14 @@ Use it when a Mac's `jamf` binary is broken or missing, so policies, inventory u
 4. Click **Review & Redeploy**. **Review & Confirm** lists every Mac that will get the command.
 5. Click **Redeploy**. The command is queued for each Mac in turn.
 
+![Redeploy: search for Macs](images/redeploy-search.png)
+
+![Redeploy: Review & Confirm](images/redeploy-confirm.png)
+
 ## Results
 Each Mac shows **Queued** with its **Command UUID** (click **Copy** to copy it), or **Failed** with the reason. **New Search** keeps your connection so you can redeploy to other Macs.
+
+![Redeploy: command queued](images/redeploy-queued.png)
 
 ## How it works
 Redeploy uses Jamf Pro's *Redeploy Jamf Management Framework* command. Jamf Pro queues an MDM command that reinstalls the framework. The Mac must be online and enrolled in MDM to receive it. A Mac that's offline gets it the next time it checks in with MDM.
