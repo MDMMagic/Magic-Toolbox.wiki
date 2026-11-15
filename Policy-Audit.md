@@ -4,7 +4,7 @@
 
 Policy Audit has two tabs at the top: **Policy Scope** and **Policy Failures**.
 
-> **Renamed:** this tool used to be called **Policy Scope**. The old name `Policy Scope` still works in [configuration profiles](Managed-Preferences#tool-names) and [Entra ID group mappings](Entra-ID), but use `Policy Audit` in new profiles. Tool Lock and Favourites you'd set on Policy Scope carry over too.
+> In [configuration profiles](Managed-Preferences#tool-names) and [Entra ID group mappings](Entra-ID), use the name `Policy Audit`. `Policy Scope` is also accepted, so profiles that use it keep working.
 
 ---
 

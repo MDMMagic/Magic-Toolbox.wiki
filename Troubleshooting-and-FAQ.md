@@ -53,11 +53,8 @@ The key couldn't be activated. See [Licences deployed by your organisation](Lice
 **Some tools or settings are missing, or show "Managed".**
 Your organisation has configured them with a configuration profile. See [Managed Preferences](Managed-Preferences).
 
-**Policy Scope has disappeared after updating.**
-It's now the **Policy Scope** tab of [Policy Audit](Policy-Audit), in **Audit & Health Check**. Any Tool Lock, Favourite or configuration profile setting for Policy Scope applies to Policy Audit automatically.
-
-**Pre-stage Audit isn't under Jamf Pro Tools any more.**
-It's moved to **Audit & Health Check**. You can also right-click it and **Pin to Favourites**.
+**Where's Policy Scope?**
+It's the **Policy Scope** tab of [Policy Audit](Policy-Audit), in **Audit & Health Check**. A configuration profile, Tool Lock or Favourite that names `Policy Scope` applies to Policy Audit.
 
 **A scheduled command didn't run.**
 Scheduled commands are sent by Magic Toolbox on your Mac, so the app has to be running. If it wasn't, the command is sent within about 30 seconds of the app starting again. If it shows **Failed**, the message says why, for example a sign-in problem with the credentials you scheduled it with. See [Scheduled Commands](Command#scheduled-commands).

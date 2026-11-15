@@ -78,8 +78,6 @@ A second row shows when the active CA certificate expires, graded like the other
 
 Every certificate with an expiry date is listed, including ones that expire after the warning window, with the soonest to expire first. Counts at the top show **Expired**, **< 30 days**, **< 90 days** and **OK** (90 days or more). These bands are fixed and don't change with the warning window. Each certificate shows the **Device**, **Common Name**, **Issuer**, **Expires** date and the days left. Type in **Filter…** to search.
 
-> **Changed:** earlier versions listed only certificates expiring within the warning window. Now every certificate is listed, so use the counts, the order and **Filter…** to find the ones that need attention.
-
 If no certificates are found, you see *No certificates are expiring within N days.*
 
 The dates come from the last inventory each Mac submitted. A certificate renewed since then still shows its old date until the Mac updates its inventory. Certificates with no expiry date in inventory aren't listed.

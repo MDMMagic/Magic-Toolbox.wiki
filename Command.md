@@ -68,7 +68,6 @@ Nothing is sent until you click **Send Command** on the review screen.
 
 ![Command: mobile device commands](images/command-mobile-commands.png)
 
-> **Changed from earlier versions:** for Macs, **Update Inventory**, **Restart**, **Shut Down** and **Remove MDM** are no longer offered. Use **Remove MDM Profile** to unenrol a Mac.
 
 ---
 
