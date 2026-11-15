@@ -6,7 +6,7 @@ Magic Toolbox gives you 44 tools in one Mac app. They cover the jobs Jamf Pro ad
 
 > **Download:** get the latest installer (`.pkg`) from the **[Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases/latest)**. It installs **Magic Toolbox.app** in your Applications folder. See [Installation](Installation).
 
-<img width="1100" height="990" alt="The Magic Toolbox Home screen" src="images/home.png" />
+<img width="1100" alt="The Magic Toolbox Home screen" src="images/home.png" />
 
 ---
 
