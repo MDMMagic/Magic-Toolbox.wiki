@@ -184,7 +184,6 @@ If an app in `CustomApplications` isn't installed on a Mac, its tile is still sh
 | Key | Type | What it does |
 |---|---|---|
 | `LicenseKey` | String | A licence key in the form `MAGIC-XXXXXXXX-XXXXXXXX-XXXXXXXX`. Magic Toolbox activates it automatically when it opens, and people can't change or deactivate it |
-| `ExtendedTrial` | Boolean | `true` makes the trial last 14 days instead of 7, for an organisation evaluating Magic Toolbox on managed Macs. It has no effect once a licence is active. The default is `false` |
 | `DisableLicensePrompt` | Boolean | `true` hides the licence key field in **About (?)**, for Macs where the licence is handled by your organisation. It doesn't unlock the app: without a licence, the trial and [Demo Mode](Licensing-and-Trial#after-the-trial-demo-mode) still apply. The default is `false` |
 
 How it works:
