@@ -50,6 +50,8 @@ Blueprints and Compliance Benchmarks are created through the **Jamf Platform API
 
 The section opens on its own if you've entered Platform credentials before. When they're all filled in, **Save as Profile** saves them (with an optional display name) for next time: the secret goes into the macOS Keychain. Saved profiles appear as buttons above the form. Click one to fill everything in, or right-click it and choose **Delete**. You can also manage them in [Saved Servers](Getting-Started#jamf-platform-api-profiles).
 
+![Create: Jamf Platform credentials at the Connect step](images/create-platform-credentials.png)
+
 Platform sign-in happens when you click **Connect →**, and a green tick shows on the section when it works. If you pick **Blueprint** or **Compliance Benchmark** without having entered Platform credentials, **Connect to Jamf Platform** asks for them before the form opens. Jamf Pro object types work as before, whether or not you add Platform credentials.
 
 **Blueprint.**
@@ -58,12 +60,16 @@ Platform sign-in happens when you click **Connect →**, and a green tick shows 
 - **Scope**: pick one or more Jamf Platform device groups.
 - **Deployment**: **Deploy immediately after creating** deploys the blueprint to the chosen groups as soon as it's created. Leave it off to deploy it later in Jamf.
 
+![Create: Blueprint](images/create-blueprint.png)
+
 **Compliance Benchmark.**
 - **Benchmark Title** and an optional **Description**.
 - **Baseline**: pick one of the baselines in your environment. Each shows how many rules it has.
 - **Rules**: choose how many of the baseline's rules to include. The form shows *N of M rules will be included*.
 - **Enforcement**: **Monitor only** reports compliance without changing device settings. **Monitor and enforce** applies the settings to devices. Start with Monitor only unless you're sure.
 - **Scope**: pick one or more Jamf Platform device groups.
+
+![Create: Compliance Benchmark](images/create-benchmark.png)
 
 ## Tips
 - Created objects only get the scope you set here. Nothing is scoped to **All Computers** unless you tick it.

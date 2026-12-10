@@ -122,6 +122,9 @@ The PIN is stored in the macOS Keychain as a SHA-256 hash, not as the PIN itself
 Explore every Jamf Pro tool with realistic mock data, without connecting to a real Jamf Pro server. Useful for showing the tools to a colleague, or trying a write tool such as [Wipe](Wipe) before using it for real.
 
 - Switch on **Enable Demo Mode**. A banner says *Demo Mode is on — all tools use demo.jamfcloud.com with mock data.*
+
+![Preferences: Demo Mode](images/preferences-demo-mode.png)
+
 - Each tool's Connect step then shows **Demo Servers**: **Demo Server** (`demo.jamfcloud.com`) and **Demo Server 2** (`demo2.jamfcloud.com`), for tools such as [Compare](Compare) and [Clone](Clone) that use two servers. Click one to connect. The demo account has every privilege.
 - Demo servers are answered inside the app. No request leaves your Mac, and nothing changes on any real server.
 - While Demo Mode is on, your [Saved Servers](Getting-Started#saved-servers) are hidden and can't be added or edited, and the [Profile Builders](Home#profile-builders) are unavailable.

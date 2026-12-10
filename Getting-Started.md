@@ -133,6 +133,8 @@ The display name, URL, authentication type, username and Client ID are kept in t
 2. Click **Add Server** (the button adds to whichever tab is open) and fill in a display name, the **Region** (**US**, **EU** or **APAC**), the **Client ID**, the **Environment ID** and the **Client Secret**.
 3. Click **Add Server**.
 
+![Manage Servers: Jamf Platform API tab](images/saved-servers-platform.png)
+
 **Edit** fills in the saved details. The secret is loaded from the Keychain, and you can leave it blank to keep the existing one. **Delete** asks first, and removes the profile and its secret from the Keychain. The **Jamf Pro** tab isn't affected by anything you do here.
 
 You can also save Platform API credentials from inside Create, with **Save as Profile**.
