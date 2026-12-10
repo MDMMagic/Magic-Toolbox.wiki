@@ -28,7 +28,7 @@ The toolbar at the top of the window has these buttons:
 | Button | What it does |
 |---|---|
 | **Home** | Goes back to the tool grid. Only shown while a tool is open |
-| **Licence badge** (*Licensed* / *Trial – 41h 12m* / *Unlicensed*) | Opens **About**, where you activate or deactivate your licence |
+| **Licence badge** (*Licensed* / *Trial – 6d 23h* / *Unlicensed*) | Opens **About**, where you activate or deactivate your licence |
 | **Sign In** | Signs in with your Microsoft account. Only shown when your organisation has set up [Entra ID](Entra-ID). Once signed in, it shows your first name: click it to sign out |
 | **Appearance** | Cycles through following the system, Light and Dark |
 | **Debug Log** | Opens the captured logs (see [Preferences](Preferences#debug-logging)) |
@@ -74,6 +74,8 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
 ### How Magic Toolbox signs in
 - **API Client (OAuth)**: the app requests an access token from `/api/oauth/token` with the client credentials grant.
 - **Username & Password**: the app requests a token from `/api/v1/auth/token` with basic authentication.
+
+Every request carries the User-Agent `MagicToolbox-macOS/<version>`, so the traffic can be identified in Jamf Pro and proxy logs. See [Jamf Integration Reference](Jamf-Integration-Reference).
 
 The access token is kept in memory only and is never saved. Shortly before it expires, the app signs in again with the same credentials. When a step finishes, the app asks Jamf Pro to revoke the token, so it can't be used again (see the [Security FAQ](Security-FAQ#are-api-tokens-destroyed-after-use)). Each request times out after 30 seconds.
 
@@ -123,6 +125,17 @@ If you work with several Jamf Pro servers, save them once and choose them from a
 From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server and connect, the tool remembers which server you picked. It keeps a link to the saved server, not a copy of its password or secret, so the secret is only stored once.
 
 The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…**, click **Test** next to a server to check that its credentials work: it signs in and shows **Connected** or **Failed** (hover over **Failed** to see why). You can also **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button deletes a server straight away, with no confirmation. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
+
+### Jamf Platform API profiles
+**Manage Servers…** has two tabs: **Jamf Pro** and **Jamf Platform API**. The Jamf Platform API is only used by [Create](Create#jamf-platform-blueprints-and-compliance-benchmarks), for Blueprints and Compliance Benchmarks.
+
+1. Open the **Jamf Platform API** tab. With nothing saved yet, it explains what the tab is for.
+2. Click **Add Server** (the button adds to whichever tab is open) and fill in a display name, the **Region** (**US**, **EU** or **APAC**), the **Client ID**, the **Environment ID** and the **Client Secret**.
+3. Click **Add Server**.
+
+**Edit** fills in the saved details. The secret is loaded from the Keychain, and you can leave it blank to keep the existing one. **Delete** asks first, and removes the profile and its secret from the Keychain. The **Jamf Pro** tab isn't affected by anything you do here.
+
+You can also save Platform API credentials from inside Create, with **Save as Profile**.
 
 ---
 

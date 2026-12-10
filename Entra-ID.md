@@ -169,7 +169,8 @@ Add these keys to the Magic Toolbox configuration profile, using your own IDs an
 - After signing in, Magic Toolbox keeps a **refresh token**, plus the person's name and email address, in the macOS Keychain, on this Mac only. The Keychain service is `au.mdmmagic.toolbox.entra`.
 - It also remembers which tools the person was allowed, so the Home screen appears straight away at the next launch.
 - At each launch, it uses the refresh token to sign in again in the background, and re-reads the person's groups. **Changes to group membership take effect the next time the app opens**, or when the person signs out and in again.
-- If the background sign-in fails, for example because the Mac is offline, the token has expired or been revoked, or the person has been disabled in Entra ID, the person is signed out and needs to sign in again.
+- If Microsoft rejects the background sign-in, for example because the token has expired or been revoked, or the person has been disabled in Entra ID, the person is signed out and needs to sign in again.
+- If the Mac is briefly offline or Microsoft can't be reached, the person stays signed in, and the sign-in is refreshed once the network is back.
 - **Sign Out** deletes the refresh token, name, email and remembered tools from this Mac.
 
 To sign someone out everywhere, revoke their sessions in Entra ID. Each Mac signs them out the next time Magic Toolbox opens.

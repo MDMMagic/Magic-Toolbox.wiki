@@ -1,6 +1,6 @@
 # Licensing and Trial
 
-Magic Toolbox is a paid app with a **free 72-hour trial**. A licence is a **one-time purchase**: see [Buy a licence](#buy-a-licence).
+Magic Toolbox is a paid app with a **free 7-day trial**. A licence is a **one-time purchase**: see [Buy a licence](#buy-a-licence).
 
 ## Buy a licence
 
@@ -20,22 +20,27 @@ For volume pricing or a custom licence, email [info@mdmmagic.au](mailto:info@mdm
 
 ## The free trial
 
-- The trial starts the first time you open Magic Toolbox and lasts **72 hours**. It counts clock time from that first launch, so it keeps running while the app is closed. The start date is kept in the macOS Keychain, with a second copy in the app's preferences, and the earlier of the two is used, so reinstalling the app or deleting one copy doesn't restart it. Setting the Mac's clock back doesn't add time either.
+- The trial starts the first time you open Magic Toolbox and lasts **7 days**. It counts clock time from that first launch, so it keeps running while the app is closed. The start date is kept in the macOS Keychain, with a second copy in the app's preferences, and the earlier of the two is used, so reinstalling the app or deleting one copy doesn't restart it. Setting the Mac's clock back doesn't add time either.
 - During the trial **every tool is fully usable**.
-- The toolbar badge shows how long is left, for example **Trial – 41h 12m**. You can see the same in **About (?)**: *"Free Trial — 41h 12m remaining"*.
-- When the trial ends, the main window changes to **Activate Magic Toolbox**, with a field for your licence key. This happens even if a tool is open, but if the tool is in the middle of changing Jamf Pro, it waits until that finishes.
+- The toolbar badge shows how long is left, for example **Trial – 6d 23h** (in the last day, hours and minutes, such as **Trial – 5h 12m**). You can see the same in **About (?)**: *"Free Trial — 6d 23h remaining"*.
+- **Trial extension codes.** If MDM Magic has given you a trial extension code, enter it in the licence key field in **About (?)**. The message *Trial extended to 14 days* confirms it. The 14 days count from the day you first opened the app, so a trial that has already ended starts again if it's still within those 14 days.
+- When the trial ends, Magic Toolbox switches to [Demo Mode](#after-the-trial-demo-mode) until you activate a licence. If a tool is in the middle of changing Jamf Pro, it finishes first.
 - If the Keychain can't be read when the app starts, the trial is treated as over rather than restarted. Unlock your login keychain and reopen the app.
 
 > During the trial, credentials saved to the Keychain in the **Compare** tool are only kept for the first instance. Once you've activated a licence, all four instances are saved.
 
-## What's locked without a licence
+## After the trial: Demo Mode
 
-Once the trial has ended and there's no active licence:
-- **Every tool is locked**, including the ones that run only on your Mac, such as [Inspector](Inspector). The window shows the activation screen instead of the tool grid.
-- The toolbar still works. You can open **About (?)** to activate a key, **Preferences** and the **Debug Log**.
-- **About (?)** shows *"Trial Expired — all tools are locked"* and the badge shows **Unlicensed**.
+Once the trial has ended and there's no active licence, Magic Toolbox stays open in **Demo Mode**:
+- Every Jamf Pro tool still opens, but it can only connect to the two demo servers, **Demo Server** (`demo.jamfcloud.com`) and **Demo Server 2** (`demo2.jamfcloud.com`). These are answered inside the app with mock data. No request leaves your Mac and nothing is changed on any real server.
+- You can't connect to your own Jamf Pro servers. Your [Saved Servers](Getting-Started#saved-servers) are hidden, and new ones can't be added.
+- The [Profile Builders](Home#profile-builders) are unavailable and greyed out on the Home screen.
+- In [Preferences](Preferences#demo-mode), the **Enable Demo Mode** switch is locked on, with *Trial expired — activate a license to connect to real servers*.
+- **About (?)** shows *Trial Expired* and the badge shows **Unlicensed**. Activate your key there.
 
-Your saved servers, credentials and preferences are kept. They're there again as soon as you activate.
+Your saved servers, credentials and preferences are kept. As soon as you activate a licence, Demo Mode turns off and they're back.
+
+You can also switch Demo Mode on yourself during the trial, for example to show the tools to a colleague without touching a real server. See [Preferences → Demo Mode](Preferences#demo-mode).
 
 ## Activating a licence
 

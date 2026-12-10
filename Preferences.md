@@ -118,6 +118,15 @@ When you click a locked tool on the Home screen, it asks for the PIN. Once unloc
 
 The PIN is stored in the macOS Keychain as a SHA-256 hash, not as the PIN itself. Tool Lock is a convenience against casual use, not a security boundary: anyone with your Mac account can remove it by deleting its Keychain item. If you forget the PIN, delete the `toolLock.hashedPin` item for `com.mdmmagic.MagicToolbox` in **Keychain Access**.
 
+## Demo Mode
+Explore every Jamf Pro tool with realistic mock data, without connecting to a real Jamf Pro server. Useful for showing the tools to a colleague, or trying a write tool such as [Wipe](Wipe) before using it for real.
+
+- Switch on **Enable Demo Mode**. A banner says *Demo Mode is on — all tools use demo.jamfcloud.com with mock data.*
+- Each tool's Connect step then shows **Demo Servers**: **Demo Server** (`demo.jamfcloud.com`) and **Demo Server 2** (`demo2.jamfcloud.com`), for tools such as [Compare](Compare) and [Clone](Clone) that use two servers. Click one to connect. The demo account has every privilege.
+- Demo servers are answered inside the app. No request leaves your Mac, and nothing changes on any real server.
+- While Demo Mode is on, your [Saved Servers](Getting-Started#saved-servers) are hidden and can't be added or edited, and the [Profile Builders](Home#profile-builders) are unavailable.
+- During the trial you can switch Demo Mode on and off whenever you like. Once the trial has ended without a licence, it stays on until you activate one. See [Licensing and Trial](Licensing-and-Trial#after-the-trial-demo-mode).
+
 ## Debug Logging
 Turn on detailed logging for individual tools. Each of the 44 tools has its own switch, and they're all off by default. The switches are remembered between launches. This is useful when something isn't working or when reporting a bug.
 

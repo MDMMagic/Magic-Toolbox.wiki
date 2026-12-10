@@ -43,7 +43,7 @@ Scores are coloured green (95% or more), amber (80–94%) or red (under 80%). Ma
 
 **XProtect Definitions** shows which XProtect versions your Macs have, with how many on each.
 
-Two rows check your **configuration profiles** instead of inventory: **Login Banner** and **Password Hint Disabled**. Each shows **Configured** if a scoped macOS profile sets it (login window text, or password hints turned off), with **Via:** and the profile names, or **Not Configured**.
+Two rows check your **configuration profiles** instead of inventory: **Login Banner** and **Password Hint Disabled**. On servers with more than 100 profiles that set login window options, the first 100 are checked and the [debug log](Preferences#debug-logging) notes it. Each shows **Configured** if a scoped macOS profile sets it (login window text, or password hints turned off), with **Via:** and the profile names, or **Not Configured**.
 
 ### Devices
 Below that is a table of every computer with its name, serial number, macOS version, last check-in (**Never** if it hasn't checked in) and **Managed** or **Unmanaged**. Last check-ins over 30 days are shown in orange, and over 60 days in red. Type in **Search devices…** to filter the table.

@@ -27,8 +27,8 @@ Very large servers can hit Jamf Pro API rate limits or time-outs. Requests that 
 ## Licensing
 See [Licensing and Trial → Licence troubleshooting](Licensing-and-Trial#licence-troubleshooting).
 
-**All the tools are locked and the window says *Activate Magic Toolbox*.**
-The 72-hour trial has ended, or the licence was removed from this Mac. Enter your licence key. See [Licensing and Trial](Licensing-and-Trial#whats-locked-without-a-licence).
+**I can only connect to the demo servers, and the Profile Builders are greyed out.**
+Magic Toolbox is in Demo Mode. Either the 7-day trial has ended without a licence, or Demo Mode was switched on in [Preferences](Preferences#demo-mode). Activate your licence key in **About (?)**, or switch Demo Mode off during the trial. See [Licensing and Trial](Licensing-and-Trial#after-the-trial-demo-mode).
 
 **A tool says its results are incomplete.**
 Something couldn't be read, usually because of a missing read privilege or a network error. The message names what's missing. Fix it and run the tool again. Don't treat an incomplete result as an all-clear: [Unused](Unused) won't let you delete from an incomplete category for this reason.

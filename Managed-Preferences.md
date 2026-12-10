@@ -184,12 +184,14 @@ If an app in `CustomApplications` isn't installed on a Mac, its tile is still sh
 | Key | Type | What it does |
 |---|---|---|
 | `LicenseKey` | String | A licence key in the form `MAGIC-XXXXXXXX-XXXXXXXX-XXXXXXXX`. Magic Toolbox activates it automatically when it opens, and people can't change or deactivate it |
+| `ExtendedTrial` | Boolean | `true` makes the trial last 14 days instead of 7, for an organisation evaluating Magic Toolbox on managed Macs. It has no effect once a licence is active. The default is `false` |
+| `DisableLicensePrompt` | Boolean | `true` hides the licence key field in **About (?)**, for Macs where the licence is handled by your organisation. It doesn't unlock the app: without a licence, the trial and [Demo Mode](Licensing-and-Trial#after-the-trial-demo-mode) still apply. The default is `false` |
 
 How it works:
 - **At each launch**, if the key in the profile isn't the one already active on this Mac, the app activates it in the background. Activation needs an internet connection and works the same way as [entering a key by hand](Licensing-and-Trial#activating-a-licence): it links the key to this Mac.
 - Once it's active, the toolbar badge shows **Licensed**, and **About (?)** shows **Organisation License: Managed by your IT department**. The key isn't shown, and there's no **Deactivate** button.
 - The licence is then checked and renewed like any other. See [Working offline](Licensing-and-Trial#working-offline).
-- If activation fails, for example because the Mac is offline or the key is in use on another Mac, **no error is shown**. The badge keeps showing the trial, and the app tries again at the next launch. Once the trial has ended, the activation screen appears.
+- If activation fails, for example because the Mac is offline or the key is in use on another Mac, **no error is shown**. The badge keeps showing the trial, and the app tries again at the next launch. Once the trial has ended, the app switches to [Demo Mode](Licensing-and-Trial#after-the-trial-demo-mode) until a key is activated.
 
 > **Each key is active on one Mac at a time.** A profile with one `LicenseKey` scoped to ten Macs activates on the first Mac that opens the app, and fails on the other nine. Give each Mac its own key. See [Deploying a key to each Mac](#deploying-a-key-to-each-mac).
 

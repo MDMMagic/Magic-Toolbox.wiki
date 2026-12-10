@@ -12,7 +12,8 @@
 
 | Destination | When | What is sent |
 |---|---|---|
-| **Your Jamf Pro server(s)** | When you connect in a tool | Your credentials (to get an access token) and the API requests the tool needs |
+| **Your Jamf Pro server(s)** | When you connect in a tool | Your credentials (to get an access token) and the API requests the tool needs. Every request carries the User-Agent `MagicToolbox-macOS/<version>` |
+| **Jamf Platform API** (`us.api.jamfcloud.com`, `eu.api.jamfcloud.com` or `apac.api.jamfcloud.com`) | Only in [Create](Create#jamf-platform-blueprints-and-compliance-benchmarks), when you enter Jamf Platform credentials | Your Platform API client credentials (to get an access token), your environment ID, and the requests to list device groups and baselines and create blueprints and benchmarks |
 | **MDM Magic licence server** (`magictoolboxlicenses.mdmmagic.workers.dev`, on Cloudflare Workers) | Activation, deactivation, at app launch when the licence token is due for renewal, every 6 hours while the app runs, and when you switch back to the app (at most every 15 minutes). Not during the trial | Your licence key and a random ID the app creates for this Mac, which links the licence to this Mac. No serial number or other hardware ID is sent |
 | **Package download links from Jamf Pro** | [Downloader](Downloader), when you download a package | A request for the package. No Jamf token is sent |
 | **Icon links from Jamf Pro** | [Icons](Icons) and [Clone](Clone) | Requests to download the images, over HTTPS only. The Jamf access token is only attached when the link points to your Jamf Pro server itself, never to other hosts |
@@ -22,7 +23,7 @@
 | **App Store and Wikipedia search** (`itunes.apple.com`, `en.wikipedia.org`), then their image servers | [App Icon Fetcher](App-Icon-Fetcher), when you search and preview an icon | The text you typed. No Jamf data or credentials |
 | **Microsoft** (`login.microsoftonline.com`, `graph.microsoft.com`) | Only when your organisation has set up [Entra ID](Entra-ID) sign-in: when you sign in, and at launch to refresh the sign-in | Your Microsoft sign-in, then requests for your name, email address and group memberships. No Jamf data |
 
-If your network uses a firewall or proxy allow-list, allow outbound HTTPS to your Jamf Pro servers, to `magictoolboxlicenses.mdmmagic.workers.dev` (licensing), and to the hosts your Jamf Pro package and icon links point to ([Downloader](Downloader), [Clone](Clone) and [Icons](Icons)). If you use [Entra ID](Entra-ID) sign-in, also allow `login.microsoftonline.com` and `graph.microsoft.com`.
+If your network uses a firewall or proxy allow-list, allow outbound HTTPS to your Jamf Pro servers (and your Jamf Platform API region, if you create Blueprints or Compliance Benchmarks), to `magictoolboxlicenses.mdmmagic.workers.dev` (licensing), and to the hosts your Jamf Pro package and icon links point to ([Downloader](Downloader), [Clone](Clone) and [Icons](Icons)). If you use [Entra ID](Entra-ID) sign-in, also allow `login.microsoftonline.com` and `graph.microsoft.com`.
 
 Access tokens are requested for each step and revoked on Jamf Pro when the step finishes, so they can't be reused. If Jamf Pro redirects a request to another host, the token is removed from the redirected request. See [Are API tokens destroyed after use?](Security-FAQ#are-api-tokens-destroyed-after-use)
 

@@ -40,7 +40,7 @@ Generating a description from an app name or website connects to:
 - `api.github.com`, for GitHub links
 - the website you enter, for **Website URL**
 
-Only the app name or URL you enter is sent. **Script** mode doesn't connect to anything. See [Privacy and Security](Privacy-and-Security).
+Only the app name or URL you enter is sent. Addresses on your own Mac or local network, such as `localhost`, `10.x.x.x`, `192.168.x.x`, `169.254.x.x` and private IPv6 addresses, are refused: nothing is requested and no description is generated. **Script** mode doesn't connect to anything. See [Privacy and Security](Privacy-and-Security).
 
 ## Tips
 - [Self Service Audit](Self-Service-Audit) finds Self Service policies with no description.

@@ -5,11 +5,13 @@
 - [Licensing and Trial](Licensing-and-Trial)
 - [Getting Started](Getting-Started)
 - [Jamf API Permissions](Jamf-API-Permissions)
+- [Jamf Integration Reference](Jamf-Integration-Reference)
 - [Preferences](Preferences)
 
 **Deployment**
 - [Managed Preferences](Managed-Preferences)
 - [Entra ID](Entra-ID)
+- [Magic Toolbox for iPhone and iPad](Magic-Toolbox-for-iPhone-and-iPad)
 
 **Jamf Pro Tools**
 - [Clone](Clone)
@@ -68,3 +70,4 @@
 - [Privacy and Security](Privacy-and-Security)
 - [Security FAQ](Security-FAQ)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+- [Support](Support)

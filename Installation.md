@@ -4,9 +4,10 @@
 
 | | |
 |---|---|
-| **macOS** | macOS 15 Sequoia or later |
+| **macOS** | macOS 26 Tahoe or later |
 | **Hardware** | Mac with Apple silicon (tested). Intel Macs aren't tested or supported |
-| **Jamf Pro** | Jamf Cloud or on-premises Jamf Pro, reachable from your Mac. Inspector and the profile builders work offline, except when you upload a profile |
+| **Jamf Pro** | Jamf Cloud or on-premises Jamf Pro 11 or later, reachable from your Mac. Tools that use newer Jamf Pro API endpoints fall back to older ones where they can, and say so when a feature isn't available on your version. Inspector and the profile builders work offline, except when you upload a profile |
+| **Jamf Platform API** | Optional. Only for creating Blueprints and Compliance Benchmarks in [Create](Create#jamf-platform-blueprints-and-compliance-benchmarks) |
 | **Internet** | Needed to activate a licence and to check it now and then (see [Licensing and Trial](Licensing-and-Trial)) |
 | **Jamf account** | An API client or a Jamf Pro user account with the right privileges (see [Jamf API Permissions](Jamf-API-Permissions)) |
 
@@ -17,7 +18,7 @@
 3. Double-click the `.pkg` and follow the installer. You'll need an administrator password. The installer puts **Magic Toolbox.app** in your Applications folder.
 4. Open **Magic Toolbox** from Applications or Launchpad.
 
-When the app first opens, your **72-hour free trial** starts. You don't need a licence key to try every tool.
+When the app first opens, your **7-day free trial** starts. You don't need a licence key to try every tool.
 
 ### Signed and notarised
 The installer and app are signed by MDM Magic and **notarised by Apple**, so macOS opens them without any Gatekeeper warnings. If macOS says the installer can't be opened or is damaged, delete it and download it again from the official [Releases page](https://github.com/MDMMagic/Magic-Toolbox/releases).
@@ -33,6 +34,7 @@ Because Magic Toolbox comes as a standard `.pkg`, you can deploy it to your admi
 |---|---|
 | Bundle ID | `au.mdmmagic.MagicToolbox` |
 | App name | `Magic Toolbox.app` |
+| Preference domain (for [Managed Preferences](Managed-Preferences)) | `au.mdmmagic.MagicToolbox` |
 
 > Each licence key works on **one Mac at a time** (see [Licensing and Trial](Licensing-and-Trial)). Every admin who uses the app on their own Mac needs their own licence.
 
@@ -55,3 +57,7 @@ After updating, tools that used a saved server keep working. Reviewed conflicts 
    - `~/Library/Containers/au.mdmmagic.MagicToolbox`
 5. Optional: saved Jamf credentials and the Tool Lock PIN are in the Keychain, not in that folder. Open **Keychain Access**, search for `com.mdmmagic.MagicToolbox`, and delete the items.
 6. Optional: journals saved to your Downloads folder (`*_Journal_*.log`) and any backup files you saved are left where they are.
+
+## Getting help
+
+See [Support](Support) for how to report a problem or contact MDM Magic.

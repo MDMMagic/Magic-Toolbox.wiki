@@ -1,1 +1,1 @@
-Magic Toolbox © MDM Magic · [mdmmagic.au](https://mdmmagic.au) · [Releases](https://github.com/MDMMagic/Magic-Toolbox/releases) · [Report an issue](https://github.com/MDMMagic/Magic-Toolbox/issues)
+Magic Toolbox © MDM Magic · [mdmmagic.au](https://mdmmagic.au) · [Releases](https://github.com/MDMMagic/Magic-Toolbox/releases) · [Report an issue](https://github.com/MDMMagic/Magic-Toolbox/issues) · [Support](Support) · [info@mdmmagic.au](mailto:info@mdmmagic.au)
