@@ -3,7 +3,7 @@
 **Find categories nothing uses, sites with no computers, and policies with no scope.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read** for Categories, Sites, Scripts, Packages, Policies and Computers. Then click **Continue →** (or **Proceed Anyway →**) to scan.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read** for Categories, Sites, Scripts, Packages, Policies and Computers. Then click **Continue →** (or **Proceed Anyway →**) to scan.
 2. The tool reads categories and sites, then scripts, packages and macOS and iOS configuration profiles, then each policy's details, then which site every computer is in. A percentage shows how far it's got.
 
 ## Results

@@ -9,7 +9,7 @@ The tool has two tabs at the top:
 - **Device Certificates**: certificates installed on your Macs that are about to expire. See [Device Certificates](#device-certificates) below.
 
 ## How to use it
-Enter the server details and click **Connect & Scan**. There's no separate permission screen. The scan checks, in order:
+Enter the server details and click **Connect & Scan**. The permission screen checks read access to **APNs Notifications**, **Certificate Authority**, **Device Enrollments (ADE)** and **Volume Purchasing (VPP)**. Click **Continue →** (or **Proceed Anyway →**). The scan checks, in order:
 
 | Check | Source |
 |---|---|

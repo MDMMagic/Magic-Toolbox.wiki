@@ -3,7 +3,7 @@
 **Review who can administer a Jamf Pro server: admin accounts and account groups, API roles and API clients, with broad-access clients flagged.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read** for Jamf Pro Accounts, API Integrations and API Roles.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read** for Jamf Pro Accounts, API Integrations and API Roles.
 2. Click **Continue →** (or **Proceed Anyway →**). The scan reads every account, account group (local and LDAP), API role and API client.
 
 ## Results

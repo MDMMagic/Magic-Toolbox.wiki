@@ -38,7 +38,7 @@ To restore several backup files in one go, for example every file a Wipe or a se
 While it runs you see *Restoring file N of M*. The summary shows the number of **Files**, and the **Created** and **Failed** totals across all of them. Each file gets its own journal, next to the file.
 
 ### 2. Connect
-Connect to the **Target Jamf Pro** server where the items should be restored, then click **Connect & Check Permissions**. This can be the original server or a different one. The permission screen checks **Read** and **Create** for each type in the backup (**Read** and **Update** in Update mode). Click **Continue →** (or **Proceed Anyway →** if some checks failed), or **Back** to change the server.
+Connect to the **Target Jamf Pro** server where the items should be restored, then click **Connect**. This can be the original server or a different one. The permission screen checks **Read** and **Create** for each type in the backup (**Read** and **Update** in Update mode). Click **Continue →** (or **Proceed Anyway →** if some checks failed), or **Back** to change the server.
 
 ### 3. Select
 - Items are grouped by type, in alphabetical order. Use **All** / **None** for a type, or **Select All** / **Deselect All** for everything.

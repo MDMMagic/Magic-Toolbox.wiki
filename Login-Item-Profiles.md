@@ -6,12 +6,12 @@ Finding the right Team ID, bundle ID or launchd label for every background item 
 
 > Only the apps and `.plist` files you drop in are inspected. Magic Toolbox doesn't scan the rest of your Mac.
 
-The tool walks you through five steps: **Connect → Drop Apps → Select → Confirm → Done**.
+The tool walks you through six steps: **Connect → Permissions → Drop Apps → Select → Confirm → Done**.
 
 ## 1. Connect
 Connecting to Jamf Pro is only needed if you want to upload the finished profile.
 
-- **Connect & Check Permissions**: signs in and checks **Create macOS Configuration Profiles**. Click **Continue →** (or **Proceed Anyway →**) to go to **Drop Apps**.
+- **Connect & Continue**: signs in and checks **Create macOS Configuration Profiles**, **Read macOS Configuration Profiles**, **Read Categories** and **Read Smart Computer Groups**. Click **Continue →** (or **Proceed Anyway →**) to go to **Drop Apps**.
 - **Continue Without Connecting**: skips Jamf Pro and goes straight to **Drop Apps**. You can still save a `.mobileconfig` or export JSON at the end. To upload later, click **Start Over** and connect at this step.
 
 ## 2. Drop Apps

@@ -5,7 +5,7 @@
 Smart groups pile up over time. Some are empty, some are overly complicated, and a few are simply wrong. This tool finds them.
 
 ## How to use it
-1. **Connect to Jamf Pro**, click **Connect & Check Permissions**, then **Continue →**.
+1. **Connect to Jamf Pro**, click **Connect**, then **Continue →**.
 2. **Options**: under **Checks to Run**, choose the checks (all on by default):
    - **Empty groups (0 members)**
    - **Over-complex criteria**

@@ -35,11 +35,9 @@ Nothing is sent until you click **Send Command** on the review screen.
 | **Renew MDM Profile** | Re-pushes the MDM enrolment profile, to fix MDM problems |
 | **Remove MDM Profile** | Removes the MDM profile, unenrolling the Mac from MDM. Marked in red |
 | **Wipe Computer** | Erases all content and settings. A **6-digit PIN is required**. Marked in red |
-| **Download Updates** | Downloads available software updates without installing them |
-| **Download & Install Updates** | Downloads and installs available software updates |
 | **Enable Bluetooth** / **Disable Bluetooth** | Turns Bluetooth on or off |
 | **Enable Remote Desktop** / **Disable Remote Desktop** | Turns Screen Sharing (Apple Remote Desktop) on or off |
-| **Set Activation Lock** | Sets the Activation Lock bypass code on the Mac |
+| **Set Activation Lock** | Allows or prevents Activation Lock on the Mac. Choose **Allow** or **Prevent** |
 
 ![Command: Mac commands](images/command-mac-commands.png)
 
@@ -48,20 +46,20 @@ Nothing is sent until you click **Send Command** on the review screen.
 |---|---|
 | **Send Blank Push** | Sends a blank push to make the device check in with MDM |
 | **Update Inventory** | Asks the device to send an updated inventory |
-| **Lock Device** | Locks the device, with an optional message and an optional 6-digit PIN |
+| **Lock Device** | Locks the device. A **6-digit PIN is required**, with an optional message |
 | **Clear Passcode** | Clears the device passcode (supervised devices only) |
 | **Clear Screen Time Passcode** | Clears the Screen Time (Restrictions) passcode |
 | **Restart Device** / **Shut Down Device** | Restarts or shuts down the device |
-| **Wipe Device** | Erases all content and settings, with an optional 6-digit PIN. Marked in red |
+| **Wipe Device** | Erases all content and settings. A **6-digit PIN is required**. Marked in red |
 | **Enable** / **Disable Voice Roaming** | Turns voice roaming on or off |
 | **Enable** / **Disable Data Roaming** | Turns data roaming on or off |
 | **Enable** / **Disable Bluetooth** | Turns Bluetooth on or off |
 | **Enable** / **Disable Personal Hotspot** | Turns Personal Hotspot on or off |
-| **Enable Lost Mode** | Puts the device in Lost Mode, with an optional message and phone number |
+| **Enable Lost Mode** | Puts the device in Lost Mode. A message and a phone number are **required** |
 | **Disable Lost Mode** | Takes the device out of Lost Mode |
 | **Play Lost Mode Sound** | Plays a sound on a device that's in Lost Mode |
-| **Set Wallpaper** | Sets the wallpaper on the lock screen and home screen |
-| **Set Activation Lock** | Sets the Activation Lock bypass code on the device |
+| **Set Activation Lock** | Allows or prevents Activation Lock on a supervised device. Choose **Allow** or **Prevent** |
+| **Refresh Cellular Plans** | Asks the device to refresh its cellular (eSIM) plans from a carrier eSIM server. The **eSIM Server URL** is **required** |
 | **Renew MDM Profile** | Re-pushes the MDM enrolment profile |
 | **Set Time Zone** | Sets the time zone. Pick it from a list grouped by region. **Required** |
 | **Recommend Software Update** | Recommends a specific iOS or iPadOS version to install. Pick it from a list of iOS 17, 18 and 26 versions. **Required** |

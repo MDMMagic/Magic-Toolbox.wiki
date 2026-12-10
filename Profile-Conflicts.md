@@ -5,7 +5,7 @@
 When two profiles set the same thing on the same Mac or iPhone, whichever installs last wins, and the result can seem random. Profile Conflicts reads every macOS and iOS configuration profile on your server and shows where they clash.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**, then **Continue →**.
+1. **Connect to Jamf Pro** and click **Connect**, then **Continue →**.
 2. The scan downloads each profile, with a progress bar.
 3. Review the results.
 

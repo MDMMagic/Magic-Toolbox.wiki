@@ -13,7 +13,7 @@ Policy Audit has two tabs at the top: **Policy Scope** and **Policy Failures**.
 **Pick a Mac and see every policy scoped to it, and how.**
 
 ### How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Computers**, **Read Policies** and **Update Policies**. Update Policies is only needed for **Remove from scope**, so a read-only account can click **Proceed Anyway →**.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read Computers**, **Read Policies** and **Update Policies**. Update Policies is only needed for **Remove from scope**, so a read-only account can click **Proceed Anyway →**.
 2. Under **Search for a device**, type a device name or serial number. Matching Macs are listed as you type. Pick a Mac, or click **Search** (if only one Mac matches, it's scanned straight away).
 3. The tool reads the Mac's computer group memberships, then checks the scope of every policy.
 

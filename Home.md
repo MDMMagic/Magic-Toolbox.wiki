@@ -115,6 +115,13 @@ On the Home screen the tools are grouped into these four categories. Click a cat
 - **Jamf Platform Blueprints and Compliance Benchmarks in [Create](Create#jamf-platform-blueprints-and-compliance-benchmarks).** Add optional Jamf Platform API credentials at the Connect step to create a Blueprint (with an option to deploy it straight away) or a Compliance Benchmark.
 - **Saved Servers for the Jamf Platform API.** **Manage Servers…** has a second tab, **Jamf Platform API**, for saving Platform API credentials. See [Getting Started](Getting-Started#jamf-platform-api-profiles).
 - **Jamf API requests identify Magic Toolbox.** Every request to Jamf Pro and the Jamf Platform API carries the User-Agent `MagicToolbox-macOS/<version>`, so Jamf and your server logs can tell Magic Toolbox traffic apart. See [Jamf Integration Reference](Jamf-Integration-Reference#user-agent).
+- **Command and Broadcast Command:**
+  - Broadcast Command starts with a **Connect** step and a permission check. The server you connect to is always a target, and you can add your other saved servers.
+  - Lock Device and Wipe Device need a 6-digit PIN, and Enable Lost Mode needs a message and phone number.
+  - **Set Activation Lock** now allows or prevents Activation Lock, and **Refresh Cellular Plans** is new for mobile devices.
+  - Download Updates, Download & Install Updates (Macs) and Set Wallpaper (mobile devices) have been removed.
+- **Permission screens** in [Cert & Token Expiry](Cert-and-Token-Expiry) and [Login Item Profiles](Login-Item-Profiles). The Connect buttons in every tool are now just **Connect**.
+- **Saved Servers** asks before deleting a server.
 - **Fixes and hardening:**
   - [Clone](Clone) no longer stops when copying an object whose destination scope it keeps (**No Scope**). If the destination returns something it can't read, it shows an error instead.
   - [Entra ID](Entra-ID) sign-in no longer signs you out during a short network outage. You're only signed out when Microsoft rejects the sign-in.

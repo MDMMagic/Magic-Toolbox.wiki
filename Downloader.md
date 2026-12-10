@@ -5,7 +5,7 @@
 Useful for backups, code review, keeping Jamf content in Git, or reusing a script or profile somewhere else.
 
 ## How to use it
-1. **Connect to Jamf Pro**, click **Connect & Check Permissions**, then **Continue →**.
+1. **Connect to Jamf Pro**, click **Connect**, then **Continue →**.
 2. Pick a **Resource Type** in the sidebar:
    - Scripts
    - Computer EAs

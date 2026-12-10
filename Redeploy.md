@@ -5,7 +5,7 @@
 Use it when a Mac's `jamf` binary is broken or missing, so policies, inventory updates or Self Service have stopped working, but the Mac is still enrolled in MDM.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Computers** and **Send Computer Remote Command to Install Package**. Then click **Continue →** (or **Proceed Anyway →**).
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read Computers** and **Send Computer Remote Command to Install Package**. Then click **Continue →** (or **Proceed Anyway →**).
 2. Under **Search for Computers**, type a computer name or serial number. Suggestions appear as you type (after two characters). Pick one, or click **Search** to see every match. Wildcards work, for example `MBP*`.
 3. Tick the Macs you want. If the search finds only one Mac, it's ticked for you.
 4. Click **Review & Redeploy**. **Review & Confirm** lists every Mac that will get the command.

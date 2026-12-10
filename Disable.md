@@ -26,7 +26,7 @@ Use Disable when you want something to stop taking effect but may want it back l
 ## How to use it
 
 ### 1. Connect
-Enter the server details and click **Connect & Check Permissions**. Disable checks **Read** and **Update** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
+Enter the server details and click **Connect**. Disable checks **Read** and **Update** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
 
 ### 2. Select what to disable
 Disable lists every object of each type. **Nothing is selected by default.**

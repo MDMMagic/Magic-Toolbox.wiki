@@ -3,7 +3,7 @@
 **View and rotate the local admin passwords that Jamf Pro manages with LAPS.** Viewing is read-only. ✏️ **Rotate** changes the password.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **View Local Admin Password**, and **Rotate Local Admin Password** if your account has it. Then click **Continue →** (or **Proceed Anyway →**).
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **View Local Admin Password**, and **Rotate Local Admin Password** if your account has it. Then click **Continue →** (or **Proceed Anyway →**).
 2. Every computer in Jamf Pro is loaded into the list on the left, which shows how many are shown out of the total. Type in **Filter devices…** to narrow it by name or serial number, then click the Mac.
 3. The Mac's LAPS-managed accounts are listed with their username, UID and when the password was last rotated.
 

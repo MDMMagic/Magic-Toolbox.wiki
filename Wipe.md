@@ -53,7 +53,7 @@ Enter the server details. Three options are on this screen:
 - **Backup passphrase** and **Confirm passphrase**: the backup file is encrypted with this passphrase (shown when **Skip backup** is off). It must be at least **12 characters**, and a strength hint is shown as you type. You need it again to open the backup in [Restore](Restore). **It can't be recovered if you lose it.**
 - **Retry passes** (1–10, default **5**): how many extra attempts Wipe makes at deletions that failed, usually because something else still depended on the object.
 
-Click **Connect & Check Permissions**. Wipe checks **Read** and **Delete** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
+Click **Connect**. Wipe checks **Read** and **Delete** for every type, then click **Continue →** (or **Proceed Anyway →** if some checks failed).
 
 ![Wipe: connect](images/wipe-connect.png)
 

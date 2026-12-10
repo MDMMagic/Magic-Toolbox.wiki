@@ -3,7 +3,7 @@
 **Audit every computer extension attribute (EA) and see which smart groups use it.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read** for Computer Extension Attributes and Smart Computer Groups.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read** for Computer Extension Attributes and Smart Computer Groups.
 2. Click **Continue →** (or **Proceed Anyway →**) to scan. The tool reads every computer EA, then reads the criteria of every smart computer group.
 
 ## Results

@@ -5,7 +5,7 @@
 Use it when a profile, app or command hasn't reached a device and you want to know whether the command is still waiting, or failed.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Computers** and **Read Mobile Devices**. You only need the one for the type of device you look up. Then click **Continue →** (or **Proceed Anyway →**).
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read Computers** and **Read Mobile Devices**. You only need the one for the type of device you look up. Then click **Continue →** (or **Proceed Anyway →**).
 2. Choose **Mac** or **iPhone / iPad**. Switching clears the search.
 3. Under **Search for a device**, type a device name or serial number. Matching devices are listed as you type. You can also click **Search**.
 4. Click the device in the list to load its commands. The list is shown even when there's only one match.

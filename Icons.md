@@ -15,7 +15,7 @@ To find an icon for an app you don't have installed, use [App Icon Fetcher](App-
 1. **Connect to Jamf Pro.** Under **Additional Sources** (both on by default), you can also collect:
    - **Self Service branding icons**: the icon and banner image from each macOS and iOS Self Service branding configuration
    - **Enrollment Customization branding icons**: the icon and banner image from each enrollment customisation
-2. Click **Connect & Check Permissions**, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan and returns to the Connect screen.
+2. Click **Connect**, then **Continue →**. Magic Toolbox reads every policy and downloads each unique icon. **Abort** stops the scan and returns to the Connect screen.
 
 ![Icons: scanning policies](images/icons-scan.png)
 3. **Results**: counts of **Policy Icons** and **Branding** icons (and **Failed** downloads, if any), **Search…** by file name, and a table of icons with:

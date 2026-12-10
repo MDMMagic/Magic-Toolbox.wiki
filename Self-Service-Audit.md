@@ -3,7 +3,7 @@
 **Check every Self Service policy for the problems users notice first: disabled items, missing descriptions and missing icons.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Policies**.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read Policies**.
 2. Click **Continue →** (or **Proceed Anyway →**) to scan. The tool reads every policy and keeps the ones with Self Service turned on.
 
 ## Results

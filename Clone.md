@@ -24,7 +24,7 @@ Types are listed, and copied, in the order above. Clone reads, creates and updat
 ## How to use it
 
 ### 1. Connect to the source
-Enter the **Source Jamf Pro Instance** details and click **Connect & Check Permissions**. On the source, only **Read** access is checked, for every supported type. Click **Continue →** (or **Proceed Anyway →** if some checks failed).
+Enter the **Source Jamf Pro Instance** details and click **Connect**. On the source, only **Read** access is checked, for every supported type. Click **Continue →** (or **Proceed Anyway →** if some checks failed).
 
 ![Clone: choose the source server](images/clone-source.png)
 
@@ -80,7 +80,7 @@ Click **Add Destinations →** (or **Preview →** in preview mode).
 ![Clone: Review & Options](images/clone-review.png)
 
 ### 4. Add destinations
-Enter credentials for **Destination 1**. Click **+ Add Destination** to add more. There's no fixed limit. Then click **Connect & Check Permissions**. A destination can't be the source server, and the same server can't be added twice.
+Enter credentials for **Destination 1**. Click **+ Add Destination** to add more. There's no fixed limit. Then click **Connect**. A destination can't be the source server, and the same server can't be added twice.
 
 Clone checks **Read, Update and Create** on each destination, for the types you selected only.
 

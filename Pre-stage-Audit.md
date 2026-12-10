@@ -3,7 +3,7 @@
 **Review every Mac and mobile device PreStage enrolment in one place.** Read-only.
 
 ## How to use it
-1. **Connect to Jamf Pro** and click **Connect & Check Permissions**. The tool checks **Read Computer PreStage Enrollments** and **Read Mobile Device PreStage Enrollments**.
+1. **Connect to Jamf Pro** and click **Connect**. The tool checks **Read Computer PreStage Enrollments** and **Read Mobile Device PreStage Enrollments**.
 2. Click **Continue →** (or **Proceed Anyway →**) to scan. The tool reads every computer and mobile device PreStage and the devices assigned to each.
 
 ## Results

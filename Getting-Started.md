@@ -67,7 +67,7 @@ Most tools start with a **Connect** step. The form looks the same everywhere:
    - **API Client (OAuth)**: a Client ID and Client Secret. **Recommended.**
    - **Username & Password**: a Jamf Pro user account.
 3. **Save credentials to Keychain** (optional) fills in the form automatically the next time you open **that tool**. The credentials are saved when you move on from the Connect step, not while you're typing. Turning the switch off, or clicking **Clear Saved**, removes the saved entry. If you have [Saved Servers](#saved-servers), click one to fill in the form, or click **Enter credentials manually…** to show the fields.
-4. Click **Connect & Check Permissions**.
+4. Click **Connect**.
 
 [Compare](Compare) has its own connect form, with a **Save to Keychain** switch for each instance.
 
@@ -124,7 +124,7 @@ If you work with several Jamf Pro servers, save them once and choose them from a
 
 From then on, the Connect step of each tool shows a **Saved Servers** list. Click a server to fill in the form, or choose **Enter credentials manually…** to type different details. When you click a saved server and connect, the tool remembers which server you picked. It keeps a link to the saved server, not a copy of its password or secret, so the secret is only stored once.
 
-The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…**, click **Test** next to a server to check that its credentials work: it signs in and shows **Connected** or **Failed** (hover over **Failed** to see why). You can also **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button deletes a server straight away, with no confirmation. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
+The display name, URL, authentication type, username and Client ID are kept in the app's preferences. The full credentials, including the password or client secret, are kept in the macOS Keychain. In **Manage Servers…**, click **Test** next to a server to check that its credentials work: it signs in and shows **Connected** or **Failed** (hover over **Failed** to see why). You can also **Edit** a saved server (tools pick up the change the next time you open them) and drag servers to change their order. The trash button asks you to confirm, then deletes the server and its saved credentials from the Keychain. Deleting a server also removes every copy of its credentials that tools had saved, including in [Compare](Compare).
 
 ### Jamf Platform API profiles
 **Manage Servers…** has two tabs: **Jamf Pro** and **Jamf Platform API**. The Jamf Platform API is only used by [Create](Create#jamf-platform-blueprints-and-compliance-benchmarks), for Blueprints and Compliance Benchmarks.
